@@ -1,5 +1,5 @@
 // Market Brain service worker: makes the app installable and opens the last loaded screen when offline.
-const CACHE = "mb-shell-v24";
+const CACHE = "mb-shell-v26";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });

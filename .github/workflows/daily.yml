@@ -2,7 +2,8 @@ name: Market Brain daily forecast (free cloud)
 
 on:
   schedule:
-    - cron: "10 3 * * 1-5"        # 03:10 UTC = 08:40 IST, Monday-Friday
+    - cron: "50 1 * * 1-5"        # 01:50 UTC = 07:20 IST: forecast before the 09:15 open (Asian markets open by 07:00 IST)
+    - cron: "50 10 * * 1-5"       # 10:50 UTC = 16:20 IST: after the close - score, retrain, self-learn, review
     - cron: "35 3 * * 6"          # 03:35 UTC = 09:05 IST Saturday: weekly report
   push:                           # app or website changed: rebuild the website (no new forecast)
     branches: [main]
@@ -36,13 +37,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
       - name: Stamp the version (same as the over-the-air package)
         run: |
           date -u -d @"$(git log -1 --format=%ct -- brain requirements.txt)" +%Y.%m.%d.%H%M > brain/VERSION
           echo "${{ github.repository }}" > brain/UPDATE_SOURCE
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -55,6 +56,8 @@ jobs:
           [ -f cloud/latest.json ] && cp cloud/latest.json state/latest.json || true
           cp cloud/journals/*.sqlite ledger_lab/ 2>/dev/null || true
           cp cloud/reports/* reports_lab/ 2>/dev/null || true
+          mkdir -p reports_live && cp cloud/live/* reports_live/ 2>/dev/null || true
+          cp cloud/learning.json state/ 2>/dev/null || true
           mkdir -p state/weekly && cp cloud/weekly/*.json state/weekly/ 2>/dev/null || true; cp cloud/learning_log.json state/ 2>/dev/null || true
 
       - name: Optional 10-year test
@@ -65,8 +68,18 @@ jobs:
           python -m brain lab fetch "${{ github.event.inputs.backtest_symbol }}" --exchange ${{ github.event.inputs.exchange }}
           python -m brain lab backtest "${{ github.event.inputs.backtest_symbol }}" $ARGS
 
+      - name: Is the Indian market open today? (skips weekends and NSE/BSE holidays)
+        id: day
+        run: |
+          python -c "from brain.lab.cycle import market_open_today as m; print('open=' + ('yes' if m() else 'no'))" >> "$GITHUB_OUTPUT"
+          echo "evening=${{ github.event.schedule == '50 10 * * 1-5' }}" >> "$GITHUB_OUTPUT"
+
+      - name: After the close - score the locked forecasts, retrain on today's data, self-learn, write the review
+        if: ${{ steps.day.outputs.evening == 'true' && steps.day.outputs.open == 'yes' }}
+        run: python -m brain lab cycle evening
+
       - name: Daily forecast + Bullish/Bearish summary (WhatsApp / email / Telegram / ntfy)
-        if: ${{ github.event_name != 'push' }}
+        if: ${{ github.event_name != 'push' && steps.day.outputs.evening != 'true' && (steps.day.outputs.open == 'yes' || github.event_name == 'workflow_dispatch' || github.event.schedule == '35 3 * * 6') }}
         env:
           MB_WHATSAPP_PHONE: ${{ secrets.MB_WHATSAPP_PHONE }}
           MB_WHATSAPP_APIKEY: ${{ secrets.MB_WHATSAPP_APIKEY }}
@@ -91,6 +104,8 @@ jobs:
           cp ledger_lab/*_journal.sqlite cloud/journals/ 2>/dev/null || true
           cp reports_lab/*.html reports_lab/*_summary.json reports_lab/*_predictions.csv reports_lab/strategy_*.json cloud/reports/ 2>/dev/null || true
           mkdir -p cloud/weekly && cp state/weekly/*.json cloud/weekly/ 2>/dev/null || true; cp state/learning_log.json cloud/ 2>/dev/null || true
+          cp state/learning.json cloud/ 2>/dev/null || true; cp state/latest_after_close.json cloud/ 2>/dev/null || true
+          mkdir -p cloud/live && cp reports_live/* cloud/live/ 2>/dev/null || true
           git config user.name "market-brain-bot"
           git config user.email "market-brain-bot@users.noreply.github.com"
           git add cloud

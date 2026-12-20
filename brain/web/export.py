@@ -37,6 +37,20 @@ def export_static(out="site") -> Path:
                 (o / f"data/candles_{d['key']}_{rng}.json").write_text(json.dumps(c, default=str))
     wp = Path("state/weekly/latest.json")
     (o / "data/weekly.json").write_text(wp.read_text() if wp.exists() else "{}")
+    from . import scorecard as SC
+    try:
+        (o / "data/scorecard.json").write_text(json.dumps(SC.build(latest, review_rows()), default=str))
+    except Exception as e:
+        print("scorecard skipped:", e)
+    from . import history as HI
+    try:
+        (o / "data/history_index.json").write_text(json.dumps({"items": HI.index(latest), "reasons": HI.reasons_json(), "goal": HI.GOAL}))
+        for d in latest:
+            h = HI.build(d)
+            if h:
+                (o / f"data/history_{d['key']}.json").write_text(json.dumps(h, separators=(",", ":"), default=str))
+    except Exception as e:
+        print("history skipped:", e)
     from . import boards as BD
     try:
         (o / "data/board.json").write_text(json.dumps({**BD.board(latest), "against": BD.against_list(latest)}, default=str))

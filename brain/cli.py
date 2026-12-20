@@ -187,6 +187,15 @@ def cmd_lab(args):
     pct = args.pct / 100 if args.pct is not None else None
     if pts is None and pct is None:
         pts = 5.0
+    if args.action == "fetch-js":
+        from .lab.refresh import fetch_js
+        print(fetch_js())
+        return
+    if args.action == "cycle":
+        from .lab import cycle as CY
+        phase, bars = args.symbols[0], (args.symbols[1] if len(args.symbols) > 1 else "online")
+        print(json.dumps(getattr(CY, phase)(bars), indent=1, default=str))
+        return
     if args.action == "import-bundle":
         from .lab.data import import_bundle
         for path in args.symbols:
@@ -318,7 +327,7 @@ def main(argv=None):
     s.add_argument("question", nargs="?", help="question for `agent ask`")
     s.add_argument("--force", action="store_true"); s.add_argument("--model")
     s = sub.add_parser("lab", help="Prediction Lab: any NSE/BSE index or stock, X-point/X-%% forecasts with reasoning")
-    s.add_argument("action", choices=["fetch", "import-bundle", "backtest", "predict", "daily"])
+    s.add_argument("action", choices=["fetch", "import-bundle", "backtest", "predict", "daily", "cycle", "fetch-js"])
     s.add_argument("symbols", nargs="*", help='e.g. "nifty 50" sensex "tata motors" RELIANCE (or a bundle path)')
     s.add_argument("--exchange", default="NSE", choices=["NSE", "BSE"])
     s.add_argument("--points", type=float, help="threshold in index/price points, e.g. 5")

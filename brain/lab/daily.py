@@ -81,7 +81,10 @@ def _validated(inst, thr_tag, timing, out_dir) -> tuple[bool, str]:
 
 
 def run_daily(symbols: list[str], exchange="NSE", points=None, pct=None, timing="pre_open", fetch_latest=True,
-              out_dir="reports_lab", verbose=True, notify_cfg: dict | None = None, progress=None, news: bool = True) -> dict:
+              out_dir="reports_lab", verbose=True, notify_cfg: dict | None = None, progress=None, news: bool = True,
+              record: bool = True) -> dict:
+    """record=False: retrain on the newest data and score earlier forecasts, but don't lock a new forecast
+    (used after the close, so the next morning's pre-open forecast, with Asian openings, is the one locked)."""
     sections, summary, details, skipped = [], {}, [], []
     geo_scan = None
     for q in symbols:
@@ -110,6 +113,12 @@ def run_daily(symbols: list[str], exchange="NSE", points=None, pct=None, timing=
             if progress:
                 progress(f"{inst.name}: no data yet - skipped")
             continue
+        if timing == "pre_open":                    # this morning's Asian opening gaps (0 until they exist)
+            try:
+                from .asia import build_gap_files
+                build_gap_files(data_dir)
+            except Exception:
+                pass
         cfg = make_config(inst, data_dir, sym_points, sym_pct, timing)
         b = Brain(cfg, verbose=False)
         out = b.run(label=f"lab-daily-{inst.key}", mode="live")
@@ -180,7 +189,14 @@ def run_daily(symbols: list[str], exchange="NSE", points=None, pct=None, timing=
             base_simple = base_simple.replace("\n", warn_md, 1)
         jr = ForwardJournal(f"ledger_lab/{inst.key}_{thr_tag}_{timing}_journal.sqlite")
         row = out["results"][1].iloc[-1]
-        wrote = jr.record(last.date().isoformat(), 1, out["meta"]["run_id"], valid,
+        lock = record
+        if record and timing == "pre_open":     # a pre-open forecast must be locked before the 09:15 open
+            from .asia import _next_weekday
+            from .data import _ist_now
+            now = _ist_now()
+            if _next_weekday(pd.Timestamp(last)).date() == now.date() and now.hour * 60 + now.minute >= 9 * 60 + 10:
+                lock = False
+        wrote = lock and jr.record(last.date().isoformat(), 1, out["meta"]["run_id"], valid,
                           {**payload, "close": close, "threshold": thr, "timing": timing,
                            "base_rate": [float(x) for x in row["p_clim"]], "reasoning_md": r["markdown"],
                            "simple_md": r["simple_markdown"], "symbol_name": inst.name, "exchange": inst.exchange,

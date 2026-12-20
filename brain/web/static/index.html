@@ -223,6 +223,25 @@ html:not([data-mood=bullish]):not([data-mood=bearish]) .mood-chip{display:none}
 .st-tab tr[data-rule]{cursor:pointer}.st-tab tr[data-rule]:hover td{background:var(--panel2)}.st-tab tr.on td{background:var(--panel3)}
 .stsvg{width:100%;height:auto;display:block}
 .sec-h{margin:22px 2px 4px;font-size:17px}
+
+.hi-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.hi-chip{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font:inherit;text-align:left}
+.hi-chip span{font-size:12px;color:var(--muted)}.hi-chip.on{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
+.hi-pers{grid-template-columns:repeat(5,1fr)}.hi-per{font:inherit;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px}.hi-per .gbar{flex:none;width:100%;margin:4px 0 2px}.hi-per.on{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 25%,transparent)}
+@media (max-width:1100px){.hi-pers{grid-template-columns:repeat(2,1fr)}}
+.gbar{position:relative;height:8px;border-radius:6px;background:var(--panel3);overflow:visible;flex:1;min-width:80px}.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--bear)}.gbar i.ok{background:var(--bull)}
+.gbar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text);opacity:.7}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;margin:5px 0;font-size:13px}.hbar>i{display:block;height:8px;border-radius:6px;background:var(--bear);opacity:.75}.hbar.ok>i{background:var(--bull)}.hbar>b{text-align:right}
+.hbar.conf{grid-template-columns:minmax(0,1fr) 160px 44px}
+.rz{display:inline-block;font-size:12px;line-height:1.35;padding:3px 8px;border-radius:8px;margin:2px 4px 2px 0;background:var(--panel2);color:var(--text)}
+.rz-plus{background:color-mix(in srgb,var(--bull) 14%,transparent)}.rz-minus{background:color-mix(in srgb,var(--bear) 14%,transparent)}
+.hi-years{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;padding-top:6px}.hy{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;min-width:44px}
+.hy-bar{position:relative;width:26px;height:120px;border-radius:7px;background:var(--panel3)}.hy-bar i{position:absolute;left:0;right:0;bottom:0;border-radius:7px;background:var(--bear);opacity:.8}.hy-bar i.ok{background:var(--bull)}.hy-bar b{position:absolute;left:-5px;right:-5px;height:2px;background:var(--text);opacity:.7}
+.hi-f{margin:4px 0 10px;max-width:280px}
+.hi-row{display:grid;grid-template-columns:150px minmax(0,1.2fr) minmax(0,1.6fr);gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.hi-l{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.hi-m{display:flex;flex-direction:column;gap:2px;font-size:13px}
+@media (max-width:760px){.hi-row{grid-template-columns:1fr}.hi-l{flex-direction:row;gap:10px;align-items:center}.hbar,.hbar.conf{grid-template-columns:minmax(0,1fr) 70px 40px}}
+.pa-last tr[data-pa]{cursor:pointer}.pa-last tr[data-pa]:hover td{background:var(--panel2)}
 @media (max-width:820px){.gtopics{grid-template-columns:1fr}}
 .bell-g{margin:14px 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .bell-row{display:grid;grid-template-columns:52px 1.6fr 82px 1.5fr 104px;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
@@ -484,6 +503,7 @@ details summary{list-style:revert}
       <button data-go="track"><svg width="18" height="18"><use href="#i-track"/></svg><span>Track record</span><kbd>ctrl + 3</kbd></button>
       <button data-go="guess"><svg width="18" height="18"><use href="#i-ask"/></svg><span>Trade (paper test)</span><kbd>ctrl + 4</kbd></button>
       <button data-go="compare"><svg width="18" height="18"><use href="#i-today"/></svg><span>Compare two</span><kbd>ctrl + 5</kbd></button>
+      <button data-go="history"><svg width="18" height="18"><use href="#i-track"/></svg><span>History: predicted vs actual</span><kbd>ctrl + 8</kbd></button>
       <button data-go="markets"><svg width="18" height="18"><use href="#i-globe"/></svg><span>World markets</span><kbd>ctrl + 7</kbd></button>
       <button data-go="learn"><svg width="18" height="18"><use href="#i-learn"/></svg><span>Learn the basics</span><kbd>ctrl + 6</kbd></button>
     </div>
@@ -534,6 +554,8 @@ details summary{list-style:revert}
       <section id="v-track" class="hidden">
         <div class="page-h"><button class="back" data-go="home" aria-label="Back">←</button><h2>Track record</h2></div>
         <p class="page-intro">Every call is saved and locked before the market opens, then marked ✓ or ✗ after the close. This is the honest scorecard. Give it about 3 months (60+ calls) before trusting it.</p>
+        <div id="pa-body"></div>
+        <h3 class="sec-h">Live record (locked before the open)</h3>
         <div class="g3" id="track-stats"></div>
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap" id="track-f">
           <button class="chip on" data-r="">All</button><button class="chip" data-r="right">✓ Right</button><button class="chip" data-r="wrong">✗ Wrong</button><button class="chip" data-r="pending">⏳ Waiting</button><button class="chip" data-r="strong">★ Strong calls</button></div>
@@ -601,6 +623,12 @@ details summary{list-style:revert}
         <p class="page-intro">Made every Saturday at 09:05 (and sent with your morning-message channels): what was called, what happened, and how accurate it has been so far.</p>
         <div id="w-body"></div>
         <div style="display:flex;gap:10px;margin-top:12px" class="live"><button class="btn sm" id="w-make">Make this week's report now</button><button class="btn ghost sm" id="w-send">Make and send it</button></div>
+      </section>
+      <section id="v-history" class="hidden">
+        <div class="page-h"><button class="back" data-go="home" aria-label="Back">←</button><h2>History: predicted vs actual</h2></div>
+        <p class="page-intro">Every forecast next to what the market really did, the share it got right or wrong against the 80% goal, and the likely reason for each result. Sessions up to 18 Dec 2026 are replayed from the 10-year walk-forward test (each forecast used only data from before that day); live, locked forecasts join from 21 Dec.</p>
+        <div id="hi-pick"></div>
+        <div id="hi-body"></div>
       </section>
       <section id="v-markets" class="hidden">
         <div class="page-h"><button class="back" data-go="home" aria-label="Back">←</button><h2>World markets</h2></div>
@@ -758,7 +786,7 @@ details summary{list-style:revert}
     <button data-go="markets"><svg width="22" height="22"><use href="#i-globe"/></svg>Markets</button>
     <button class="r-desk" data-go="tests"><svg width="24" height="24"><use href="#i-test"/></svg>10-yr test</button>
     <button class="r-mob" data-go="guess"><svg width="22" height="22"><use href="#i-ask"/></svg>Trade</button>
-    <button class="r-mob" data-go="track"><svg width="22" height="22"><use href="#i-track"/></svg>Record</button>
+    <button class="r-mob" data-go="history"><svg width="22" height="22"><use href="#i-track"/></svg>History</button>
     <button class="r-desk" data-go="msg"><svg width="24" height="24"><use href="#i-bell"/></svg>Alerts</button>
     <button class="r-desk" data-go="weekly"><svg width="24" height="24"><use href="#i-track"/></svg>Weekly</button>
     <button class="r-desk" data-go="learn"><svg width="24" height="24"><use href="#i-learn"/></svg>Learn</button>
@@ -803,6 +831,111 @@ const post = (path, body) => api(path, {method: "POST", headers: {"Content-Type"
 
 
 
+
+
+
+// ---------------------------------------------------------------- history: predicted vs actual, with reasons
+S.hi = {idx: null, key: null, data: {}, per: "Last 12 months", filt: "all", show: 60};
+async function loadHistory() {
+  if (!S.hi.idx) { try { S.hi.idx = await mget("/api/history_index", "history_index.json"); } catch (e) { $("#hi-body").innerHTML = `<div class="card"><p class="muted">History isn't available yet. Run the 10-year test first.</p></div>`; return; } }
+  const I = S.hi.idx; if (!I.items.length) return;
+  if (!S.hi.key || !I.items.find(x => x.key === S.hi.key)) S.hi.key = I.items[0].key;
+  const gl = I.goal;
+  $("#hi-pick").innerHTML = `<div class="hi-chips">${I.items.map(x => `<button class="hi-chip ${x.key === S.hi.key ? "on" : ""}" data-k="${esc(x.key)}"><b>${esc(x.name)}</b><span class="${x.acc12m >= gl ? "up" : ""}">${pct(x.acc12m)} right · last 12 months</span></button>`).join("")}</div>`;
+  $$("#hi-pick [data-k]").forEach(b => b.onclick = () => { S.hi.key = b.dataset.k; S.hi.show = 60; loadHistory(); });
+  let H = S.hi.data[S.hi.key];
+  if (!H) { $("#hi-body").innerHTML = `<div class="card"><p class="muted">Loading…</p></div>`;
+    try { H = S.hi.data[S.hi.key] = await mget("/api/history?key=" + encodeURIComponent(S.hi.key), "history_" + S.hi.key + ".json"); } catch (e) { return; } }
+  renderHistory(H);
+}
+function hiReason(c) { const R = (S.hi.idx.reasons || {})[c] || {kind: "info", text: c}; return `<span class="rz rz-${R.kind}">${R.kind === "plus" ? "+" : R.kind === "minus" ? "−" : "·"} ${esc(R.text)}</span>`; }
+function goalBar(a, g) { return `<div class="gbar"><i style="width:${Math.round(a * 100)}%" class="${a >= g ? "ok" : ""}"></i><b style="left:${g * 100}%"></b></div>`; }
+function renderHistory(H) {
+  const g = H.goal, u = H.unit || "", P = H.periods.find(p => p.label === S.hi.per) || H.periods[2];
+  const per = H.periods.map(p => `<button class="stat hi-per ${p.label === P.label ? "on" : ""}" data-p="${esc(p.label)}"><span>${esc(p.label)}</span><b class="${p.meets_goal ? "up" : ""}">${pct(p.acc)}</b>
+    <span>${p.right} right · ${p.n - p.right} wrong of ${p.n}</span>${goalBar(p.acc, g)}<span class="small ${p.meets_goal ? "up" : "dn"}">${p.meets_goal ? "Meets the 80% goal" : `${Math.round((g - p.acc) * 100)} points below the 80% goal`}</span></button>`).join("");
+  const gap = Math.round((g - P.acc) * 100);
+  const why = `<div class="card"><h4>${P.meets_goal ? `Why it reached 80% · ${esc(P.label)}` : `Why it is below 80% · ${esc(P.label)}`}</h4>
+    <p class="small">${P.meets_goal ? `It got ${pct(P.acc)} right over ${P.n} sessions.` : `It got <b>${pct(P.acc)}</b> right over ${P.n} sessions, ${gap} points short of 80%. For comparison, simply saying "up" every day would have been right ${pct(P.up_days)} of the time. Next-day moves are close to a coin flip, so no honest tool gets 80% on every day; the reasons below show where the misses come from.`}</p>
+    <div class="g2">
+      <div><div class="small muted" style="margin:6px 0">When it was wrong (${P.n - P.right} sessions), how often each reason was present</div>
+        ${P.miss_reasons.map(w => `<div class="hbar"><span>${hiReason(w.code)}</span><i style="width:${Math.round(w.share * 100)}%"></i><b>${pct(w.share)}</b></div>`).join("") || `<p class="muted small">No misses.</p>`}</div>
+      <div><div class="small muted" style="margin:6px 0">When it was right (${P.right} sessions), what helped</div>
+        ${P.hit_reasons.map(w => `<div class="hbar ok"><span>${hiReason(w.code)}</span><i style="width:${Math.round(w.share * 100)}%"></i><b>${pct(w.share)}</b></div>`).join("")}</div></div>
+    <div class="small muted" style="margin:12px 0 6px">Right % by how sure the tool was (line = 80% goal)</div>
+    ${P.by_confidence.map(b => `<div class="hbar conf"><span>${esc(b.band)} <small class="muted">(${b.n} sessions)</small></span>${goalBar(b.acc, g)}<b class="${b.acc >= g ? "up" : ""}">${pct(b.acc)}</b></div>`).join("")}
+    ${P.best ? `<p class="small" style="margin-top:10px">Nearest to the goal: <b>${esc(P.best.band)}</b> calls were right <b>${pct(P.best.acc)}</b> of the time (${P.best.n} sessions)${P.best.acc >= g ? ", above the 80% goal" : ""}. Trusting only those calls gets closer to 80%, but they are rarer.</p>` : ""}
+    <div class="src">Reasons are read from measured market data for each session (opening gap, intraday turn, size of move, India VIX, oil, rupee, Europe, Asia, geopolitical-risk index, trend state). They show what was going on, not a proven single cause.</div></div>`;
+  const yrs = `<div class="card"><h4>Right % year by year</h4><div class="hi-years">${H.years.map(y => `<div class="hy"><div class="hy-bar"><i style="height:${Math.round(y.acc * 100)}%" class="${y.acc >= g ? "ok" : ""}"></i><b style="bottom:${g * 100}%"></b></div><span>${pct(y.acc)}</span><small>${y.year}</small></div>`).join("")}</div></div>`;
+  const rows = H.rows.filter(r => S.hi.filt === "all" || (S.hi.filt === "right" ? r[7] : !r[7]));
+  const list = `<div class="card"><h4>Every session: predicted vs actual</h4>
+    <div class="seg hi-f">${[["all", "All"], ["right", "Right"], ["wrong", "Wrong"]].map(([k, t]) => `<button data-f="${k}" class="${S.hi.filt === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="hi-list">${rows.slice(0, S.hi.show).map(r => `<div class="hi-row ${r[7] ? "ok" : "bad"}">
+      <div class="hi-l"><b>${esc(fmtDate(r[0]))}</b><span class="pill ${r[7] ? "ok" : "bad"}">${r[7] ? "✓ Right" : "✗ Wrong"}</span>${r[9] ? `<span class="pill">Live · locked before open</span>` : ""}</div>
+      <div class="hi-m"><span>Said <b class="${r[3] === "bullish" ? "up" : r[3] === "bearish" ? "dn" : ""}">${r[1] >= r[2] ? "▲ Up" : "▼ Down"}</b> <small class="muted">${pct(Math.max(r[1], r[2]))} chance${r[3] === "uncertain" ? ", no clear call" : ""}</small></span>
+        <span>Most likely <b>${u}${sgn(r[4])}</b></span><span>Actual <b class="${cls(r[5])}">${u}${sgn(r[5])}</b> <small class="muted">${r[6].toFixed(2)}%</small></span></div>
+      <div class="hi-r">${r[8].map(hiReason).join("")}</div></div>`).join("")}</div>
+    ${rows.length > S.hi.show ? `<button class="btn ghost sm" id="hi-more" style="margin-top:10px">Show 60 more (${rows.length - S.hi.show} left)</button>` : ""}</div>`;
+  $("#hi-body").innerHTML = `<div class="g3 hi-pers">${per}</div>${why}${yrs}${list}`;
+  $$("#hi-body .hi-per").forEach(b => b.onclick = () => { S.hi.per = b.dataset.p; renderHistory(H); });
+  $$("#hi-body [data-f]").forEach(b => b.onclick = () => { S.hi.filt = b.dataset.f; S.hi.show = 60; renderHistory(H); });
+  const m = $("#hi-more"); if (m) m.onclick = () => { S.hi.show += 60; renderHistory(H); };
+}
+
+// ---------------------------------------------------------------- predicted vs actual
+S.sc = {data: null, key: null};
+async function loadScorecard(force) {
+  if (S.sc.data && !force) return S.sc.data;
+  try { S.sc.data = await mget("/api/scorecard", "scorecard.json"); } catch (e) { S.sc.data = null; }
+  return S.sc.data;
+}
+const sgn = x => x == null ? "–" : (x >= 0 ? "+" : "−") + num(Math.abs(x), Math.abs(x) < 20 ? 1 : 0);
+const callTxt = m => ({bullish: "▲ Up", bearish: "▼ Down"}[m] || "= No clear call");
+function lastSessionCard(D) {
+  if (!D || !D.yesterday || !D.yesterday.length) return "";
+  const Y = D.yesterday_summary, u = x => x.kind === "stock" ? "₹" : "";
+  return `<div class="card pa-last"><h4>Last session: what the tool said vs what happened · ${esc(fmtDate(Y.session))}</h4>
+    <div class="small muted">${Y.calls ? `<b>${Y.right} of ${Y.calls}</b> clear calls right · ` : ""}leaned the right way on <b>${Y.lean_right} of ${Y.instruments}</b> · closed inside the 8-in-10 range on <b>${Y.in_range} of ${Y.instruments}</b></div>
+    <div class="lscroll"><table class="ltab"><thead><tr><th></th><th>Tool said</th><th>Most likely</th><th>Actual</th><th>Result</th><th>Right, last 60</th></tr></thead><tbody>
+    ${D.yesterday.map(y => `<tr data-pa="${esc(y.key)}"><td><b>${esc(y.name)}</b></td><td class="${y.mood === "bullish" ? "up" : y.mood === "bearish" ? "dn" : "muted"}">${callTxt(y.mood)} <small class="muted">${pct(y.mood === "bearish" ? y.p_down : y.p_up)}</small></td>
+      <td>${u(y)}${sgn(y.expected)}</td><td class="${cls(y.actual)}"><b>${u(y)}${sgn(y.actual)}</b> <small class="muted">${y.actual_pct != null ? (y.actual_pct * 100).toFixed(2) + "%" : ""}</small></td>
+      <td>${y.call_right == null ? `<span class="pill">${y.lean_right ? "lean ✓" : "lean ✗"}</span>` : `<span class="pill ${y.call_right ? "ok" : "bad"}">${y.call_right ? "✓ Right" : "✗ Wrong"}</span>`}${y.in_range ? "" : ` <span class="pill unc">outside range</span>`}</td>
+      <td>${y.hit60 != null ? pct(y.hit60) : "–"}</td></tr>`).join("")}</tbody></table></div>
+    <div class="src">"Lean" = the side with the bigger chance on days with no clear call. Tap a row for its session-by-session record. Sessions before 21 Dec are replayed from the 10-year walk-forward test (each made only with data from before that day); from 21 Dec they come from the locked live journal.</div></div>`;
+}
+function paChart(R) {
+  const rows = R.rows.slice().reverse(), n = rows.length; if (n < 2) return "";
+  const W = 760, H = 230, P = 54, vals = rows.flatMap(r => [r.lo, r.hi, r.actual]), lo = Math.min(...vals), hi = Math.max(...vals);
+  const bw = (W - P - 8) / n, X = i => P + i * bw + bw / 2, Y = v => 10 + (hi - v) / Math.max(1e-9, hi - lo) * (H - 34);
+  const u = R.kind === "stock" ? "₹" : "";
+  return `<svg viewBox="0 0 ${W} ${H}" class="stsvg" role="img" aria-label="Predicted range and actual move per session">
+    <line x1="${P}" x2="${W - 8}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/>
+    <text x="${P - 6}" y="${Y(hi) + 4}" font-size="11" fill="var(--muted)" text-anchor="end">${u}${sgn(hi)}</text><text x="${P - 6}" y="${Y(lo) + 4}" font-size="11" fill="var(--muted)" text-anchor="end">${u}${sgn(lo)}</text>
+    ${rows.map((r, i) => `<rect x="${(X(i) - bw * 0.32).toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" y="${Y(r.hi).toFixed(1)}" height="${Math.max(1, Y(r.lo) - Y(r.hi)).toFixed(1)}" rx="2" fill="var(--panel3)"/>
+      <line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${Y(0).toFixed(1)}" y2="${Y(r.actual).toFixed(1)}" stroke="${r.actual >= 0 ? "var(--bull)" : "var(--bear)"}" stroke-width="${Math.max(2, bw * 0.34).toFixed(1)}"/>
+      ${r.expected != null ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(r.expected).toFixed(1)}" r="${Math.max(1.8, Math.min(3.2, bw * 0.22)).toFixed(1)}" fill="var(--text)"/>` : ""}
+      ${r.call_right != null ? `<text x="${X(i).toFixed(1)}" y="${H - 6}" font-size="${bw > 14 ? 10 : 8}" text-anchor="middle" fill="${r.call_right ? "var(--bull)" : "var(--bear)"}">${r.call_right ? "✓" : "✗"}</text>` : ""}`).join("")}
+  </svg><div class="legend"><span>▮ actual move</span><span style="opacity:.8">▭ predicted 8-in-10 range</span><span>● most likely move</span><span>✓ / ✗ clear calls</span></div>`;
+}
+async function loadPA() {
+  const el = $("#pa-body"); if (!el) return; const D = await loadScorecard();
+  if (!D || !D.items || !D.items.length) { el.innerHTML = ""; return; }
+  const R = D.items.find(x => x.key === S.sc.key) || D.items[0]; S.sc.key = R.key;
+  const u = R.kind === "stock" ? "₹" : "", st = (k, t) => { const a = R[k]; return `<div class="stat"><span>${t}</span><b>${a.calls_right != null ? pct(a.calls_right) : "–"}</b><span>${a.calls} clear calls · leaned right ${pct(a.lean_right)} · inside range ${pct(a.in_range)}</span></div>`; };
+  el.innerHTML = `<div class="card"><h4>Predicted vs actual, session by session</h4>
+    <div class="strat-top"><select class="in" id="pa-pick">${D.items.map(x => `<option value="${esc(x.key)}" ${x.key === R.key ? "selected" : ""}>${esc(x.name)} · ${esc(x.threshold || "")}</option>`).join("")}</select></div>
+    <div class="g3">${st("last20", "Last 20 sessions")}${st("last60", "Last 60 sessions")}${st("last250", "Last 250 sessions (1 year)")}</div>
+    ${paChart(R)}
+    <details open><summary class="small">Every session (newest first)</summary><div class="lscroll"><table class="ltab"><thead><tr><th>Session</th><th>Tool said</th><th>Chance</th><th>Most likely</th><th>8-in-10 range</th><th>Actual</th><th>Result</th></tr></thead><tbody>
+      ${R.rows.map(r => `<tr><td>${esc(fmtDate(r.session || r.made_after))}</td><td class="${r.mood === "bullish" ? "up" : r.mood === "bearish" ? "dn" : "muted"}">${callTxt(r.mood)}</td><td>${pct(r.p_up)} up · ${pct(r.p_down)} down</td>
+        <td>${u}${sgn(r.expected)}</td><td class="small">${u}${sgn(r.lo)} to ${u}${sgn(r.hi)}</td><td class="${cls(r.actual)}"><b>${u}${sgn(r.actual)}</b></td>
+        <td>${r.call_right == null ? `<span class="pill">${r.lean_right ? "lean ✓" : "lean ✗"}</span>` : `<span class="pill ${r.call_right ? "ok" : "bad"}">${r.call_right ? "✓" : "✗"}</span>`}${r.in_range ? "" : ` <span class="pill unc">outside</span>`}</td></tr>`).join("")}</tbody></table></div></details>
+    <div class="src">Median gap between the most likely move and the actual move over 60 sessions: ${u}${num(R.last60.median_error, 0)}. Market rose on ${pct(R.last60.up_days)} of those sessions. Replayed sessions come from the 10-year walk-forward test (each forecast used only data from before that session); live sessions are added below as they are scored.</div></div>`;
+  $("#pa-pick").onchange = e => { S.sc.key = e.target.value; loadPA(); };
+}
+async function fillLastSession() { const el = $("#home-pa"); if (!el) return; const D = await loadScorecard(); if (!D || !$("#home-pa")) return;
+  $("#home-pa").innerHTML = lastSessionCard(D);
+  $$("#home-pa [data-pa]").forEach(tr => tr.onclick = () => { S.sc.key = tr.dataset.pa; go("track"); }); }
 
 // ---------------------------------------------------------------- world markets page, market moods, going against the market
 S.board = null; S.mkRegion = "";
@@ -1078,11 +1211,11 @@ document.addEventListener("click", e => { const j = e.target.closest && e.target
 // ---------------------------------------------------------------- navigation
 function go(v) {
   S.view = v; document.body.dataset.view = v;
-  ["home", "ask", "tests", "track", "msg", "settings", "guess", "compare", "weekly", "learn", "markets"].forEach(x => $("#v-" + x).classList.toggle("hidden", x !== v));
+  ["home", "ask", "tests", "track", "msg", "settings", "guess", "compare", "weekly", "learn", "markets", "history"].forEach(x => $("#v-" + x).classList.toggle("hidden", x !== v));
   $$("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === v && !b.classList.contains("back")));
   $("#status").classList.toggle("hidden", v !== "home");
-  if (v === "tests") loadTests(); if (v === "track") loadReview(); if (v === "settings" || v === "msg") loadSettings();
-  if (v === "guess") { loadStrategy(); loadGuesses(); } if (v === "compare") initCompare(); if (v === "weekly") loadWeekly(); if (v === "learn") loadLearn(); if (v === "markets") loadMarkets();
+  if (v === "tests") loadTests(); if (v === "track") { loadPA(); loadReview(); } if (v === "settings" || v === "msg") loadSettings();
+  if (v === "guess") { loadStrategy(); loadGuesses(); } if (v === "compare") initCompare(); if (v === "weekly") loadWeekly(); if (v === "learn") loadLearn(); if (v === "markets") loadMarkets(); if (v === "history") loadHistory();
   if (v === "msg") loadAlertsUI(); if (v === "settings") { loadFeedsUI(); loadUpdatesUI(false); }
   if (v !== "home") setMood(marketMood()); else renderHome();
   $("#scroll").scrollTop = 0; window.scrollTo(0, 0);
@@ -1340,10 +1473,10 @@ function renderHome() {
       ${(S.watch.movers.gainers.length || S.watch.movers.losers.length) ? `<div class="mv">
         <div class="card"><h4>▲ Top gainers on your list</h4>${S.watch.movers.gainers.map(x => `<div class="mvr" data-key="${esc(x.key)}"><span>${esc(x.name)}<span class="exch">${esc(x.exchange)}</span></span><span class="qr"><b>${num(x.ltp)}</b><small class="up">${chg(x.change, x.pct)}</small></span></div>`).join("") || '<p class="small muted">None today.</p>'}</div>
         <div class="card"><h4>▼ Top losers on your list</h4>${S.watch.movers.losers.map(x => `<div class="mvr" data-key="${esc(x.key)}"><span>${esc(x.name)}<span class="exch">${esc(x.exchange)}</span></span><span class="qr"><b>${num(x.ltp)}</b><small class="dn">${chg(x.change, x.pct)}</small></span></div>`).join("") || '<p class="small muted">None today.</p>'}</div></div>` : ""}
-      <div id="home-boards"></div><div id="bell-home"></div>${S.strip.length > 4 ? `<div class="card" id="glob-home"><h4>Global markets</h4><div class="regions">${S.strip.slice(4).map(t => `<span>${esc(t.label)} <b>${num(t.ltp, 2)}</b> <b class="${cls(t.change)}">${t.pct >= 0 ? "▲" : "▼"} ${(Math.abs(t.pct) * 100).toFixed(2)}%</b></span>`).join("")}</div>
+      <div id="home-pa"></div><div id="home-boards"></div><div id="bell-home"></div>${S.strip.length > 4 ? `<div class="card" id="glob-home"><h4>Global markets</h4><div class="regions">${S.strip.slice(4).map(t => `<span>${esc(t.label)} <b>${num(t.ltp, 2)}</b> <b class="${cls(t.change)}">${t.pct >= 0 ? "▲" : "▼"} ${(Math.abs(t.pct) * 100).toFixed(2)}%</b></span>`).join("")}</div>
         <div class="src">Last close of each market (Yahoo Finance). India opens after Asia and before Europe; the US closed overnight.</div></div>` : ""}
       </div>`;
-    fillHomeBoards();
+    fillHomeBoards(); fillLastSession();
     if ($("#bell-home")) { const nk = (S.latest.find(x => x.key === "NIFTY50") || S.latest.find(x => x.kind === "index") || {}).key;
       if (nk) loadBell(nk).then(P => { if (P && $("#bell-home")) { $("#bell-home").innerHTML = bellCard(P, "Nifty", true); const g = $("#glob-home"); if (g) g.remove(); } }); }
     $$("#v-home .idx button[data-sel]").forEach(b => b.onclick = () => { S.sel = b.dataset.sel; mbStore.setItem("mb-sel", S.sel); renderHome(); $("#scroll").scrollTop = 0; });
@@ -1388,7 +1521,8 @@ function renderHome() {
         tb.innerHTML = `<div class="empty small">Loading…</div>`; const q = await loadQuote(d); if (S.tab !== "overview" && S.tab !== "technicals") return;
         tb.innerHTML = S.tab === "overview" ? overviewTab(d, q) : technicalsTab(d, q);
       } else if (S.tab === "vsmkt") { tb.innerHTML = `<div class="empty small">Loading…</div>`; const h = await vsTab(d); if (S.tab === "vsmkt") tb.innerHTML = h;
-      } else if (S.tab === "health") tb.innerHTML = healthTab(d);
+      } else if (S.tab === "health") { tb.innerHTML = `<div class="card"><h4>Predicted vs actual</h4><div class="small muted">Every recent session for ${esc(d.name)}: what the tool said, the range it gave, and how the market really did.</div><div style="margin-top:10px"><button class="btn ghost sm" id="pa-open">Open predicted vs actual →</button></div></div>` + healthTab(d);
+        $("#pa-open").onclick = () => { S.sc.key = d.key; go("track"); }; }
       else if (S.tab === "world") { tb.innerHTML = `<div id="bell-w"></div>` + (worldCard(d) || ""); fillBell($("#bell-w"), d.key, d.name, false); }
       else tb.innerHTML = (geoCard(d, true) + newsCard(d)) || `<div class="empty">News check is switched off or has not run yet.</div>`;
     };
@@ -1735,7 +1869,7 @@ $$("#seg button").forEach(b => b.onclick = () => { S.k = b.dataset.k; $$("#seg b
 $$("#moods .chip").forEach(c => c.onclick = () => { const m = c.dataset.m; S.moods.has(m) ? S.moods.delete(m) : S.moods.add(m); c.classList.toggle("on"); renderList(); });
 $("#q").addEventListener("input", () => { renderList(); if (S.view === "track") renderReview(); });
 document.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey)) return;
-  const k = {f: () => $("#q").focus(), 1: () => go("home"), 2: () => go("ask"), 3: () => go("track"), 4: () => go("guess"), 5: () => go("compare"), 6: () => go("learn"), 7: () => go("markets")}[e.key.toLowerCase()];
+  const k = {f: () => $("#q").focus(), 1: () => go("home"), 2: () => go("ask"), 3: () => go("track"), 4: () => go("guess"), 5: () => go("compare"), 6: () => go("learn"), 7: () => go("markets"), 8: () => go("history")}[e.key.toLowerCase()];
   if (k) { e.preventDefault(); k(); } });
 
 (async function init() {

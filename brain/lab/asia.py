@@ -15,9 +15,14 @@ import pandas as pd
 FILES = ["nikkei.csv", "kospi.csv", "hangseng.csv", "shanghai.csv"]
 
 
+# NSE/BSE weekday trading holidays (from the exchange's published list); used only to name the coming session
+NSE_HOLIDAYS = {pd.Timestamp(x) for x in ("2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25")}
+
+
 def _next_weekday(d: pd.Timestamp) -> pd.Timestamp:
+    """The next Indian trading session after d (skips weekends and known NSE holidays)."""
     d = d + pd.Timedelta(days=1)
-    while d.weekday() >= 5:
+    while d.weekday() >= 5 or d.normalize() in NSE_HOLIDAYS:
         d += pd.Timedelta(days=1)
     return d
 

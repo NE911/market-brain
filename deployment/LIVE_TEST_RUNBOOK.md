@@ -1,0 +1,45 @@
+# Five-day live test: runbook (21, 22, 23, 24 and 28 Dec 2026)
+
+NSE/BSE are closed on Fri 25 Dec (Christmas), so the five working days are Mon 21, Tue 22, Wed 23,
+Thu 24 and Mon 28 Dec. Research and paper testing only: no orders, no trading.
+
+## Morning (07:35 IST: all Asian markets are open by 07:00 IST; the run takes ~25–30 min and must finish before 09:15)
+1. Built-in browser: open `https://query1.finance.yahoo.com/v8/finance/chart/%5ENSEI?range=5d&interval=1d`
+   so the page origin is query1.
+2. Run `deployment/fetch_recent.js` with javascript_tool. It returns JSON for every ticker on file:
+   the last 3 daily bars, including today's opening bar for Japan, Korea, Hong Kong, China and Australia.
+3. Write the JSON to `live_bars/<date>_morning.json`.
+4. In the background, run `python3 -m brain lab cycle morning live_bars/<date>_morning.json`. It:
+   - merges the bars, keeping Asia's still-open bars only for the opening gaps;
+   - retrains every model;
+   - locks each pre-open forecast in its hash-chained journal.
+
+   It takes about 25–30 minutes for 20 instruments.
+5. Re-export the site (`python3 -m brain web export --out site`), then:
+   - update the Market Brain artifact;
+   - rebuild `market-brain-site.zip` in Downloads;
+   - tell the user the calls in a short message.
+
+## Evening (16:15 IST, after the 15:30 close)
+1. Same fetch, saved as `live_bars/<date>_evening.json`.
+2. In the background, run `python3 -m brain lab cycle evening live_bars/<date>_evening.json`. It:
+   - merges the closes;
+   - retrains every model on data including today (no new lock);
+   - scores the morning's forecasts;
+   - runs the after-close Nifty/Sensex forecasts;
+   - refreshes the self-learning profiles;
+   - writes `reports_live/<date>_review.md`, with every call vs the result and likely reasons.
+3. Export, update the artifact and rebuild the zip.
+4. Send the user that day's predicted-vs-actual and what was learnt.
+
+## After the last evening (28 Dec)
+Write a five-day summary:
+- live right % against the 10-year replay;
+- the reasons behind the misses;
+- whether any learning rule changed.
+
+Save it to the project. Be honest: five sessions (about 100 calls across 20 instruments, which are strongly correlated) can't confirm or rule out the replayed accuracy.
+
+## If something fails
+- **Browser pane offline (PC asleep):** say so. A later run can catch up, because each evening fetch carries the last 3 bars. A missed morning means no locked forecast that day; never back-fill one after the open.
+- **Morning run still going at 09:15:** forecasts that weren't locked in time are not counted.

@@ -160,3 +160,18 @@ class TestOTA(unittest.TestCase):
                 if st.get("pending") and st["pending"] not in st["bad"] and not st.get("trying"):
                     st["trying"] = st.pop("pending"); st["attempts"] = 0
             self.assertEqual(st.get("trying"), "2026.12.21.0900")
+
+
+class HistoryTest(unittest.TestCase):
+    def test_reasons_fit_result(self):
+        import pandas as pd
+        from brain.web import history as H
+        base = dict(p_up=0.7, p_down=0.25, asia=0.004, normal=0.006, gap=0.003, oc=-0.01, vix=0.1, asia_day=0.0,
+                    dax=0.0, crude=0.0, inr=0.0, gpr=0.5, regime="High-vol range-bound", actual_pct=-0.007, actual_points=-150)
+        wrong = H.reasons_for(pd.Series({**base, "correct": 0}))
+        self.assertIn("gap_reversed", wrong)
+        self.assertIn("vix_up", wrong)
+        self.assertTrue(all(H.REASONS[c][0] != "plus" for c in wrong))
+        right = H.reasons_for(pd.Series({**base, "correct": 1, "oc": 0.004, "actual_pct": 0.007, "actual_points": 150, "vix": 0.0}))
+        self.assertTrue(all(H.REASONS[c][0] != "minus" for c in right))
+        self.assertIn("conf_hi", right)

@@ -572,6 +572,20 @@ class Handler(BaseHTTPRequestHandler):
                     sp = Path("reports_lab") / f"strategy_{Path(stem).name}.json"
                     return self._json(json.loads(sp.read_text()) if sp.exists() else {})
                 return self._json(ST.index())
+            if p in ("/api/history", "/api/history_index"):
+                from . import history as HI
+                lp = Path("state/latest.json")
+                latest = list(json.loads(lp.read_text()).values()) if lp.exists() else []
+                if p == "/api/history_index":
+                    return self._json({"items": HI.index(latest), "reasons": HI.reasons_json(), "goal": HI.GOAL})
+                key = (q.get("key") or [""])[0]
+                d = next((x for x in latest if x.get("key") == key), None)
+                return self._json((HI.build(d) if d else None) or {})
+            if p == "/api/scorecard":
+                from . import scorecard as SC
+                lp = Path("state/latest.json")
+                latest = list(json.loads(lp.read_text()).values()) if lp.exists() else []
+                return self._json(SC.build(latest, review_rows()))
             if p == "/api/version":
                 from .. import ota as OTA
                 if (q.get("check") or ["0"])[0] == "1":

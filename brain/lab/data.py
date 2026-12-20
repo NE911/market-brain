@@ -123,6 +123,20 @@ def adjust_corporate_actions(df: pd.DataFrame, inst: Instrument, bench: pd.DataF
     return df.reset_index(), notes
 
 
+def _ist_now():
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=5, minutes=30)))
+
+
+def _complete_only(df: pd.DataFrame) -> pd.DataFrame:
+    """Drop today's Indian bar while the session is still running (before 15:45 IST): a part-day bar
+    would leak the morning's moves into a forecast and isn't a real close."""
+    now = _ist_now()
+    if now.hour * 60 + now.minute < 15 * 60 + 45:
+        df = df[df["date"].dt.date != now.date()]
+    return df
+
+
 def prepare(inst: Instrument) -> tuple[Path, list[str]]:
     """Build data_lab/<KEY>/ with instrument.csv, bench.csv and the global files."""
     src = raw_path(inst.ticker)
@@ -130,8 +144,8 @@ def prepare(inst: Instrument) -> tuple[Path, list[str]]:
         raise FileNotFoundError(f"No data for {inst.ticker}. Run: python -m brain lab fetch \"{inst.name}\" "
                                 f"(on a PC with internet), or import a bundle.")
     d = LAB / inst.key; d.mkdir(parents=True, exist_ok=True)
-    df = pd.read_csv(src, parse_dates=["date"])
-    bench = pd.read_csv(raw_path(inst.benchmark), parse_dates=["date"]) if inst.benchmark and raw_path(inst.benchmark).exists() else None
+    df = _complete_only(pd.read_csv(src, parse_dates=["date"]))
+    bench = _complete_only(pd.read_csv(raw_path(inst.benchmark), parse_dates=["date"])) if inst.benchmark and raw_path(inst.benchmark).exists() else None
     df, notes = adjust_corporate_actions(df, inst, bench)
     df[["date", "open", "high", "low", "close", "volume"]].to_csv(d / "instrument.csv", index=False)
     if bench is not None:
