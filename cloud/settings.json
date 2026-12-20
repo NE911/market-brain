@@ -1,0 +1,116 @@
+{
+ "watchlist": [
+  {
+   "symbol": "nifty 50",
+   "exchange": "NSE",
+   "points": 5
+  },
+  {
+   "symbol": "sensex",
+   "exchange": "BSE",
+   "points": 5
+  },
+  {
+   "symbol": "bank nifty",
+   "exchange": "NSE",
+   "points": 10
+  },
+  {
+   "symbol": "nifty it",
+   "exchange": "NSE",
+   "pct": 0.5
+  },
+  {
+   "symbol": "nifty pharma",
+   "exchange": "NSE",
+   "pct": 0.5
+  },
+  {
+   "symbol": "nifty auto",
+   "exchange": "NSE",
+   "pct": 0.5
+  },
+  {
+   "symbol": "nifty fmcg",
+   "exchange": "NSE",
+   "pct": 0.5
+  },
+  {
+   "symbol": "nifty metal",
+   "exchange": "NSE",
+   "pct": 0.5
+  },
+  {
+   "symbol": "nifty psu bank",
+   "exchange": "NSE",
+   "pct": 0.5
+  },
+  {
+   "symbol": "reliance",
+   "exchange": "NSE",
+   "points": 2
+  },
+  {
+   "symbol": "hdfc bank",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "icici bank",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "infosys",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "tcs",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "bharti airtel",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "sbi",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "l&t",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "itc",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "hindustan unilever",
+   "exchange": "NSE",
+   "pct": 1
+  },
+  {
+   "symbol": "tata motors",
+   "exchange": "NSE",
+   "pct": 1
+  }
+ ],
+ "timing": "pre_open",
+ "auto_fetch": true,
+ "notify_after_daily": true,
+ "notify": {},
+ "alerts": {
+  "strong_call": true,
+  "call_flip": true,
+  "big_news": true,
+  "price": []
+ },
+ "news_check": true,
+ "update_repo": "NE911/market-brain"
+}

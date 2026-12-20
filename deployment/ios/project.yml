@@ -1,0 +1,27 @@
+# XcodeGen project (https://github.com/yonaskolb/XcodeGen): `xcodegen` turns this into MarketBrain.xcodeproj.
+name: MarketBrain
+options:
+  bundleIdPrefix: ai.marketbrain
+  deploymentTarget: { iOS: "16.0" }
+targets:
+  MarketBrain:
+    type: application
+    platform: iOS
+    sources: [MarketBrain]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.marketbrain.app
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Market Brain
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Open Market Brain running on your PC over your home Wi-Fi or Tailscale."
+    info:
+      path: MarketBrain/Info.plist
+      properties:
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true, NSAllowsLocalNetworking: true }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

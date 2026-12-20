@@ -1,0 +1,56 @@
+name: Publish over-the-air update
+
+# Every change to the app's code becomes an update package that the PC app and the Android app pick up
+# by themselves (brain/ota.py, mb_boot.py). The website is rebuilt by the "daily" workflow on the same push.
+on:
+  push:
+    branches: [main]
+    paths: ["brain/**", "requirements.txt", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ota-release
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Stamp the version (time of the last code change)
+        run: |
+          V=$(date -u -d @"$(git log -1 --format=%ct -- brain requirements.txt)" +%Y.%m.%d.%H%M)
+          echo "$V" > brain/VERSION
+          echo "${{ github.repository }}" > brain/UPDATE_SOURCE
+          echo "V=$V" >> "$GITHUB_ENV"
+      - name: Quick checks before publishing
+        run: |
+          pip install -q -r requirements.txt
+          python -m unittest discover -s tests
+      - name: Build the package and its manifest
+        run: |
+          find brain -name __pycache__ -prune -exec rm -rf {} +
+          zip -qr market_brain_code.zip brain requirements.txt
+          SHA=$(sha256sum market_brain_code.zip | cut -d' ' -f1); SIZE=$(stat -c%s market_brain_code.zip)
+          NOTES=$(git log -1 --format=%s -- brain requirements.txt | head -c 300)
+          python - "$V" "$SHA" "$SIZE" "$NOTES" <<'PY'
+          import json, sys, datetime
+          v, sha, size, notes = sys.argv[1:5]
+          repo = "${{ github.repository }}"
+          json.dump({"version": v, "sha256": sha, "size": int(size), "notes": notes,
+                     "published": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+                     "code_url": f"https://github.com/{repo}/releases/download/ota/market_brain_code.zip"},
+                    open("manifest.json", "w"), indent=1)
+          PY
+          cat manifest.json
+      - name: Publish to the "ota" release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view ota >/dev/null 2>&1 || gh release create ota --title "Market Brain updates (over the air)" \
+            --notes "Update package used by the Market Brain apps. Do not delete." --prerelease
+          gh release upload ota market_brain_code.zip manifest.json --clobber

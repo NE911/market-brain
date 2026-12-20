@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Market Brain</title>
+<style>
+:root{--ink:#14202e;--muted:#5d6b7a;--line:#e3e8ee;--bg:#f5f7fa;--card:#fff;--brand:#0f2a4a;--accent:#2f6fdb;
+--bull:#16875a;--bull-bg:#e6f6ee;--bear:#c2362b;--bear-bg:#fdecea;--unc:#7a6a2a;--unc-bg:#fbf5e1;--radius:14px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,Segoe UI,Roboto,"Noto Sans",sans-serif}
+header{background:var(--brand);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:20}
+header .row{display:flex;align-items:center;gap:10px;max-width:980px;margin:0 auto}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}header .sub{font-size:12px;opacity:.75}
+.seg{margin-left:auto;display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#fff;padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:14px 14px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;
+padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer;min-width:62px}
+nav button .ic{font-size:20px;line-height:1}nav button.on{color:var(--accent);font-weight:700}
+@media(min-width:900px){nav{position:sticky;top:58px;bottom:auto;border:0;border-bottom:1px solid var(--line);justify-content:center;gap:8px}
+nav button{flex-direction:row;font-size:14px;gap:6px}main{padding-bottom:40px}}
+h2{font-size:17px;margin:18px 0 8px}.muted{color:var(--muted)}.small{font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.bullish{background:var(--bull-bg);color:var(--bull)}.sideways{background:#eef1f5;color:#44505e}.bearish{background:var(--bear-bg);color:var(--bear)}.uncertain{background:var(--unc-bg);color:var(--unc)}
+.fc-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}.fc-head .name{font-weight:700;font-size:16px}
+.fc-head .meta{font-size:12px;color:var(--muted)}.fc-head .pill{margin-left:auto}
+.bars{margin:10px 0 4px}.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.bar .lbl{width:132px;color:var(--muted)}.bar .track{flex:1;height:10px;background:#eef1f5;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px}.bar .v{width:40px;text-align:right;font-weight:600}
+.explain{margin-top:8px;font-size:14px}.explain h3{display:none}.explain table{border-collapse:collapse;font-size:13px;margin:6px 0}
+.explain td,.explain th{padding:3px 8px;border-bottom:1px solid var(--line)}.explain ul{padding-left:18px;margin:4px 0}
+.explain blockquote{margin:6px 0;padding:8px 10px;background:var(--unc-bg);border-radius:8px}
+.warn{background:var(--unc-bg);color:#5b4b10;border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.filters input,.filters select,input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.filters input{flex:1;min-width:180px}input,select{max-width:100%}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;padding:10px 16px;border-radius:12px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid #c9d8f5}.btn:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+.job{display:flex;align-items:center;gap:10px;background:#eef4ff;border:1px solid #cfe0fb;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.spin{width:16px;height:16px;border:2px solid #b9cdf5;border-top-color:var(--accent);border-radius:50%;animation:s 0.9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}table.t th,table.t td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:600;font-size:12px}
+.ok{color:var(--bull);font-weight:700}.bad{color:var(--bear);font-weight:700}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:20px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;margin-top:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin:24px 0 8px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="row">
+  <div><h1>📈 Market Brain</h1><div class="sub" id="hdr-sub">Next-day market forecasts · research only</div></div>
+  <div class="seg" role="group" aria-label="Explanation style">
+    <button id="m-simple" class="on" title="Plain-language explanations">Simple</button>
+    <button id="m-tech" title="Full technical detail">Technical</button>
+  </div>
+</div></header>
+
+<nav id="nav">
+  <button data-tab="today" class="on"><span class="ic">☀️</span>Today</button>
+  <button data-tab="ask"><span class="ic">🔎</span>Ask</button>
+  <button data-tab="test"><span class="ic">🧪</span>10-yr test</button>
+  <button data-tab="track"><span class="ic">✅</span>Track record</button>
+  <button data-tab="settings"><span class="ic">⚙️</span>Settings</button>
+</nav>
+
+<main>
+  <div id="jobbox"></div>
+
+  <!-- TODAY -->
+  <section id="tab-today">
+    <div class="card simple-only" id="today-intro">
+      <b>What is this?</b> Every trading day, Market Brain says whether an index or share is more likely to go
+      <span class="pill bullish">UP · Bullish 🐂</span> or <span class="pill bearish">DOWN · Bearish 🐻</span> on the next trading day,
+      by at least an amount you choose (for example <i>Nifty up 5 points</i> or <i>Reliance down ₹2</i>), and explains why.
+      It is a forecast, not a promise - about 6 in 10 are right for Nifty in our 10-year test.
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn live-only" id="run-daily">▶ Run today's forecast</button>
+      <span class="muted small" id="today-note"></span>
+    </div>
+    <div class="filters">
+      <input id="f-q" placeholder="Filter: name or symbol (e.g. tata, nifty)">
+      <select id="f-kind"><option value="">Index + stock</option><option value="index">Indices</option><option value="stock">Stocks</option></select>
+      <select id="f-ex"><option value="">NSE + BSE</option><option value="NSE">NSE</option><option value="BSE">BSE</option></select>
+      <select id="f-mood"><option value="">All calls</option><option value="bullish">Bullish 🐂</option><option value="bearish">Bearish 🐻</option><option value="uncertain">Uncertain ⚖️</option><option value="sideways">Sideways ↔️</option></select>
+    </div>
+    <div id="today-list"></div>
+  </section>
+
+  <!-- ASK -->
+  <section id="tab-ask" class="hidden">
+    <div class="card">
+      <b>Ask about any index or share</b>
+      <div class="muted small">Type a name like <i>Nifty 50</i>, <i>Sensex</i>, <i>Bank Nifty</i>, <i>Tata Motors</i>, <i>Reliance</i>, or an NSE symbol like <i>INFY</i>.</div>
+      <div class="chips" id="ask-chips"></div>
+      <div class="grid">
+        <div><label class="f">Index or share</label><input id="a-sym" placeholder="e.g. Tata Motors" list="sym-list"></div>
+        <div><label class="f">Exchange</label><select id="a-ex"><option>NSE</option><option>BSE</option></select></div>
+        <div><label class="f">Move size</label><div style="display:flex;gap:6px"><input id="a-amt" type="number" step="0.5" min="0" value="5" style="width:90px">
+          <select id="a-unit"><option value="points">points / ₹</option><option value="pct">%</option></select></div></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn live-only" id="a-go">🔮 Forecast next trading day</button>
+        <button class="btn ghost live-only" id="a-test">🧪 Test it on 10 years</button>
+      </div>
+      <div class="muted small" style="margin-top:8px">First time for a new share: downloads its data and learns 10 years of history - usually 1-3 minutes.</div>
+      <div class="warn static-only hidden">This online copy only shows the daily results. To ask about new shares, use the app on your PC or phone.</div>
+    </div>
+    <div id="ask-result"></div>
+    <datalist id="sym-list"></datalist>
+  </section>
+
+  <!-- TEST -->
+  <section id="tab-test" class="hidden">
+    <div class="card simple-only"><b>Does it really work?</b> Here the tool replays the last 10 years day by day. On each day it only uses
+      what was known <i>before</i> that day, makes a forecast, then checks it against what really happened. We also run a
+      <b>placebo</b> - the same tool trained on shuffled answers. If the placebo scored well too, the test would be cheating; it doesn't.</div>
+    <div id="test-list"></div>
+    <div class="card live-only"><b>Test another share or index</b> - use the <b>Ask</b> tab and press <i>Test it on 10 years</i>.</div>
+  </section>
+
+  <!-- TRACK RECORD -->
+  <section id="tab-track" class="hidden">
+    <div class="card simple-only"><b>Every forecast, checked against reality.</b> Each forecast is saved (and locked) before the market opens.
+      After the close we mark it ✅ right or ❌ wrong. This is the honest scorecard - give it about 3 months (60+ forecasts) before trusting it.</div>
+    <div class="grid" id="track-stats"></div>
+    <div class="filters">
+      <input id="t-q" placeholder="Filter by name">
+      <select id="t-res"><option value="">All</option><option value="right">✅ Right</option><option value="wrong">❌ Wrong</option><option value="pending">⏳ Pending</option></select>
+    </div>
+    <div class="card" style="padding:4px 8px;overflow-x:auto"><table class="t" id="track-table"></table></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="hidden">
+    <div class="card live-only">
+      <b>My list</b> <span class="muted small">- shares and indices for the daily forecast</span>
+      <table class="t" id="wl-table" style="margin-top:6px"></table>
+      <div class="grid" style="margin-top:8px">
+        <input id="wl-sym" placeholder="Add: e.g. Infosys or HDFCBANK" list="sym-list">
+        <select id="wl-ex"><option>NSE</option><option>BSE</option></select>
+        <div style="display:flex;gap:6px;min-width:0"><input id="wl-amt" type="number" step="0.5" value="5" style="width:70px;min-width:0"><select id="wl-unit" style="flex:1;min-width:0"><option value="points">points/₹</option><option value="pct">%</option></select></div>
+        <button class="btn ghost" id="wl-add">+ Add</button>
+      </div>
+      <label class="f">Forecast time</label>
+      <select id="s-timing" style="width:100%"><option value="pre_open">Before the open (08:45) - best</option><option value="after_close">After the close</option></select>
+      <label class="f"><input type="checkbox" id="s-fetch"> Download fresh market data automatically (needs internet)</label>
+    </div>
+    <div class="card live-only">
+      <b>Morning message</b> <span class="muted small">- a one-line Bullish / Bearish summary after each daily forecast. All free; fill in only what you want.</span>
+      <label class="f"><input type="checkbox" id="s-notify"> Send the summary after each daily forecast</label>
+      <details class="more" open><summary>WhatsApp (free via CallMeBot - personal use)</summary>
+        <div class="muted small">One-time setup: add CallMeBot's number to your contacts and send it "I allow callmebot to send me messages" on WhatsApp.
+          It replies with your API key. Instructions: callmebot.com → WhatsApp → Free API.</div>
+        <div class="grid"><input id="n-wa-phone" placeholder="+91 98xxxxxxx"><input id="n-wa-key" placeholder="API key"></div></details>
+      <details class="more"><summary>Email (free, e.g. Gmail with an app password)</summary>
+        <div class="muted small">Gmail: Google Account → Security → 2-Step Verification → App passwords. Server smtp.gmail.com, port 587.</div>
+        <div class="grid"><input id="n-em-host" placeholder="smtp.gmail.com"><input id="n-em-port" placeholder="587"><input id="n-em-user" placeholder="you@gmail.com">
+          <input id="n-em-pass" type="password" placeholder="app password"><input id="n-em-to" placeholder="send to (email)"></div></details>
+      <details class="more"><summary>Telegram (free bot)</summary>
+        <div class="grid"><input id="n-tg-token" placeholder="bot token"><input id="n-tg-chat" placeholder="chat id"></div></details>
+      <details class="more"><summary>Push notification via the free ntfy app</summary>
+        <div class="muted small">Install "ntfy" on your phone and subscribe to a hard-to-guess topic name, then type the same name here.</div>
+        <input id="n-ntfy" placeholder="e.g. mb-alerts-7f3k2"></details>
+      <div class="muted small" style="margin-top:6px">In the Android app you also get a phone notification automatically. Keys are saved only on this device.</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="s-save">💾 Save settings</button><button class="btn ghost" id="s-test">📨 Send a test message</button></div>
+      <div id="s-msg" class="small" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <b>Words used</b>
+      <ul class="small">
+        <li><b>Bullish 🐂</b> - expected to go up. <b>Bearish 🐻</b> - expected to go down. <b>Sideways ↔️</b> - most likely only a small move.
+          <b>No clear call ⚖️</b> - could go either way (or the tool is holding back because its recent forecasts got worse).</li>
+        <li><b>Points</b> - for an index, the change in its number (Nifty 25,700 → 25,705 is +5 points). For a share, the change in rupees per share.</li>
+        <li><b>Chance (in 100)</b> - "62 in 100" means: on days like this, it went that way about 62 times out of 100 in our tests.</li>
+        <li><b>Confidence</b> - how often the tool was right before when it was this sure.</li>
+        <li><b>Placebo</b> - the same tool trained on shuffled answers; it should score no better than guessing (and it doesn't).</li>
+      </ul>
+      <b>Honest limits</b>
+      <ul class="small"><li>Right about 6 times in 10 for Nifty/Sensex before the open; weaker for single shares. Never 9 in 10.</li>
+        <li>Most of the edge comes from the overnight US market, so it mostly predicts the opening jump - it is not a buy-at-the-open signal.</li>
+        <li>Data comes free from Yahoo Finance and can be late or wrong. Research and paper testing only - not advice to buy or sell.</li></ul>
+    </div>
+    <div class="card small muted" id="about"></div>
+  </section>
+  <div class="foot">Market Brain · free & open · research and paper testing only - not investment advice</div>
+</main>
+
+<script>
+const S = {mode: localStorage.getItem("mb-mode") || "simple", tab: "today", live: true, latest: [], review: [], tests: [], settings: null};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = x => (x == null ? "–" : Math.round(x * 100) + "%");
+const MOOD = {bullish: ["BULLISH 🐂", "More likely to go UP"], bearish: ["BEARISH 🐻", "More likely to go DOWN"], uncertain: ["NO CLEAR CALL ⚖️", "Could go either way"], sideways: ["SIDEWAYS ↔️", "Small move expected"]};
+
+async function api(path, opts) {
+  if (!S.live) {             // static (GitHub Pages) copy: read exported JSON files
+    const map = {"/api/latest": "data/latest.json", "/api/review": "data/review.json", "/api/backtests": "data/backtests.json", "/api/status": "data/status.json"};
+    const r = await fetch(map[path.split("?")[0]] || "data/none.json"); if (!r.ok) throw new Error("not available"); return r.json();
+  }
+  const r = await fetch(path, opts); const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText); return j;
+}
+const post = (path, body) => api(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+
+function setMode(m) { S.mode = m; localStorage.setItem("mb-mode", m); $("#m-simple").classList.toggle("on", m === "simple"); $("#m-tech").classList.toggle("on", m === "tech");
+  $$(".simple-only").forEach(e => e.classList.toggle("hidden", m !== "simple")); renderToday(); renderAskResult(); }
+function setTab(t) { S.tab = t; $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  ["today","ask","test","track","settings"].forEach(x => $("#tab-" + x).classList.toggle("hidden", x !== t));
+  if (t === "track") loadReview(); if (t === "test") loadTests(); if (t === "settings") loadSettings(); window.scrollTo(0, 0); }
+
+function bars(d) {
+  const thr = esc(d.threshold).replace(/^(\d+(\.\d+)?) points$/, d.kind === "stock" ? "₹$1" : "$1 points");
+  return `<div class="bars">
+   <div class="bar"><span class="lbl">Up ${thr}+</span><span class="track"><span class="fill" style="width:${pct(d.p_up)};background:var(--bull)"></span></span><span class="v">${pct(d.p_up)}</span></div>
+   <div class="bar"><span class="lbl">Down ${thr}+</span><span class="track"><span class="fill" style="width:${pct(d.p_down)};background:var(--bear)"></span></span><span class="v">${pct(d.p_down)}</span></div>
+   <div class="bar"><span class="lbl">Within ±${thr}</span><span class="track"><span class="fill" style="width:${pct(d.p_within)};background:#9aa5b1"></span></span><span class="v">${pct(d.p_within)}</span></div></div>`;
+}
+function forecastCard(d) {
+  const m = MOOD[d.mood] || MOOD.uncertain;
+  const rec = d.forward_scored ? ` · live record: ${d.forward_scored} checked${d.forward_accuracy != null ? ", " + pct(d.forward_accuracy) + " right" : ""}` : "";
+  return `<div class="card fc" data-name="${esc((d.name + " " + d.ticker + " " + d.query).toLowerCase())}" data-kind="${d.kind}" data-ex="${d.exchange}" data-mood="${d.mood}">
+   <div class="fc-head"><div><div class="name">${esc(d.name)}</div><div class="meta">${esc(d.exchange)} · next trading day after ${esc(d.asof)} · last close ${Number(d.close).toLocaleString("en-IN", {maximumFractionDigits: 2})}</div></div>
+   <span class="pill ${d.mood}">${m[0]}</span></div>
+   ${bars(d)}
+   ${d.validated || S.mode === "simple" ? "" : `<div class="warn">⚠️ For ${esc(d.name)} our 10-year test did not show a reliable edge - treat this as close to a coin flip.</div>`}
+   <div class="explain">${S.mode === "simple" ? d.simple_html : d.tech_html}</div>
+   <div class="muted small">${d.validated ? "✔ Passed its 10-year test" : "✖ Did not pass its 10-year test"}${rec}</div></div>`;
+}
+function renderToday() {
+  const q = $("#f-q").value.trim().toLowerCase(), k = $("#f-kind").value, e = $("#f-ex").value, mo = $("#f-mood").value;
+  const list = S.latest.filter(d => (!q || (d.name + " " + d.ticker + " " + d.query).toLowerCase().includes(q)) && (!k || d.kind === k) && (!e || d.exchange === e) && (!mo || d.mood === mo));
+  $("#today-list").innerHTML = list.length ? list.map(forecastCard).join("") :
+    `<div class="empty">${S.latest.length ? "Nothing matches this filter." : (S.live ? "No forecasts yet - press <b>Run today's forecast</b> (takes a few minutes the first time)." : "No forecasts published yet.")}</div>`;
+  const last = S.latest.map(d => d.asof).sort().pop();
+  $("#today-note").textContent = last ? `Latest: next trading day after ${last}` : "";
+}
+async function loadLatest() { try { S.latest = (await api("/api/latest")).sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === "index" ? -1 : 1)); } catch (e) { S.latest = []; } renderToday(); }
+
+// ---------- jobs
+let watching = {};
+async function startJob(path, body, label, onDone) {
+  try { const {job} = await post(path, body); watching[job] = {label, onDone}; pollJobs(); }
+  catch (e) { toast("⚠️ " + e.message); }
+}
+async function pollJobs() {
+  const ids = Object.keys(watching); if (!ids.length) { $("#jobbox").innerHTML = ""; return; }
+  let html = "";
+  for (const id of ids) {
+    try {
+      const j = await api("/api/job?id=" + id);
+      if (j.status === "done") { const w = watching[id]; delete watching[id]; w.onDone && w.onDone(j.result); continue; }
+      if (j.status === "error") { const lbl = watching[id].label; delete watching[id]; toast("⚠️ " + esc(lbl) + " failed: " + esc(j.error), 12000); continue; }
+      html += `<div class="job"><div class="spin"></div><div><b>${esc(watching[id].label)}</b><div class="small muted">${esc(j.progress)}</div></div></div>`;
+    } catch (e) { html += `<div class="job">${esc(e.message)}</div>`; }
+  }
+  $("#jobbox").innerHTML = html; if (Object.keys(watching).length) setTimeout(pollJobs, 2000);
+  $$(".live-only.btn").forEach(b => b.disabled = Object.keys(watching).length > 0);
+}
+function toast(msg, ms = 4000) { const t = document.createElement("div"); t.className = "job"; t.style.background = "#fff"; t.innerHTML = msg; $("#jobbox").prepend(t); setTimeout(() => t.remove(), ms); }
+function phoneNotify(res) {
+  if (window.MBPhone && res && res.notification_text) { try { MBPhone.notify("Market Brain", res.notification_text.replace(/\*/g, "")); } catch (e) {} }
+}
+
+$("#run-daily").onclick = () => startJob("/api/daily", {}, "Today's forecast for your list", res => {
+  loadLatest(); phoneNotify(res);
+  const sent = Object.entries(res.notified || {}).filter(([k, v]) => v === "sent").map(([k]) => k);
+  toast(sent.length ? "✅ Done. Summary sent by " + sent.join(", ") : "✅ Done.");
+});
+
+// ---------- ask
+let askResult = null;
+function renderAskResult() { $("#ask-result").innerHTML = askResult ? askResult.map(forecastCard).join("") : ""; }
+function askParams() { const amt = parseFloat($("#a-amt").value || "5"), unit = $("#a-unit").value;
+  return {symbol: $("#a-sym").value.trim(), exchange: $("#a-ex").value, points: unit === "points" ? amt : null, pct: unit === "pct" ? amt : null}; }
+$("#a-go").onclick = () => { const p = askParams(); startJob("/api/forecast", p, "Forecast for " + p.symbol, res => { askResult = res.details; renderAskResult(); loadLatest(); }); };
+$("#a-test").onclick = () => { const p = askParams(); startJob("/api/backtest", {...p, placebo: true}, "10-year test for " + p.symbol, res => { setTab("test"); toast(`✅ Test finished for ${esc(res.name)} - see the list below.`); }); };
+
+// ---------- tests
+async function loadTests() {
+  try { S.tests = await api("/api/backtests"); } catch (e) { S.tests = []; }
+  $("#test-list").innerHTML = S.tests.length ? S.tests.map(t => `<div class="card">
+    <div class="fc-head"><div><div class="name">${esc(t.name)} <span class="muted small">${esc(t.exchange)}</span></div><div class="meta">Moves of ±${esc(t.threshold)} · ${esc(t.period)} · ${t.sessions.toLocaleString()} trading days tested</div></div>
+    <span class="pill ${t.passed ? "bullish" : "uncertain"}">${t.passed ? "✔ Passed" : "✖ Not reliable"}</span></div>
+    <div class="grid" style="margin-top:10px">
+      <div class="stat"><span class="small muted">${t.big_move ? "Up/down/within calls right" : "Tool right (10 yrs)"}</span><b>${pct(t.accuracy)}</b></div>
+      <div class="stat"><span class="small muted">Simple guess</span><b>${pct(t.naive)}</b></div>
+      ${t.recent_accuracy == null ? "" : `<div class="stat"><span class="small muted">Since 2023: tool vs guess</span><b>${pct(t.recent_accuracy)} <span class="small muted">vs ${pct(t.recent_naive)}</span></b></div>`}
+      <div class="stat"><span class="small muted">Placebo (should be ~guess)</span><b>${pct(t.placebo)}</b></div></div>
+    <div class="small muted" style="margin-top:8px">${S.mode !== "simple" ? "" : t.big_move ? `Big moves of ±${esc(t.threshold)} are rare, so "nothing big happens" is right most days; the tool must beat that, and here it ${t.passed ? "does" : "does not"}.` : `In plain words: out of every 10 days, the tool called the direction right about ${Math.round(t.accuracy * 10)} times; just guessing the usual direction gets about ${Math.round(t.naive * 10)}.`}</div>
+    <a class="btn ghost" style="display:inline-block;margin-top:8px;text-decoration:none" href="${S.live ? t.report : "reports/" + t.report.split("/").pop()}" target="_blank">Open the full report ↗</a></div>`).join("")
+    : `<div class="empty">No 10-year tests yet. Use <b>Ask → Test it on 10 years</b>.</div>`;
+}
+
+// ---------- track record
+async function loadReview() {
+  try { S.review = await api("/api/review"); } catch (e) { S.review = []; }
+  renderReview();
+}
+function renderReview() {
+  const q = $("#t-q").value.trim().toLowerCase(), r = $("#t-res").value;
+  const rows = S.review.filter(x => (!q || x.name.toLowerCase().includes(q)) && (!r || (r === "pending" ? x.right == null : r === "right" ? x.right === true : x.right === false)));
+  const done = S.review.filter(x => x.right != null), right = done.filter(x => x.right).length;
+  $("#track-stats").innerHTML = `<div class="stat"><span class="small muted">Forecasts saved</span><b>${S.review.length}</b></div>
+    <div class="stat"><span class="small muted">Checked so far</span><b>${done.length}</b></div>
+    <div class="stat"><span class="small muted">Right</span><b>${done.length ? pct(right / done.length) : "–"}</b></div>`;
+  $("#track-table").innerHTML = `<tr><th>Session after</th><th>Share / index</th><th>We said</th><th>What happened</th></tr>` + (rows.length ? rows.map(x => {
+    const said = x.mood === "bullish" ? `<span class="pill bullish">UP 🐂 ${pct(x.p_up)}</span>` : x.mood === "bearish" ? `<span class="pill bearish">DOWN 🐻 ${pct(x.p_down)}</span>` :
+      `<span class="pill ${x.mood}">${x.mood === "sideways" ? "SIDEWAYS ↔️" : "NO CLEAR CALL ⚖️"}</span><div class="small muted">leaned ${x.lean.toLowerCase()}</div>`;
+    const pts = x.outcome_return != null && x.close ? x.close * (Math.exp(x.outcome_return) - 1) : null;
+    const unit = x.kind === "stock" ? "₹" : "";
+    const what = x.right == null ? `<span class="muted">⏳ waiting for the close</span>` :
+      `${x.right ? '<span class="ok">✅ Right</span>' : '<span class="bad">❌ Wrong</span>'} · went ${x.outcome_return > 0 ? "up" : "down"} ${pts != null ? unit + Math.abs(pts).toFixed(1) + (unit ? "" : " pts") : ""} (${(x.outcome_return * 100).toFixed(2)}%)`;
+    return `<tr><td>${esc(x.asof)}</td><td>${esc(x.name)}<div class="small muted">${esc(x.exchange)} · ${esc(x.threshold)}</div></td><td>${said}</td><td>${what}</td></tr>`;
+  }).join("") : `<tr><td colspan="4" class="empty">No forecasts match.</td></tr>`);
+}
+
+// ---------- settings
+async function loadSettings() {
+  if (!S.live) return;
+  S.settings = await api("/api/settings"); const s = S.settings, n = s.notify || {};
+  $("#s-timing").value = s.timing; $("#s-fetch").checked = !!s.auto_fetch; $("#s-notify").checked = !!s.notify_after_daily;
+  const set = (id, k) => { $(id).value = n[k] || ""; };
+  set("#n-wa-phone", "whatsapp_phone"); set("#n-wa-key", "whatsapp_apikey"); set("#n-em-host", "email_smtp_host"); set("#n-em-port", "email_smtp_port");
+  set("#n-em-user", "email_user"); set("#n-em-pass", "email_password"); set("#n-em-to", "email_to"); set("#n-tg-token", "telegram_token"); set("#n-tg-chat", "telegram_chat_id"); set("#n-ntfy", "ntfy_topic");
+  renderWatch();
+  const st = await api("/api/status");
+  $("#about").innerHTML = `Version ${esc(st.version)} · ${st.android ? "running on this phone" : "running on this computer"} · data folder: ${esc(st.cwd)}<br>Latest data: ${Object.entries(st.data_files).slice(0, 6).map(([k, v]) => esc(k.replace(/^_/, "^")) + " " + esc(v)).join(" · ") || "none yet"}`;
+}
+function renderWatch() {
+  const w = S.settings.watchlist;
+  $("#wl-table").innerHTML = `<tr><th>Name</th><th>Exchange</th><th>Move size</th><th></th></tr>` + w.map((x, i) =>
+    `<tr><td>${esc(x.symbol)}</td><td>${esc(x.exchange || "NSE")}</td><td>${x.pct ? x.pct + "%" : (x.points || 5) + " pts/₹"}</td><td><button class="chip" data-del="${i}">Remove</button></td></tr>`).join("");
+  $$("[data-del]").forEach(b => b.onclick = () => { S.settings.watchlist.splice(+b.dataset.del, 1); renderWatch(); });
+}
+$("#wl-add").onclick = () => { const s = $("#wl-sym").value.trim(); if (!s) return; const a = parseFloat($("#wl-amt").value || "5");
+  S.settings.watchlist.push({symbol: s, exchange: $("#wl-ex").value, ...($("#wl-unit").value === "pct" ? {pct: a} : {points: a})}); $("#wl-sym").value = ""; renderWatch(); };
+function settingsBody() {
+  return {watchlist: S.settings.watchlist, timing: $("#s-timing").value, auto_fetch: $("#s-fetch").checked, notify_after_daily: $("#s-notify").checked,
+    notify: {whatsapp_phone: $("#n-wa-phone").value, whatsapp_apikey: $("#n-wa-key").value, email_smtp_host: $("#n-em-host").value, email_smtp_port: $("#n-em-port").value,
+      email_user: $("#n-em-user").value, email_password: $("#n-em-pass").value, email_to: $("#n-em-to").value, telegram_token: $("#n-tg-token").value,
+      telegram_chat_id: $("#n-tg-chat").value, ntfy_topic: $("#n-ntfy").value}};
+}
+$("#s-save").onclick = async () => { await post("/api/settings", settingsBody()); $("#s-msg").innerHTML = '<span class="ok">Saved.</span>'; loadSettings(); };
+$("#s-test").onclick = async () => { await post("/api/settings", settingsBody());
+  startJob("/api/notify/test", {}, "Sending a test message", res => { phoneNotify(res);
+    $("#s-msg").innerHTML = Object.entries(res.notified).map(([k, v]) => `<b>${k}</b>: ${esc(v)}`).join(" · ") + `<pre class="small" style="white-space:pre-wrap;background:#f5f7fa;padding:8px;border-radius:8px">${esc(res.notification_text)}</pre>`; }); };
+
+// ---------- wiring
+$$("nav button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$("#m-simple").onclick = () => setMode("simple"); $("#m-tech").onclick = () => setMode("tech");
+["#f-q", "#f-kind", "#f-ex", "#f-mood"].forEach(id => $(id).addEventListener("input", renderToday));
+["#t-q", "#t-res"].forEach(id => $(id).addEventListener("input", renderReview));
+const p = new URLSearchParams(location.search); if (p.get("q")) $("#f-q").value = p.get("q"); if (p.get("tab")) setTimeout(() => setTab(p.get("tab")), 0);
+
+(async function init() {
+  try { const st = await fetch("api/status"); if (!st.ok) throw 0; const j = await st.json(); S.live = true;
+    if (j.jobs_running.length) { j.jobs_running.forEach(x => watching[x.id] = {label: x.kind === "daily" ? "Today's forecast" : x.kind}); pollJobs(); }
+  } catch (e) { S.live = false; }
+  $$(".live-only").forEach(e => e.classList.toggle("hidden", !S.live)); $$(".static-only").forEach(e => e.classList.toggle("hidden", S.live));
+  if (!S.live) $("#hdr-sub").textContent = "Daily forecasts · online copy (read-only)";
+  ["Nifty 50", "Sensex", "Bank Nifty", "Tata Motors", "Reliance", "Infosys"].forEach(n => { const c = document.createElement("span"); c.className = "chip"; c.textContent = n;
+    c.onclick = () => { $("#a-sym").value = n; $("#a-ex").value = n === "Sensex" ? "BSE" : "NSE"; }; $("#ask-chips").appendChild(c); });
+  try { const sy = S.live ? await api("/api/symbols") : {indices: [], stocks: []}; $("#sym-list").innerHTML = [...sy.indices, ...sy.stocks].map(x => `<option value="${esc(x)}">`).join(""); } catch (e) {}
+  setMode(S.mode); await loadLatest();
+  // Android app: run the day's forecast automatically when opened on a weekday after 08:30 (once a day)
+  if (window.MBPhone && S.live) { const d = new Date(), today = d.toLocaleDateString("en-CA"), wd = d.getDay();
+    if (wd > 0 && wd < 6 && d.getHours() * 60 + d.getMinutes() >= 510 && localStorage.getItem("mb-auto") !== today && !Object.keys(watching).length) {
+      localStorage.setItem("mb-auto", today); $("#run-daily").click(); } }
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>

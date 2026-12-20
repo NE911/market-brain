@@ -1,0 +1,10 @@
+{
+  "data_dir": "data",
+  "horizons": [1, 5],
+  "retrain_every": 21,
+  "holdout_days": 250,
+  "experts": ["logistic", "gbm", "forest", "analog"],
+  "feature_groups": ["technical", "volatility", "derivatives", "global", "flows", "psychology", "calendar"],
+  "min_edge": 0.08,
+  "cost_bps": 5.0
+}

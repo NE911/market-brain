@@ -1,0 +1,133 @@
+name: Market Brain daily forecast (free cloud)
+
+on:
+  schedule:
+    - cron: "10 3 * * 1-5"        # 03:10 UTC = 08:40 IST, Monday-Friday
+    - cron: "35 3 * * 6"          # 03:35 UTC = 09:05 IST Saturday: weekly report
+  push:                           # app or website changed: rebuild the website (no new forecast)
+    branches: [main]
+    paths: ["brain/**", ".github/workflows/daily.yml"]
+  workflow_dispatch:
+    inputs:
+      backtest_symbol:
+        description: "Optional: also run a 10-year test for this share/index (e.g. tata motors)"
+        required: false
+      exchange:
+        description: "NSE or BSE"
+        default: "NSE"
+      points:
+        description: "Move size in points/₹ (leave blank to use percent)"
+        default: "5"
+      pct:
+        description: "Move size in % (optional, instead of points)"
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: market-brain
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Stamp the version (same as the over-the-air package)
+        run: |
+          date -u -d @"$(git log -1 --format=%ct -- brain requirements.txt)" +%Y.%m.%d.%H%M > brain/VERSION
+          echo "${{ github.repository }}" > brain/UPDATE_SOURCE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Restore saved state (watchlist, forecast journals, test reports)
+        run: |
+          mkdir -p state ledger_lab reports_lab
+          cp cloud/settings.json state/settings.json
+          [ -f cloud/latest.json ] && cp cloud/latest.json state/latest.json || true
+          cp cloud/journals/*.sqlite ledger_lab/ 2>/dev/null || true
+          cp cloud/reports/* reports_lab/ 2>/dev/null || true
+          mkdir -p state/weekly && cp cloud/weekly/*.json state/weekly/ 2>/dev/null || true; cp cloud/learning_log.json state/ 2>/dev/null || true
+
+      - name: Optional 10-year test
+        if: ${{ github.event_name != 'push' && github.event.inputs.backtest_symbol != '' && github.event.inputs.backtest_symbol != null }}
+        run: |
+          ARGS="--exchange ${{ github.event.inputs.exchange }}"
+          if [ -n "${{ github.event.inputs.pct }}" ]; then ARGS="$ARGS --pct ${{ github.event.inputs.pct }}"; else ARGS="$ARGS --points ${{ github.event.inputs.points }}"; fi
+          python -m brain lab fetch "${{ github.event.inputs.backtest_symbol }}" --exchange ${{ github.event.inputs.exchange }}
+          python -m brain lab backtest "${{ github.event.inputs.backtest_symbol }}" $ARGS
+
+      - name: Daily forecast + Bullish/Bearish summary (WhatsApp / email / Telegram / ntfy)
+        if: ${{ github.event_name != 'push' }}
+        env:
+          MB_WHATSAPP_PHONE: ${{ secrets.MB_WHATSAPP_PHONE }}
+          MB_WHATSAPP_APIKEY: ${{ secrets.MB_WHATSAPP_APIKEY }}
+          MB_EMAIL_SMTP_HOST: ${{ secrets.MB_EMAIL_SMTP_HOST }}
+          MB_EMAIL_SMTP_PORT: ${{ secrets.MB_EMAIL_SMTP_PORT }}
+          MB_EMAIL_USER: ${{ secrets.MB_EMAIL_USER }}
+          MB_EMAIL_PASSWORD: ${{ secrets.MB_EMAIL_PASSWORD }}
+          MB_EMAIL_TO: ${{ secrets.MB_EMAIL_TO }}
+          MB_TELEGRAM_TOKEN: ${{ secrets.MB_TELEGRAM_TOKEN }}
+          MB_TELEGRAM_CHAT_ID: ${{ secrets.MB_TELEGRAM_CHAT_ID }}
+          MB_NTFY_TOPIC: ${{ secrets.MB_NTFY_TOPIC }}
+        run: |
+          if [ "$(date -u +%u)" = "6" ]; then python -m brain web weekly && python -m brain web strategy; else python -m brain web daily --ensure-tests; fi
+
+      - name: Build the read-only web app
+        run: python -m brain web export --out site
+
+      - name: Save state for tomorrow
+        run: |
+          mkdir -p cloud/journals cloud/reports
+          cp state/latest.json cloud/latest.json
+          cp ledger_lab/*_journal.sqlite cloud/journals/ 2>/dev/null || true
+          cp reports_lab/*.html reports_lab/*_summary.json reports_lab/*_predictions.csv reports_lab/strategy_*.json cloud/reports/ 2>/dev/null || true
+          mkdir -p cloud/weekly && cp state/weekly/*.json cloud/weekly/ 2>/dev/null || true; cp state/learning_log.json cloud/ 2>/dev/null || true
+          git config user.name "market-brain-bot"
+          git config user.email "market-brain-bot@users.noreply.github.com"
+          git add cloud
+          git commit -m "Daily forecast $(date -u +%F)" -- cloud || echo "nothing to commit"
+          git push
+
+      - name: Add the over-the-air package to the website (Cloudflare Pages serves it at /ota/)
+        run: |
+          mkdir -p site/ota && find brain -name __pycache__ -prune -exec rm -rf {} +
+          zip -qr site/ota/market_brain_code.zip brain requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          z = open("site/ota/market_brain_code.zip", "rb").read()
+          base = os.environ.get("MB_PAGES_URL", "").rstrip("/")
+          v = open("brain/VERSION").read().strip()
+          notes = subprocess.run(["git", "log", "-1", "--format=%s", "--", "brain"], capture_output=True, text=True).stdout.strip()[:300]
+          json.dump({"version": v, "sha256": hashlib.sha256(z).hexdigest(), "size": len(z), "notes": notes,
+                     "code_url": (base + "/ota/market_brain_code.zip") if base else ""}, open("site/ota/manifest.json", "w"), indent=1)
+          PY
+        env: { MB_PAGES_URL: "${{ vars.MB_PAGES_URL }}" }
+
+      - name: Publish the "site" branch (Cloudflare Pages serves it, no build step needed)
+        run: |
+          cd site && git init -q && git checkout -q -b site && git add -A
+          git -c user.name=market-brain-bot -c user.email=market-brain-bot@users.noreply.github.com commit -qm "Website $(date -u +%F' '%H:%M)"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publish:
+    needs: forecast
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

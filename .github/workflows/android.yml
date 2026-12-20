@@ -1,0 +1,43 @@
+name: Build Android APK (free, in the cloud)
+
+# Builds deployment/android into MarketBrain.apk on GitHub's free Linux machines - no Android tools
+# needed on your PC. Run it from the Actions tab ("Run workflow"), or it runs when the app code changes.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["deployment/android/**", ".github/workflows/android.yml"]   # app code changes arrive over the air
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: actions/setup-python@v5          # Chaquopy builds with the same Python version as the app
+        with: { python-version: "3.10" }
+      - uses: android-actions/setup-android@v3
+      - name: Build
+        working-directory: deployment/android/webview
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          chmod +x gradlew
+          VC=$(( ( $(date +%s) - 1767225600 ) / 60 ))
+          ./gradlew assembleDebug --stacktrace -PmbBuildPython="$(which python)" -PmbUpdateRepo="${{ github.repository }}" -PmbVersionCode=$VC
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/MarketBrain.apk"
+          echo "{\"version_code\": $VC, \"version_name\": \"1.0.$(date -u +%y%m%d.%H%M)\", \"url\": \"https://github.com/${{ github.repository }}/releases/download/apk-latest/MarketBrain.apk\"}" > "$GITHUB_WORKSPACE/apk.json"
+      - uses: actions/upload-artifact@v4
+        with: { name: MarketBrain-apk, path: MarketBrain.apk }
+      - name: Attach to a release (download link on the repository's Releases page)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Market Brain Android app (latest)
+          files: |
+            MarketBrain.apk
+            apk.json
+          prerelease: true

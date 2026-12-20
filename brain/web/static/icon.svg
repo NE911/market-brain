@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="166 196 692 692">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4169E1" stop-opacity=".55"/><stop offset="1" stop-color="#4169E1" stop-opacity=".22"/></linearGradient>
+  </defs>
+  <line x1="196" y1="790" x2="828" y2="790" stroke="#4169E1" stroke-opacity=".45" stroke-width="16" stroke-linecap="round"/>
+  <rect x="250" y="590" width="104" height="168" rx="22" fill="url(#bar)"/>
+  <rect x="460" y="486" width="104" height="272" rx="22" fill="url(#bar)"/>
+  <rect x="670" y="362" width="104" height="396" rx="22" fill="url(#bar)"/>
+  <g fill="none" stroke-width="48" stroke-linecap="round">
+    <line x1="210" y1="640" x2="404" y2="512" stroke="#16A34A"/>
+    <line x1="404" y1="512" x2="556" y2="566" stroke="#E5383B"/>
+    <line x1="556" y1="566" x2="790" y2="300" stroke="#16A34A"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#C9D1DC" stroke-width="10">
+    <circle cx="404" cy="512" r="34"/>
+    <circle cx="556" cy="566" r="34"/>
+    <circle cx="790" cy="300" r="50"/>
+  </g>
+</svg>

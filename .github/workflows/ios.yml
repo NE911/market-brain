@@ -1,0 +1,42 @@
+name: Build iPhone app (unsigned .ipa, free)
+
+# Builds deployment/ios on GitHub's free macOS machines (free on public repositories).
+# The .ipa is unsigned: install it on your iPhone from a Windows PC with Sideloadly or AltStore,
+# which sign it with your free Apple ID (free signatures last 7 days; re-install to refresh).
+on:
+  workflow_dispatch:
+  push:
+    paths: ["deployment/ios/**", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate the Xcode project
+        working-directory: deployment/ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build (no signing)
+        working-directory: deployment/ios
+        run: |
+          xcodebuild -project MarketBrain.xcodeproj -scheme MarketBrain -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MarketBrain.app Payload/
+          zip -qry "$GITHUB_WORKSPACE/MarketBrain-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: MarketBrain-ipa, path: MarketBrain-unsigned.ipa }
+      - name: Attach to a release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-latest
+          name: Market Brain iPhone app (latest, unsigned)
+          files: MarketBrain-unsigned.ipa
+          prerelease: true

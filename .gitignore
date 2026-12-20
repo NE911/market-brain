@@ -1,0 +1,19 @@
+# data and personal state stay on your devices (the cloud job downloads its own data)
+data_*/
+ledger*/
+reports*/
+state/
+site/
+.venv/
+.ota_*/
+__pycache__/
+*.pyc
+*.sqlite
+!cloud/journals/*.sqlite
+experiments/out*/
+deployment/android/webview/app/build/
+deployment/android/webview/.gradle/
+deployment/android/webview/local.properties
+briefings/
+morning_log.txt
+config_real*.json
