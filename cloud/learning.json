@@ -1,0 +1,4212 @@
+{
+ "lab_BHARTIARTL_NSE_1pct_pre_open": {
+  "stem": "lab_BHARTIARTL_NSE_1pct_pre_open",
+  "key": "BHARTIARTL_NSE",
+  "updated": "2026-12-21T02:38:40+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5389344262295082,
+  "last60": 0.4,
+  "last250": 0.516,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 765,
+    "right": 0.5424836601307189,
+    "recent_days": 175,
+    "recent_right": 0.5028571428571429
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 483,
+    "right": 0.4927536231884058,
+    "recent_days": 101,
+    "recent_right": 0.42574257425742573
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 289,
+    "right": 0.5432525951557093,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 222,
+    "right": 0.5855855855855856,
+    "recent_days": 65,
+    "recent_right": 0.6
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 215,
+    "right": 0.5720930232558139,
+    "recent_days": 60,
+    "recent_right": 0.5666666666666667
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 167,
+    "right": 0.5449101796407185,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 105,
+    "right": 0.5904761904761905,
+    "recent_days": 52,
+    "recent_right": 0.5384615384615384
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 69,
+    "right": 0.4927536231884058,
+    "recent_days": 23,
+    "recent_right": 0.34782608695652173
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 53,
+    "right": 0.49056603773584906,
+    "recent_days": 7,
+    "recent_right": 0.2857142857142857
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 19,
+    "right": 0.47368421052631576,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 13,
+    "right": 0.6153846153846154,
+    "recent_days": 4,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 9,
+    "right": 0.4444444444444444,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 8,
+    "right": 0.75,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 8,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 6,
+    "right": 0.3333333333333333,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 4,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5199501246882793,
+    "recent_days": 163,
+    "recent_right": 0.5153374233128835
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5290697674418605,
+    "recent_days": 208,
+    "recent_right": 0.4855769230769231
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.5406976744186046,
+    "recent_days": 96,
+    "recent_right": 0.4895833333333333
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.5875576036866359,
+    "recent_days": 25,
+    "recent_right": 0.68
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5535939470365699,
+    "recent_days": 129,
+    "recent_right": 0.49612403100775193
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5482573726541555,
+    "recent_days": 161,
+    "recent_right": 0.5341614906832298
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5104761904761905,
+    "recent_days": 102,
+    "recent_right": 0.46078431372549017
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5292553191489362,
+    "recent_days": 100,
+    "recent_right": 0.52
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2440,
+    "right": 0.5389344262295082,
+    "recent_days": 492,
+    "recent_right": 0.5060975609756098
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 40% over the last 60 calls vs 54% on average. Trust today's call less.",
+   "Weaker when market condition is 'Normal-vol uptrend': right 49% over 483 days (average 54%).",
+   "Weaker when market condition is 'Normal-vol range-bound': right 49% over 69 days (average 54%).",
+   "Weaker when India VIX is 'normal (13-16)': right 52% over 802 days (average 54%).",
+   "Weaker when geopolitical risk is 'high': right 51% over 525 days (average 54%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": null,
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_BSESENSEX_5points_after_close": {
+  "stem": "lab_BSESENSEX_5points_after_close",
+  "key": "BSESENSEX",
+  "updated": "2026-12-21T02:38:40+00:00",
+  "scored": 1257,
+  "live_scored": 0,
+  "overall": 0.5457438345266508,
+  "last60": 0.6166666666666667,
+  "last250": 0.532,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 439,
+    "right": 0.5375854214123007,
+    "recent_days": 55,
+    "recent_right": 0.5272727272727272
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 240,
+    "right": 0.575,
+    "recent_days": 18,
+    "recent_right": 0.6111111111111112
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 129,
+    "right": 0.4728682170542636,
+    "recent_days": 60,
+    "recent_right": 0.38333333333333336
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 128,
+    "right": 0.5546875,
+    "recent_days": 29,
+    "recent_right": 0.6206896551724138
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 80,
+    "right": 0.5625,
+    "recent_days": 17,
+    "recent_right": 0.5882352941176471
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 64,
+    "right": 0.484375,
+    "recent_days": 11,
+    "recent_right": 0.36363636363636365
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 56,
+    "right": 0.5357142857142857,
+    "recent_days": 6,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 41,
+    "right": 0.6341463414634146,
+    "recent_days": 18,
+    "recent_right": 0.7222222222222222
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 33,
+    "right": 0.6666666666666666,
+    "recent_days": 22,
+    "recent_right": 0.5909090909090909
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 29,
+    "right": 0.5862068965517241,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 5,
+    "right": 0.4,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 5,
+    "right": 0.4,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 1,
+    "recent_right": 0.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 366,
+    "right": 0.5437158469945356,
+    "recent_days": 81,
+    "recent_right": 0.5679012345679012
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 323,
+    "right": 0.5541795665634675,
+    "recent_days": 93,
+    "recent_right": 0.5591397849462365
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 313,
+    "right": 0.5335463258785943,
+    "recent_days": 60,
+    "recent_right": 0.43333333333333335
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 255,
+    "right": 0.5529411764705883,
+    "recent_days": 6,
+    "recent_right": 0.5
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 430,
+    "right": 0.5465116279069767,
+    "recent_days": 69,
+    "recent_right": 0.6086956521739131
+   },
+   {
+    "bucket": "normal",
+    "days": 382,
+    "right": 0.5523560209424084,
+    "recent_days": 75,
+    "recent_right": 0.5333333333333333
+   },
+   {
+    "bucket": "high",
+    "days": 259,
+    "right": 0.5675675675675675,
+    "recent_days": 51,
+    "recent_right": 0.5098039215686274
+   },
+   {
+    "bucket": "very high",
+    "days": 186,
+    "right": 0.5,
+    "recent_days": 45,
+    "recent_right": 0.4222222222222222
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "55%+",
+    "days": 903,
+    "right": 0.5570321151716501,
+    "recent_days": 161,
+    "recent_right": 0.5341614906832298
+   },
+   {
+    "bucket": "50-55%",
+    "days": 354,
+    "right": 0.5169491525423728,
+    "recent_days": 79,
+    "recent_right": 0.5189873417721519
+   }
+  ],
+  "lessons": [
+   "In good form: right 62% over the last 60 calls vs 55% on average.",
+   "Weaker when market condition is 'Normal-vol downtrend': right 47% over 129 days (average 55%).",
+   "Weaker when market condition is 'High-vol downtrend': right 48% over 64 days (average 55%).",
+   "Weaker when geopolitical risk is 'very high': right 50% over 186 days (average 55%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "yes",
+    "best_rule": "learnt_filter",
+    "text": "'Self-learning filter' made money after charges in both 2017-22 and 2023+, and beat simply buying every day. Still a paper result: several rules were compared, so expect less in real life."
+   }
+  }
+ },
+ "lab_BSESENSEX_5points_pre_open": {
+  "stem": "lab_BSESENSEX_5points_pre_open",
+  "key": "BSESENSEX",
+  "updated": "2026-12-21T02:38:40+00:00",
+  "scored": 1820,
+  "live_scored": 0,
+  "overall": 0.6604395604395604,
+  "last60": 0.5333333333333333,
+  "last250": 0.608,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 678,
+    "right": 0.6430678466076696,
+    "recent_days": 83,
+    "recent_right": 0.5180722891566265
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 314,
+    "right": 0.6496815286624203,
+    "recent_days": 17,
+    "recent_right": 0.5294117647058824
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 178,
+    "right": 0.6292134831460674,
+    "recent_days": 87,
+    "recent_right": 0.5862068965517241
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 153,
+    "right": 0.6928104575163399,
+    "recent_days": 35,
+    "recent_right": 0.6
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 110,
+    "right": 0.6090909090909091,
+    "recent_days": 22,
+    "recent_right": 0.5454545454545454
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 96,
+    "right": 0.7708333333333334,
+    "recent_days": 17,
+    "recent_right": 0.9411764705882353
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 93,
+    "right": 0.6989247311827957,
+    "recent_days": 50,
+    "recent_right": 0.7
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 87,
+    "right": 0.6551724137931034,
+    "recent_days": 14,
+    "recent_right": 0.6428571428571429
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 51,
+    "right": 0.6666666666666666,
+    "recent_days": 25,
+    "recent_right": 0.68
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 33,
+    "right": 0.7575757575757576,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 7,
+    "right": 0.8571428571428571,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 5,
+    "right": 0.6,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 5,
+    "right": 0.8,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 572,
+    "right": 0.6381118881118881,
+    "recent_days": 111,
+    "recent_right": 0.6126126126126126
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 500,
+    "right": 0.642,
+    "recent_days": 150,
+    "recent_right": 0.5733333333333334
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 398,
+    "right": 0.6934673366834171,
+    "recent_days": 71,
+    "recent_right": 0.6056338028169014
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 350,
+    "right": 0.6857142857142857,
+    "recent_days": 24,
+    "recent_right": 0.9166666666666666
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 581,
+    "right": 0.6815834767641996,
+    "recent_days": 89,
+    "recent_right": 0.651685393258427
+   },
+   {
+    "bucket": "normal",
+    "days": 541,
+    "right": 0.6118299445471349,
+    "recent_days": 114,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "high",
+    "days": 393,
+    "right": 0.6615776081424937,
+    "recent_days": 70,
+    "recent_right": 0.6285714285714286
+   },
+   {
+    "bucket": "very high",
+    "days": 305,
+    "right": 0.7049180327868853,
+    "recent_days": 83,
+    "recent_right": 0.7228915662650602
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "55%+",
+    "days": 1684,
+    "right": 0.663895486935867,
+    "recent_days": 330,
+    "recent_right": 0.6151515151515151
+   },
+   {
+    "bucket": "50-55%",
+    "days": 136,
+    "right": 0.6176470588235294,
+    "recent_days": 26,
+    "recent_right": 0.6153846153846154
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 53% over the last 60 calls vs 66% on average. Trust today's call less.",
+   "Stronger when market condition is 'Crisis / high-vol downtrend': right 77% over 96 days (average 66%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "strong",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_HDFCBANK_NSE_1pct_pre_open": {
+  "stem": "lab_HDFCBANK_NSE_1pct_pre_open",
+  "key": "HDFCBANK_NSE",
+  "updated": "2026-12-21T02:38:40+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5631147540983606,
+  "last60": 0.4166666666666667,
+  "last250": 0.524,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 601,
+    "right": 0.5707154742096506,
+    "recent_days": 88,
+    "recent_right": 0.5568181818181818
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 441,
+    "right": 0.5691609977324263,
+    "recent_days": 47,
+    "recent_right": 0.574468085106383
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 346,
+    "right": 0.5375722543352601,
+    "recent_days": 40,
+    "recent_right": 0.35
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 304,
+    "right": 0.5953947368421053,
+    "recent_days": 126,
+    "recent_right": 0.5396825396825397
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 193,
+    "right": 0.5958549222797928,
+    "recent_days": 44,
+    "recent_right": 0.6136363636363636
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 175,
+    "right": 0.5428571428571428,
+    "recent_days": 83,
+    "recent_right": 0.5060240963855421
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 108,
+    "right": 0.4722222222222222,
+    "recent_days": 5,
+    "recent_right": 0.2
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 103,
+    "right": 0.5922330097087378,
+    "recent_days": 13,
+    "recent_right": 0.6923076923076923
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 94,
+    "right": 0.5638297872340425,
+    "recent_days": 41,
+    "recent_right": 0.5365853658536586
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 29,
+    "right": 0.5517241379310345,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 21,
+    "right": 0.6190476190476191,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 8,
+    "right": 0.25,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 8,
+    "right": 0.375,
+    "recent_days": 2,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 2,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5448877805486284,
+    "recent_days": 163,
+    "recent_right": 0.5276073619631901
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5552325581395349,
+    "recent_days": 208,
+    "recent_right": 0.5192307692307693
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.560077519379845,
+    "recent_days": 96,
+    "recent_right": 0.4791666666666667
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.6129032258064516,
+    "recent_days": 25,
+    "recent_right": 0.88
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5800756620428752,
+    "recent_days": 129,
+    "recent_right": 0.5581395348837209
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5281501340482574,
+    "recent_days": 161,
+    "recent_right": 0.45962732919254656
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5676190476190476,
+    "recent_days": 102,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5904255319148937,
+    "recent_days": 100,
+    "recent_right": 0.65
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2439,
+    "right": 0.5633456334563346,
+    "recent_days": 492,
+    "recent_right": 0.532520325203252
+   },
+   {
+    "bucket": "55%+",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 42% over the last 60 calls vs 56% on average. Trust today's call less.",
+   "Weaker when market condition is 'High-vol downtrend': right 47% over 108 days (average 56%)."
+  ],
+  "strategy_now": {
+   "rule": "every_call",
+   "name": "Every call",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "every_call",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_HINDUNILVR_NSE_1pct_pre_open": {
+  "stem": "lab_HINDUNILVR_NSE_1pct_pre_open",
+  "key": "HINDUNILVR_NSE",
+  "updated": "2026-12-21T02:38:40+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5237704918032787,
+  "last60": 0.4666666666666667,
+  "last250": 0.508,
+  "by_regime": [
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 478,
+    "right": 0.497907949790795,
+    "recent_days": 66,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 476,
+    "right": 0.5357142857142857,
+    "recent_days": 38,
+    "recent_right": 0.47368421052631576
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 372,
+    "right": 0.5456989247311828,
+    "recent_days": 82,
+    "recent_right": 0.5121951219512195
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 314,
+    "right": 0.5095541401273885,
+    "recent_days": 161,
+    "recent_right": 0.4720496894409938
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 264,
+    "right": 0.5416666666666666,
+    "recent_days": 30,
+    "recent_right": 0.4666666666666667
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 126,
+    "right": 0.42857142857142855,
+    "recent_days": 18,
+    "recent_right": 0.3888888888888889
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 106,
+    "right": 0.5471698113207547,
+    "recent_days": 30,
+    "recent_right": 0.5666666666666667
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 103,
+    "right": 0.5728155339805825,
+    "recent_days": 27,
+    "recent_right": 0.4074074074074074
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 87,
+    "right": 0.5632183908045977,
+    "recent_days": 21,
+    "recent_right": 0.5714285714285714
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 58,
+    "right": 0.5,
+    "recent_days": 10,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 19,
+    "right": 0.47368421052631576,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 9,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 7,
+    "right": 0.5714285714285714,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 6,
+    "right": 0.8333333333333334,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 5,
+    "right": 0.6,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.25,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5149625935162094,
+    "recent_days": 163,
+    "recent_right": 0.4601226993865031
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.49273255813953487,
+    "recent_days": 208,
+    "recent_right": 0.46153846153846156
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.5426356589147286,
+    "recent_days": 96,
+    "recent_right": 0.5625
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.5668202764976958,
+    "recent_days": 25,
+    "recent_right": 0.6
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5435056746532156,
+    "recent_days": 129,
+    "recent_right": 0.5193798449612403
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5026809651474531,
+    "recent_days": 161,
+    "recent_right": 0.45962732919254656
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5142857142857142,
+    "recent_days": 102,
+    "recent_right": 0.4803921568627451
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5372340425531915,
+    "recent_days": 100,
+    "recent_right": 0.5
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2434,
+    "right": 0.5238290879211175,
+    "recent_days": 492,
+    "recent_right": 0.4878048780487805
+   },
+   {
+    "bucket": "55%+",
+    "days": 6,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "lessons": [
+   "Weaker when market condition is 'Normal-vol uptrend': right 50% over 478 days (average 52%).",
+   "Weaker when market condition is 'Normal-vol downtrend': right 51% over 314 days (average 52%).",
+   "Weaker when market condition is 'Low-vol range-bound': right 43% over 126 days (average 52%).",
+   "Weaker when India VIX is 'normal (13-16)': right 51% over 802 days (average 52%).",
+   "Weaker when India VIX is 'calm (VIX < 13)': right 49% over 688 days (average 52%).",
+   "Weaker when geopolitical risk is 'normal': right 50% over 746 days (average 52%).",
+   "Weaker when geopolitical risk is 'high': right 51% over 525 days (average 52%)."
+  ],
+  "strategy_now": {
+   "rule": "every_call",
+   "name": "Every call",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "every_call",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_ICICIBANK_NSE_1pct_pre_open": {
+  "stem": "lab_ICICIBANK_NSE_1pct_pre_open",
+  "key": "ICICIBANK_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 186,
+  "live_scored": 0,
+  "overall": 0.6720430107526881,
+  "last60": 0.7166666666666667,
+  "last250": 0.6720430107526881,
+  "by_regime": [
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 52,
+    "right": 0.5576923076923077,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 35,
+    "right": 0.8,
+    "recent_days": 6,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 24,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 21,
+    "right": 0.7142857142857143,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 20,
+    "right": 0.75,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 16,
+    "right": 0.6875,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 6,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 5,
+    "right": 0.4,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "fearful (20+)",
+    "days": 143,
+    "right": 0.6713286713286714,
+    "recent_days": 6,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 29,
+    "right": 0.7241379310344828,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "normal (13-16)",
+    "days": 13,
+    "right": 0.5384615384615384,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 66,
+    "right": 0.6818181818181818,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "normal",
+    "days": 46,
+    "right": 0.6086956521739131,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "very high",
+    "days": 41,
+    "right": 0.7073170731707317,
+    "recent_days": 6,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "high",
+    "days": 33,
+    "right": 0.696969696969697,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 164,
+    "right": 0.6707317073170732,
+    "recent_days": 5,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "55%+",
+    "days": 22,
+    "right": 0.6818181818181818,
+    "recent_days": 2,
+    "recent_right": 1.0
+   }
+  ],
+  "lessons": [
+   "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+  ],
+  "strategy_now": {
+   "rule": "every_call",
+   "name": "Every call",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "every_call",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_INFY_NSE_1pct_pre_open": {
+  "stem": "lab_INFY_NSE_1pct_pre_open",
+  "key": "INFY_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5840163934426229,
+  "last60": 0.5333333333333333,
+  "last250": 0.532,
+  "by_regime": [
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 475,
+    "right": 0.5852631578947368,
+    "recent_days": 37,
+    "recent_right": 0.5945945945945946
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 451,
+    "right": 0.5698447893569845,
+    "recent_days": 36,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 365,
+    "right": 0.5917808219178082,
+    "recent_days": 186,
+    "recent_right": 0.5591397849462365
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 357,
+    "right": 0.5882352941176471,
+    "recent_days": 40,
+    "recent_right": 0.6
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 187,
+    "right": 0.5775401069518716,
+    "recent_days": 61,
+    "recent_right": 0.5901639344262295
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 182,
+    "right": 0.6098901098901099,
+    "recent_days": 27,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 143,
+    "right": 0.5944055944055944,
+    "recent_days": 42,
+    "recent_right": 0.5714285714285714
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 73,
+    "right": 0.5753424657534246,
+    "recent_days": 21,
+    "recent_right": 0.7142857142857143
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 70,
+    "right": 0.5571428571428572,
+    "recent_days": 26,
+    "recent_right": 0.4230769230769231
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 64,
+    "right": 0.625,
+    "recent_days": 12,
+    "recent_right": 0.5833333333333334
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 23,
+    "right": 0.43478260869565216,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 16,
+    "right": 0.625,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 10,
+    "right": 0.6,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 8,
+    "right": 0.625,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 8,
+    "right": 0.625,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5523690773067331,
+    "recent_days": 163,
+    "recent_right": 0.5766871165644172
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5755813953488372,
+    "recent_days": 208,
+    "recent_right": 0.5432692307692307
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.6104651162790697,
+    "recent_days": 96,
+    "recent_right": 0.5729166666666666
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.6244239631336406,
+    "recent_days": 25,
+    "recent_right": 0.76
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5687263556116016,
+    "recent_days": 129,
+    "recent_right": 0.5658914728682171
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5777479892761395,
+    "recent_days": 161,
+    "recent_right": 0.5403726708074534
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.6,
+    "recent_days": 102,
+    "recent_right": 0.5980392156862745
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.6063829787234043,
+    "recent_days": 100,
+    "recent_right": 0.6
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2438,
+    "right": 0.5836751435602954,
+    "recent_days": 490,
+    "recent_right": 0.5693877551020409
+   },
+   {
+    "bucket": "55%+",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 2,
+    "recent_right": 1.0
+   }
+  ],
+  "lessons": [
+   "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "self_pick",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_ITC_NSE_1pct_pre_open": {
+  "stem": "lab_ITC_NSE_1pct_pre_open",
+  "key": "ITC_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5385245901639344,
+  "last60": 0.5666666666666667,
+  "last250": 0.544,
+  "by_regime": [
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 687,
+    "right": 0.5764192139737991,
+    "recent_days": 225,
+    "recent_right": 0.5644444444444444
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 526,
+    "right": 0.5019011406844106,
+    "recent_days": 27,
+    "recent_right": 0.4444444444444444
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 349,
+    "right": 0.5358166189111748,
+    "recent_days": 22,
+    "recent_right": 0.5909090909090909
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 247,
+    "right": 0.4979757085020243,
+    "recent_days": 113,
+    "recent_right": 0.504424778761062
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 205,
+    "right": 0.5024390243902439,
+    "recent_days": 55,
+    "recent_right": 0.32727272727272727
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 143,
+    "right": 0.5664335664335665,
+    "recent_days": 3,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 130,
+    "right": 0.5384615384615384,
+    "recent_days": 32,
+    "recent_right": 0.375
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 58,
+    "right": 0.603448275862069,
+    "recent_days": 7,
+    "recent_right": 0.42857142857142855
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 41,
+    "right": 0.4634146341463415,
+    "recent_days": 4,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 20,
+    "right": 0.55,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 8,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 6,
+    "right": 0.6666666666666666,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 5,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 5,
+    "right": 0.4,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 3,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 3,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5324189526184538,
+    "recent_days": 163,
+    "recent_right": 0.50920245398773
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5218023255813954,
+    "recent_days": 208,
+    "recent_right": 0.5096153846153846
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.5271317829457365,
+    "recent_days": 96,
+    "recent_right": 0.4270833333333333
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.5898617511520737,
+    "recent_days": 25,
+    "recent_right": 0.76
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5573770491803278,
+    "recent_days": 129,
+    "recent_right": 0.49612403100775193
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.517426273458445,
+    "recent_days": 161,
+    "recent_right": 0.5279503105590062
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5352380952380953,
+    "recent_days": 102,
+    "recent_right": 0.47058823529411764
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5452127659574468,
+    "recent_days": 100,
+    "recent_right": 0.52
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2440,
+    "right": 0.5385245901639344,
+    "recent_days": 492,
+    "recent_right": 0.5060975609756098
+   }
+  ],
+  "lessons": [
+   "Weaker when market condition is 'Low-vol uptrend': right 50% over 526 days (average 54%).",
+   "Weaker when market condition is 'Normal-vol downtrend': right 50% over 247 days (average 54%).",
+   "Weaker when market condition is 'Low-vol range-bound': right 50% over 205 days (average 54%).",
+   "Stronger when India VIX is 'fearful (20+)': right 59% over 434 days (average 54%).",
+   "Weaker when geopolitical risk is 'normal': right 52% over 746 days (average 54%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": null,
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_LT_NSE_1pct_pre_open": {
+  "stem": "lab_LT_NSE_1pct_pre_open",
+  "key": "LT_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5627049180327869,
+  "last60": 0.48333333333333334,
+  "last250": 0.56,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 722,
+    "right": 0.53601108033241,
+    "recent_days": 158,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 593,
+    "right": 0.5497470489038786,
+    "recent_days": 79,
+    "recent_right": 0.5569620253164557
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 219,
+    "right": 0.6118721461187214,
+    "recent_days": 70,
+    "recent_right": 0.5714285714285714
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 210,
+    "right": 0.5666666666666667,
+    "recent_days": 34,
+    "recent_right": 0.4117647058823529
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 173,
+    "right": 0.6473988439306358,
+    "recent_days": 44,
+    "recent_right": 0.7045454545454546
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 159,
+    "right": 0.6163522012578616,
+    "recent_days": 20,
+    "recent_right": 0.75
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 98,
+    "right": 0.5306122448979592,
+    "recent_days": 18,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 97,
+    "right": 0.4845360824742268,
+    "recent_days": 38,
+    "recent_right": 0.42105263157894735
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 63,
+    "right": 0.5714285714285714,
+    "recent_days": 16,
+    "recent_right": 0.625
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 32,
+    "right": 0.59375,
+    "recent_days": 3,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 23,
+    "right": 0.6086956521739131,
+    "recent_days": 4,
+    "recent_right": 0.75
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 17,
+    "right": 0.47058823529411764,
+    "recent_days": 3,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 9,
+    "right": 0.4444444444444444,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 7,
+    "right": 0.5714285714285714,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 3,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5249376558603491,
+    "recent_days": 163,
+    "recent_right": 0.5030674846625767
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5363372093023255,
+    "recent_days": 208,
+    "recent_right": 0.5240384615384616
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.6124031007751938,
+    "recent_days": 96,
+    "recent_right": 0.5625
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.6152073732718893,
+    "recent_days": 25,
+    "recent_right": 0.92
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.587641866330391,
+    "recent_days": 129,
+    "recent_right": 0.5348837209302325
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5348525469168901,
+    "recent_days": 161,
+    "recent_right": 0.5403726708074534
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5504761904761905,
+    "recent_days": 102,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5824468085106383,
+    "recent_days": 100,
+    "recent_right": 0.61
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2430,
+    "right": 0.5617283950617284,
+    "recent_days": 487,
+    "recent_right": 0.5400410677618069
+   },
+   {
+    "bucket": "55%+",
+    "days": 10,
+    "right": 0.8,
+    "recent_days": 5,
+    "recent_right": 1.0
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 48% over the last 60 calls vs 56% on average. Trust today's call less.",
+   "Stronger when market condition is 'Crisis / high-vol downtrend': right 65% over 173 days (average 56%).",
+   "Weaker when market condition is 'Low-vol range-bound': right 48% over 97 days (average 56%).",
+   "Stronger when India VIX is 'fearful (20+)': right 62% over 434 days (average 56%)."
+  ],
+  "strategy_now": {
+   "rule": "every_call",
+   "name": "Every call",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "every_call",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_NIFTY50_2pct_pre_open": {
+  "stem": "lab_NIFTY50_2pct_pre_open",
+  "key": "NIFTY50",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 2431,
+  "live_scored": 0,
+  "overall": 0.4738790621143562,
+  "last60": 0.4666666666666667,
+  "last250": 0.54,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 934,
+    "right": 0.46359743040685225,
+    "recent_days": 122,
+    "recent_right": 0.5737704918032787
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 385,
+    "right": 0.44155844155844154,
+    "recent_days": 30,
+    "recent_right": 0.5333333333333333
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 236,
+    "right": 0.5169491525423728,
+    "recent_days": 99,
+    "recent_right": 0.5555555555555556
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 211,
+    "right": 0.4218009478672986,
+    "recent_days": 48,
+    "recent_right": 0.4166666666666667
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 162,
+    "right": 0.5,
+    "recent_days": 44,
+    "recent_right": 0.4318181818181818
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 136,
+    "right": 0.5588235294117647,
+    "recent_days": 16,
+    "recent_right": 0.875
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 111,
+    "right": 0.43243243243243246,
+    "recent_days": 48,
+    "recent_right": 0.3958333333333333
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 104,
+    "right": 0.5480769230769231,
+    "recent_days": 22,
+    "recent_right": 0.5909090909090909
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 83,
+    "right": 0.5301204819277109,
+    "recent_days": 52,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 35,
+    "right": 0.4857142857142857,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 10,
+    "right": 0.3,
+    "recent_days": 3,
+    "recent_right": 0.3333333333333333
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 7,
+    "right": 0.5714285714285714,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 7,
+    "right": 0.5714285714285714,
+    "recent_days": 3,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.0,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 1,
+    "recent_right": 0.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 795,
+    "right": 0.4779874213836478,
+    "recent_days": 163,
+    "recent_right": 0.5153374233128835
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 687,
+    "right": 0.4570596797671033,
+    "recent_days": 207,
+    "recent_right": 0.5120772946859904
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 515,
+    "right": 0.458252427184466,
+    "recent_days": 96,
+    "recent_right": 0.5104166666666666
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.511520737327189,
+    "recent_days": 25,
+    "recent_right": 0.72
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 788,
+    "right": 0.43274111675126903,
+    "recent_days": 129,
+    "recent_right": 0.4573643410852713
+   },
+   {
+    "bucket": "normal",
+    "days": 745,
+    "right": 0.4738255033557047,
+    "recent_days": 160,
+    "recent_right": 0.51875
+   },
+   {
+    "bucket": "high",
+    "days": 524,
+    "right": 0.47900763358778625,
+    "recent_days": 102,
+    "recent_right": 0.5784313725490197
+   },
+   {
+    "bucket": "very high",
+    "days": 374,
+    "right": 0.553475935828877,
+    "recent_days": 100,
+    "recent_right": 0.56
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2423,
+    "right": 0.4733801073049938,
+    "recent_days": 491,
+    "recent_right": 0.5234215885947047
+   },
+   {
+    "bucket": "55%+",
+    "days": 8,
+    "right": 0.625,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "lessons": [
+   "Weaker when market condition is 'Low-vol uptrend': right 46% over 934 days (average 47%).",
+   "Weaker when market condition is 'Normal-vol uptrend': right 44% over 385 days (average 47%).",
+   "Weaker when market condition is 'Normal-vol downtrend': right 52% over 236 days (average 47%).",
+   "Weaker when market condition is 'High-vol uptrend': right 42% over 211 days (average 47%).",
+   "Weaker when market condition is 'Normal-vol range-bound': right 50% over 162 days (average 47%).",
+   "Weaker when market condition is 'Low-vol range-bound': right 43% over 111 days (average 47%).",
+   "Weaker when India VIX is 'normal (13-16)': right 48% over 795 days (average 47%).",
+   "Weaker when India VIX is 'calm (VIX < 13)': right 46% over 687 days (average 47%).",
+   "Weaker when India VIX is 'nervous (16-20)': right 46% over 515 days (average 47%).",
+   "Weaker when India VIX is 'fearful (20+)': right 51% over 434 days (average 47%).",
+   "Weaker when geopolitical risk is 'low': right 43% over 788 days (average 47%).",
+   "Weaker when geopolitical risk is 'normal': right 47% over 745 days (average 47%).",
+   "Weaker when geopolitical risk is 'high': right 48% over 524 days (average 47%).",
+   "Stronger when geopolitical risk is 'very high': right 55% over 374 days (average 47%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "none",
+    "best_rule": null,
+    "text": "At this move size the tool made no Up/Down calls, so there was nothing to trade."
+   }
+  }
+ },
+ "lab_NIFTY50_5points_after_close": {
+  "stem": "lab_NIFTY50_5points_after_close",
+  "key": "NIFTY50",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 1369,
+  "live_scored": 0,
+  "overall": 0.5617238860482103,
+  "last60": 0.5833333333333334,
+  "last250": 0.54,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 496,
+    "right": 0.5725806451612904,
+    "recent_days": 62,
+    "recent_right": 0.532258064516129
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 248,
+    "right": 0.5604838709677419,
+    "recent_days": 23,
+    "recent_right": 0.5217391304347826
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 145,
+    "right": 0.5724137931034483,
+    "recent_days": 32,
+    "recent_right": 0.625
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 113,
+    "right": 0.5398230088495575,
+    "recent_days": 38,
+    "recent_right": 0.39473684210526316
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 97,
+    "right": 0.4845360824742268,
+    "recent_days": 24,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 80,
+    "right": 0.55,
+    "recent_days": 12,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 71,
+    "right": 0.49295774647887325,
+    "recent_days": 15,
+    "recent_right": 0.3333333333333333
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 44,
+    "right": 0.75,
+    "recent_days": 18,
+    "recent_right": 0.8333333333333334
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 31,
+    "right": 0.5483870967741935,
+    "recent_days": 20,
+    "recent_right": 0.45
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 24,
+    "right": 0.5833333333333334,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 6,
+    "right": 0.6666666666666666,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 4,
+    "right": 0.5,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 427,
+    "right": 0.5714285714285714,
+    "recent_days": 70,
+    "recent_right": 0.5571428571428572
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 366,
+    "right": 0.587431693989071,
+    "recent_days": 112,
+    "recent_right": 0.5625
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 310,
+    "right": 0.5290322580645161,
+    "recent_days": 53,
+    "recent_right": 0.4339622641509434
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 266,
+    "right": 0.5488721804511278,
+    "recent_days": 16,
+    "recent_right": 0.625
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 449,
+    "right": 0.5612472160356348,
+    "recent_days": 68,
+    "recent_right": 0.5735294117647058
+   },
+   {
+    "bucket": "normal",
+    "days": 418,
+    "right": 0.5645933014354066,
+    "recent_days": 90,
+    "recent_right": 0.5444444444444444
+   },
+   {
+    "bucket": "high",
+    "days": 295,
+    "right": 0.576271186440678,
+    "recent_days": 47,
+    "recent_right": 0.5319148936170213
+   },
+   {
+    "bucket": "very high",
+    "days": 207,
+    "right": 0.5362318840579711,
+    "recent_days": 46,
+    "recent_right": 0.4782608695652174
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "55%+",
+    "days": 803,
+    "right": 0.5579078455790785,
+    "recent_days": 152,
+    "recent_right": 0.5657894736842105
+   },
+   {
+    "bucket": "50-55%",
+    "days": 566,
+    "right": 0.5671378091872792,
+    "recent_days": 99,
+    "recent_right": 0.494949494949495
+   }
+  ],
+  "lessons": [
+   "Weaker when market condition is 'Normal-vol range-bound': right 48% over 97 days (average 56%).",
+   "Weaker when market condition is 'High-vol downtrend': right 49% over 71 days (average 56%)."
+  ],
+  "strategy_now": {
+   "rule": "confident",
+   "name": "Confident calls (55%+)",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "yes",
+    "best_rule": "confident",
+    "text": "'Confident calls (55%+)' made money after charges in both 2017-22 and 2023+, and beat simply buying every day. Still a paper result: several rules were compared, so expect less in real life."
+   }
+  }
+ },
+ "lab_NIFTY50_5points_pre_open": {
+  "stem": "lab_NIFTY50_5points_pre_open",
+  "key": "NIFTY50",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 1730,
+  "live_scored": 0,
+  "overall": 0.6624277456647398,
+  "last60": 0.5666666666666667,
+  "last250": 0.652,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 646,
+    "right": 0.6486068111455109,
+    "recent_days": 79,
+    "recent_right": 0.5443037974683544
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 285,
+    "right": 0.6631578947368421,
+    "recent_days": 20,
+    "recent_right": 0.55
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 164,
+    "right": 0.6402439024390244,
+    "recent_days": 66,
+    "recent_right": 0.5757575757575758
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 156,
+    "right": 0.6602564102564102,
+    "recent_days": 37,
+    "recent_right": 0.5945945945945946
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 119,
+    "right": 0.5882352941176471,
+    "recent_days": 32,
+    "recent_right": 0.65625
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 95,
+    "right": 0.7473684210526316,
+    "recent_days": 15,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 85,
+    "right": 0.6470588235294118,
+    "recent_days": 16,
+    "recent_right": 0.625
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 68,
+    "right": 0.7794117647058824,
+    "recent_days": 34,
+    "recent_right": 0.7941176470588235
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 59,
+    "right": 0.6779661016949152,
+    "recent_days": 35,
+    "recent_right": 0.6857142857142857
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 27,
+    "right": 0.7407407407407407,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 7,
+    "right": 0.8571428571428571,
+    "recent_days": 3,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 6,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 5,
+    "right": 0.4,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 3,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 543,
+    "right": 0.6482504604051565,
+    "recent_days": 111,
+    "recent_right": 0.6396396396396397
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 474,
+    "right": 0.6476793248945147,
+    "recent_days": 143,
+    "recent_right": 0.6083916083916084
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 375,
+    "right": 0.6746666666666666,
+    "recent_days": 63,
+    "recent_right": 0.5873015873015873
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 338,
+    "right": 0.6923076923076923,
+    "recent_days": 24,
+    "recent_right": 0.9166666666666666
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 546,
+    "right": 0.684981684981685,
+    "recent_days": 88,
+    "recent_right": 0.6818181818181818
+   },
+   {
+    "bucket": "normal",
+    "days": 517,
+    "right": 0.6228239845261122,
+    "recent_days": 116,
+    "recent_right": 0.5775862068965517
+   },
+   {
+    "bucket": "high",
+    "days": 370,
+    "right": 0.6594594594594595,
+    "recent_days": 60,
+    "recent_right": 0.6166666666666667
+   },
+   {
+    "bucket": "very high",
+    "days": 297,
+    "right": 0.6936026936026936,
+    "recent_days": 77,
+    "recent_right": 0.6883116883116883
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "55%+",
+    "days": 1409,
+    "right": 0.6749467707594038,
+    "recent_days": 284,
+    "recent_right": 0.6514084507042254
+   },
+   {
+    "bucket": "50-55%",
+    "days": 321,
+    "right": 0.6074766355140186,
+    "recent_days": 57,
+    "recent_right": 0.5614035087719298
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 57% over the last 60 calls vs 66% on average. Trust today's call less.",
+   "Stronger when market condition is 'Low-vol range-bound': right 78% over 68 days (average 66%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "strong",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_NIFTYBANK_10points_pre_open": {
+  "stem": "lab_NIFTYBANK_10points_pre_open",
+  "key": "NIFTYBANK",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 1674,
+  "live_scored": 0,
+  "overall": 0.6230585424133811,
+  "last60": 0.5,
+  "last250": 0.588,
+  "by_regime": [
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 553,
+    "right": 0.6003616636528029,
+    "recent_days": 96,
+    "recent_right": 0.5416666666666666
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 300,
+    "right": 0.57,
+    "recent_days": 49,
+    "recent_right": 0.5102040816326531
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 234,
+    "right": 0.6581196581196581,
+    "recent_days": 26,
+    "recent_right": 0.46153846153846156
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 156,
+    "right": 0.6282051282051282,
+    "recent_days": 42,
+    "recent_right": 0.5714285714285714
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 105,
+    "right": 0.6952380952380952,
+    "recent_days": 8,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 71,
+    "right": 0.7464788732394366,
+    "recent_days": 41,
+    "recent_right": 0.8048780487804879
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 68,
+    "right": 0.6470588235294118,
+    "recent_days": 13,
+    "recent_right": 0.6923076923076923
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 68,
+    "right": 0.5882352941176471,
+    "recent_days": 5,
+    "recent_right": 0.8
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 61,
+    "right": 0.6885245901639344,
+    "recent_days": 18,
+    "recent_right": 0.5555555555555556
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 33,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 9,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 8,
+    "right": 0.625,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 2,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 575,
+    "right": 0.5895652173913043,
+    "recent_days": 107,
+    "recent_right": 0.5981308411214953
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 452,
+    "right": 0.6150442477876106,
+    "recent_days": 134,
+    "recent_right": 0.5522388059701493
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 357,
+    "right": 0.6610644257703081,
+    "recent_days": 48,
+    "recent_right": 0.6458333333333334
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 290,
+    "right": 0.6551724137931034,
+    "recent_days": 12,
+    "recent_right": 0.8333333333333334
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 540,
+    "right": 0.6574074074074074,
+    "recent_days": 88,
+    "recent_right": 0.6931818181818182
+   },
+   {
+    "bucket": "normal",
+    "days": 502,
+    "right": 0.5956175298804781,
+    "recent_days": 94,
+    "recent_right": 0.46808510638297873
+   },
+   {
+    "bucket": "high",
+    "days": 373,
+    "right": 0.6058981233243967,
+    "recent_days": 61,
+    "recent_right": 0.5737704918032787
+   },
+   {
+    "bucket": "very high",
+    "days": 259,
+    "right": 0.6293436293436293,
+    "recent_days": 58,
+    "recent_right": 0.6724137931034483
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "55%+",
+    "days": 1378,
+    "right": 0.6422351233671988,
+    "recent_days": 236,
+    "recent_right": 0.6186440677966102
+   },
+   {
+    "bucket": "50-55%",
+    "days": 296,
+    "right": 0.5337837837837838,
+    "recent_days": 65,
+    "recent_right": 0.5076923076923077
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 50% over the last 60 calls vs 62% on average. Trust today's call less.",
+   "Stronger when market condition is 'Low-vol downtrend': right 75% over 71 days (average 62%)."
+  ],
+  "strategy_now": {
+   "rule": "strong",
+   "name": "Strong calls only",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "self_pick",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_RELIANCE_NSE_2points_pre_open": {
+  "stem": "lab_RELIANCE_NSE_2points_pre_open",
+  "key": "RELIANCE_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 1317,
+  "live_scored": 0,
+  "overall": 0.5626423690205011,
+  "last60": 0.5166666666666667,
+  "last250": 0.524,
+  "by_regime": [
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 244,
+    "right": 0.5778688524590164,
+    "recent_days": 95,
+    "recent_right": 0.5894736842105263
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 240,
+    "right": 0.5041666666666667,
+    "recent_days": 56,
+    "recent_right": 0.5357142857142857
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 194,
+    "right": 0.5360824742268041,
+    "recent_days": 15,
+    "recent_right": 0.5333333333333333
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 184,
+    "right": 0.5652173913043478,
+    "recent_days": 74,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 172,
+    "right": 0.563953488372093,
+    "recent_days": 20,
+    "recent_right": 0.55
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 65,
+    "right": 0.676923076923077,
+    "recent_days": 12,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 59,
+    "right": 0.6271186440677966,
+    "recent_days": 14,
+    "recent_right": 0.35714285714285715
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 53,
+    "right": 0.5094339622641509,
+    "recent_days": 20,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 45,
+    "right": 0.6222222222222222,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 28,
+    "right": 0.7857142857142857,
+    "recent_days": 3,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 9,
+    "right": 0.4444444444444444,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 8,
+    "right": 0.375,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 5,
+    "right": 0.6,
+    "recent_days": 2,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.25,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 3,
+    "right": 0.3333333333333333,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 409,
+    "right": 0.5183374083129584,
+    "recent_days": 108,
+    "recent_right": 0.5740740740740741
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 310,
+    "right": 0.567741935483871,
+    "recent_days": 134,
+    "recent_right": 0.5074626865671642
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 306,
+    "right": 0.5784313725490197,
+    "recent_days": 54,
+    "recent_right": 0.48148148148148145
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 292,
+    "right": 0.6027397260273972,
+    "recent_days": 21,
+    "recent_right": 0.6666666666666666
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "normal",
+    "days": 413,
+    "right": 0.5326876513317191,
+    "recent_days": 103,
+    "recent_right": 0.4368932038834951
+   },
+   {
+    "bucket": "low",
+    "days": 403,
+    "right": 0.6029776674937966,
+    "recent_days": 82,
+    "recent_right": 0.6341463414634146
+   },
+   {
+    "bucket": "high",
+    "days": 276,
+    "right": 0.5543478260869565,
+    "recent_days": 65,
+    "recent_right": 0.5230769230769231
+   },
+   {
+    "bucket": "very high",
+    "days": 225,
+    "right": 0.5555555555555556,
+    "recent_days": 67,
+    "recent_right": 0.582089552238806
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 906,
+    "right": 0.5573951434878587,
+    "recent_days": 184,
+    "recent_right": 0.5217391304347826
+   },
+   {
+    "bucket": "55%+",
+    "days": 411,
+    "right": 0.5742092457420924,
+    "recent_days": 133,
+    "recent_right": 0.556390977443609
+   }
+  ],
+  "lessons": [
+   "Weaker when market condition is 'Low-vol uptrend': right 50% over 240 days (average 56%).",
+   "Weaker when India VIX is 'normal (13-16)': right 52% over 409 days (average 56%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "self_pick",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_SBIN_NSE_1pct_pre_open": {
+  "stem": "lab_SBIN_NSE_1pct_pre_open",
+  "key": "SBIN_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 135,
+  "live_scored": 0,
+  "overall": 0.6518518518518519,
+  "last60": 0.7166666666666667,
+  "last250": 0.6518518518518519,
+  "by_regime": [
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 35,
+    "right": 0.5714285714285714,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 25,
+    "right": 0.64,
+    "recent_days": 6,
+    "recent_right": 0.8333333333333334
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 19,
+    "right": 0.6842105263157895,
+    "recent_days": 4,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 17,
+    "right": 0.7058823529411765,
+    "recent_days": 4,
+    "recent_right": 0.75
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 12,
+    "right": 0.5833333333333334,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 12,
+    "right": 0.8333333333333334,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 5,
+    "right": 0.8,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 2,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 2,
+    "right": 1.0,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "fearful (20+)",
+    "days": 90,
+    "right": 0.6222222222222222,
+    "recent_days": 10,
+    "recent_right": 0.8
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 30,
+    "right": 0.7333333333333333,
+    "recent_days": 3,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "normal (13-16)",
+    "days": 14,
+    "right": 0.6428571428571429,
+    "recent_days": 4,
+    "recent_right": 0.75
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 46,
+    "right": 0.5434782608695652,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "normal",
+    "days": 33,
+    "right": 0.6060606060606061,
+    "recent_days": 2,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "very high",
+    "days": 31,
+    "right": 0.7096774193548387,
+    "recent_days": 9,
+    "recent_right": 0.7777777777777778
+   },
+   {
+    "bucket": "high",
+    "days": 25,
+    "right": 0.84,
+    "recent_days": 4,
+    "recent_right": 1.0
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 130,
+    "right": 0.6461538461538462,
+    "recent_days": 12,
+    "recent_right": 0.8333333333333334
+   },
+   {
+    "bucket": "55%+",
+    "days": 5,
+    "right": 0.8,
+    "recent_days": 5,
+    "recent_right": 0.8
+   }
+  ],
+  "lessons": [
+   "In good form: right 72% over the last 60 calls vs 65% on average."
+  ],
+  "strategy_now": {
+   "rule": "every_call",
+   "name": "Every call",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "yes",
+    "best_rule": "every_call",
+    "text": "'Every call' made money after charges in both 2017-22 and 2023+, and beat simply buying every day. Still a paper result: several rules were compared, so expect less in real life."
+   }
+  }
+ },
+ "lab_TCS_NSE_1pct_pre_open": {
+  "stem": "lab_TCS_NSE_1pct_pre_open",
+  "key": "TCS_NSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5327868852459017,
+  "last60": 0.4666666666666667,
+  "last250": 0.492,
+  "by_regime": [
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 501,
+    "right": 0.564870259481038,
+    "recent_days": 6,
+    "recent_right": 0.8333333333333334
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 472,
+    "right": 0.5169491525423728,
+    "recent_days": 46,
+    "recent_right": 0.5434782608695652
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 325,
+    "right": 0.48923076923076925,
+    "recent_days": 58,
+    "recent_right": 0.4482758620689655
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 290,
+    "right": 0.5241379310344828,
+    "recent_days": 113,
+    "recent_right": 0.45132743362831856
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 235,
+    "right": 0.574468085106383,
+    "recent_days": 115,
+    "recent_right": 0.5652173913043478
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 192,
+    "right": 0.5208333333333334,
+    "recent_days": 91,
+    "recent_right": 0.43956043956043955
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 142,
+    "right": 0.5211267605633803,
+    "recent_days": 9,
+    "recent_right": 0.4444444444444444
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 112,
+    "right": 0.5,
+    "recent_days": 32,
+    "recent_right": 0.34375
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 72,
+    "right": 0.6527777777777778,
+    "recent_days": 9,
+    "recent_right": 0.3333333333333333
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 43,
+    "right": 0.5348837209302325,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 14,
+    "right": 0.5714285714285714,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 13,
+    "right": 0.5384615384615384,
+    "recent_days": 5,
+    "recent_right": 0.6
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 12,
+    "right": 0.4166666666666667,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 6,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 4,
+    "right": 0.0,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "High-vol downtrend (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 1,
+    "recent_right": 1.0
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5199501246882793,
+    "recent_days": 163,
+    "recent_right": 0.4723926380368098
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5058139534883721,
+    "recent_days": 208,
+    "recent_right": 0.4519230769230769
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.5406976744186046,
+    "recent_days": 96,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.5898617511520737,
+    "recent_days": 25,
+    "recent_right": 0.68
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5435056746532156,
+    "recent_days": 129,
+    "recent_right": 0.5038759689922481
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5160857908847185,
+    "recent_days": 161,
+    "recent_right": 0.453416149068323
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5276190476190477,
+    "recent_days": 102,
+    "recent_right": 0.4117647058823529
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.550531914893617,
+    "recent_days": 100,
+    "recent_right": 0.56
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2440,
+    "right": 0.5327868852459017,
+    "recent_days": 492,
+    "recent_right": 0.4796747967479675
+   }
+  ],
+  "lessons": [
+   "Form is fading: right 47% over the last 60 calls vs 53% on average. Trust today's call less.",
+   "Weaker when market condition is 'Low-vol uptrend': right 52% over 472 days (average 53%).",
+   "Weaker when market condition is 'High-vol uptrend': right 49% over 325 days (average 53%).",
+   "Weaker when market condition is 'High-vol downtrend': right 50% over 112 days (average 53%).",
+   "Stronger when market condition is 'High-vol range-bound': right 65% over 72 days (average 53%).",
+   "Weaker when India VIX is 'normal (13-16)': right 52% over 802 days (average 53%).",
+   "Weaker when India VIX is 'calm (VIX < 13)': right 51% over 688 days (average 53%).",
+   "Stronger when India VIX is 'fearful (20+)': right 59% over 434 days (average 53%).",
+   "Weaker when geopolitical risk is 'normal': right 52% over 746 days (average 53%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "no",
+    "best_rule": "every_call",
+    "text": "After charges, none of the tool's rules made money on the 2023+ check. The calls may still be useful as information, but not as a trading signal on their own with this way of trading."
+   }
+  }
+ },
+ "lab_TMPV_BSE_5points_pre_open": {
+  "stem": "lab_TMPV_BSE_5points_pre_open",
+  "key": "TMPV_BSE",
+  "updated": "2026-12-21T02:38:41+00:00",
+  "scored": 2437,
+  "live_scored": 0,
+  "overall": 0.5494460402133771,
+  "last60": 0.5,
+  "last250": 0.552,
+  "by_regime": [
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 649,
+    "right": 0.5331278890600925,
+    "recent_days": 216,
+    "recent_right": 0.5138888888888888
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 506,
+    "right": 0.5316205533596838,
+    "recent_days": 53,
+    "recent_right": 0.37735849056603776
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 274,
+    "right": 0.5948905109489051,
+    "recent_days": 77,
+    "recent_right": 0.6363636363636364
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 267,
+    "right": 0.5955056179775281,
+    "recent_days": 28,
+    "recent_right": 0.4642857142857143
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 267,
+    "right": 0.5243445692883895,
+    "recent_days": 6,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 249,
+    "right": 0.5742971887550201,
+    "recent_days": 44,
+    "recent_right": 0.6136363636363636
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 108,
+    "right": 0.5277777777777778,
+    "recent_days": 45,
+    "recent_right": 0.6444444444444445
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 48,
+    "right": 0.5208333333333334,
+    "recent_days": 4,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 20,
+    "right": 0.6,
+    "recent_days": 9,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 10,
+    "right": 0.5,
+    "recent_days": 5,
+    "recent_right": 0.4
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 9,
+    "right": 0.8888888888888888,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 7,
+    "right": 0.42857142857142855,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 7,
+    "right": 0.42857142857142855,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 6,
+    "right": 0.3333333333333333,
+    "recent_days": 2,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 5,
+    "right": 0.2,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound (transition)",
+    "days": 1,
+    "right": 1.0,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol range-bound (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 801,
+    "right": 0.5156054931335831,
+    "recent_days": 163,
+    "recent_right": 0.5460122699386503
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 687,
+    "right": 0.5211062590975255,
+    "recent_days": 207,
+    "recent_right": 0.5072463768115942
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 515,
+    "right": 0.6019417475728155,
+    "recent_days": 95,
+    "recent_right": 0.5263157894736842
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.5944700460829493,
+    "recent_days": 25,
+    "recent_right": 0.8
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 792,
+    "right": 0.5492424242424242,
+    "recent_days": 128,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "normal",
+    "days": 744,
+    "right": 0.5255376344086021,
+    "recent_days": 160,
+    "recent_right": 0.5625
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.5676190476190476,
+    "recent_days": 102,
+    "recent_right": 0.5882352941176471
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5718085106382979,
+    "recent_days": 100,
+    "recent_right": 0.5
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2437,
+    "right": 0.5494460402133771,
+    "recent_days": 490,
+    "recent_right": 0.5387755102040817
+   }
+  ],
+  "lessons": [
+   "Weaker when India VIX is 'normal (13-16)': right 52% over 801 days (average 55%).",
+   "Stronger when India VIX is 'nervous (16-20)': right 60% over 515 days (average 55%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "none",
+    "best_rule": null,
+    "text": "At this move size the tool made no Up/Down calls, so there was nothing to trade."
+   }
+  }
+ },
+ "lab_TMPV_NSE_1pct_pre_open": {
+  "stem": "lab_TMPV_NSE_1pct_pre_open",
+  "key": "TMPV_NSE",
+  "updated": "2026-12-21T02:38:42+00:00",
+  "scored": 448,
+  "live_scored": 0,
+  "overall": 0.6897321428571429,
+  "last60": 0.7166666666666667,
+  "last250": 0.716,
+  "by_regime": [
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 95,
+    "right": 0.7263157894736842,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 80,
+    "right": 0.6625,
+    "recent_days": 18,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 66,
+    "right": 0.7121212121212122,
+    "recent_days": 24,
+    "recent_right": 0.8333333333333334
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 66,
+    "right": 0.7121212121212122,
+    "recent_days": 13,
+    "recent_right": 0.7692307692307693
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 62,
+    "right": 0.6935483870967742,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 35,
+    "right": 0.6285714285714286,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 12,
+    "right": 0.5833333333333334,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 11,
+    "right": 0.45454545454545453,
+    "recent_days": 1,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 7,
+    "right": 1.0,
+    "recent_days": 3,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 4,
+    "right": 0.75,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 3,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 2,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 1,
+    "right": 0.0,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "fearful (20+)",
+    "days": 179,
+    "right": 0.7318435754189944,
+    "recent_days": 16,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 142,
+    "right": 0.704225352112676,
+    "recent_days": 19,
+    "recent_right": 0.5263157894736842
+   },
+   {
+    "bucket": "normal (13-16)",
+    "days": 101,
+    "right": 0.6237623762376238,
+    "recent_days": 27,
+    "recent_right": 0.7777777777777778
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 26,
+    "right": 0.5769230769230769,
+    "recent_days": 3,
+    "recent_right": 0.3333333333333333
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 129,
+    "right": 0.6821705426356589,
+    "recent_days": 8,
+    "recent_right": 0.75
+   },
+   {
+    "bucket": "normal",
+    "days": 122,
+    "right": 0.6311475409836066,
+    "recent_days": 20,
+    "recent_right": 0.8
+   },
+   {
+    "bucket": "very high",
+    "days": 106,
+    "right": 0.7075471698113207,
+    "recent_days": 26,
+    "recent_right": 0.7692307692307693
+   },
+   {
+    "bucket": "high",
+    "days": 91,
+    "right": 0.7582417582417582,
+    "recent_days": 11,
+    "recent_right": 0.5454545454545454
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 390,
+    "right": 0.676923076923077,
+    "recent_days": 51,
+    "recent_right": 0.7058823529411765
+   },
+   {
+    "bucket": "55%+",
+    "days": 58,
+    "right": 0.7758620689655172,
+    "recent_days": 14,
+    "recent_right": 0.8571428571428571
+   }
+  ],
+  "lessons": [
+   "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+  ],
+  "strategy_now": {
+   "rule": "learnt_filter",
+   "name": "Self-learning filter",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "yes",
+    "best_rule": "learnt_filter",
+    "text": "'Self-learning filter' made money after charges in both 2017-22 and 2023+, and beat simply buying every day. Still a paper result: several rules were compared, so expect less in real life."
+   }
+  }
+ },
+ "lab_TMPV_NSE_5points_pre_open": {
+  "stem": "lab_TMPV_NSE_5points_pre_open",
+  "key": "TMPV_NSE",
+  "updated": "2026-12-21T02:38:42+00:00",
+  "scored": 2440,
+  "live_scored": 0,
+  "overall": 0.5413934426229509,
+  "last60": 0.5166666666666667,
+  "last250": 0.528,
+  "by_regime": [
+   {
+    "bucket": "Low-vol downtrend",
+    "days": 557,
+    "right": 0.5098743267504489,
+    "recent_days": 221,
+    "recent_right": 0.497737556561086
+   },
+   {
+    "bucket": "Low-vol uptrend",
+    "days": 497,
+    "right": 0.5311871227364185,
+    "recent_days": 51,
+    "recent_right": 0.35294117647058826
+   },
+   {
+    "bucket": "Normal-vol downtrend",
+    "days": 333,
+    "right": 0.5465465465465466,
+    "recent_days": 76,
+    "recent_right": 0.5921052631578947
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend",
+    "days": 299,
+    "right": 0.5752508361204013,
+    "recent_days": 25,
+    "recent_right": 0.48
+   },
+   {
+    "bucket": "High-vol uptrend",
+    "days": 278,
+    "right": 0.539568345323741,
+    "recent_days": 6,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "Normal-vol uptrend",
+    "days": 240,
+    "right": 0.5541666666666667,
+    "recent_days": 44,
+    "recent_right": 0.5227272727272727
+   },
+   {
+    "bucket": "Low-vol range-bound",
+    "days": 105,
+    "right": 0.5428571428571428,
+    "recent_days": 44,
+    "recent_right": 0.6136363636363636
+   },
+   {
+    "bucket": "High-vol downtrend",
+    "days": 48,
+    "right": 0.5833333333333334,
+    "recent_days": 3,
+    "recent_right": 1.0
+   },
+   {
+    "bucket": "Normal-vol downtrend (transition)",
+    "days": 22,
+    "right": 0.6363636363636364,
+    "recent_days": 8,
+    "recent_right": 0.75
+   },
+   {
+    "bucket": "Normal-vol range-bound",
+    "days": 22,
+    "right": 0.7272727272727273,
+    "recent_days": 10,
+    "recent_right": 0.7
+   },
+   {
+    "bucket": "Normal-vol uptrend (transition)",
+    "days": 11,
+    "right": 0.5454545454545454,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol uptrend (transition)",
+    "days": 9,
+    "right": 0.6666666666666666,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "High-vol range-bound",
+    "days": 7,
+    "right": 0.42857142857142855,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Crisis / high-vol downtrend (transition)",
+    "days": 5,
+    "right": 0.8,
+    "recent_days": 3,
+    "recent_right": 0.6666666666666666
+   },
+   {
+    "bucket": "Low-vol downtrend (transition)",
+    "days": 3,
+    "right": 0.0,
+    "recent_days": 1,
+    "recent_right": 0.0
+   },
+   {
+    "bucket": "Low-vol range-bound (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   },
+   {
+    "bucket": "Low-vol uptrend (transition)",
+    "days": 2,
+    "right": 0.5,
+    "recent_days": 0,
+    "recent_right": null
+   }
+  ],
+  "by_vix": [
+   {
+    "bucket": "normal (13-16)",
+    "days": 802,
+    "right": 0.5012468827930174,
+    "recent_days": 163,
+    "recent_right": 0.5214723926380368
+   },
+   {
+    "bucket": "calm (VIX < 13)",
+    "days": 688,
+    "right": 0.5159883720930233,
+    "recent_days": 208,
+    "recent_right": 0.49038461538461536
+   },
+   {
+    "bucket": "nervous (16-20)",
+    "days": 516,
+    "right": 0.6027131782945736,
+    "recent_days": 96,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "fearful (20+)",
+    "days": 434,
+    "right": 0.5829493087557603,
+    "recent_days": 25,
+    "recent_right": 0.84
+   }
+  ],
+  "by_geo": [
+   {
+    "bucket": "low",
+    "days": 793,
+    "right": 0.5397225725094578,
+    "recent_days": 129,
+    "recent_right": 0.4573643410852713
+   },
+   {
+    "bucket": "normal",
+    "days": 746,
+    "right": 0.5214477211796247,
+    "recent_days": 161,
+    "recent_right": 0.5838509316770186
+   },
+   {
+    "bucket": "high",
+    "days": 525,
+    "right": 0.56,
+    "recent_days": 102,
+    "recent_right": 0.5
+   },
+   {
+    "bucket": "very high",
+    "days": 376,
+    "right": 0.5585106382978723,
+    "recent_days": 100,
+    "recent_right": 0.52
+   }
+  ],
+  "by_confidence": [
+   {
+    "bucket": "50-55%",
+    "days": 2440,
+    "right": 0.5413934426229509,
+    "recent_days": 492,
+    "recent_right": 0.5203252032520326
+   }
+  ],
+  "lessons": [
+   "Weaker when market condition is 'Low-vol downtrend': right 51% over 557 days (average 54%).",
+   "Weaker when India VIX is 'normal (13-16)': right 50% over 802 days (average 54%).",
+   "Weaker when India VIX is 'calm (VIX < 13)': right 52% over 688 days (average 54%).",
+   "Stronger when India VIX is 'nervous (16-20)': right 60% over 516 days (average 54%)."
+  ],
+  "strategy_now": {
+   "rule": null,
+   "name": "Stand aside",
+   "why": "picked from the last 500 sessions' net result after charges, past data only",
+   "verdict": {
+    "level": "none",
+    "best_rule": null,
+    "text": "At this move size the tool made no Up/Down calls, so there was nothing to trade."
+   }
+  }
+ }
+}

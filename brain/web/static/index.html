@@ -1327,7 +1327,7 @@ function renderTicker() {
   $("#ticker").innerHTML = S.strip.map(t => { const d = S.latest.find(x => x.ticker === t.ticker);
     return `<div class="tk ${d ? "click" : ""}" ${d ? `data-sel="${esc(idOf(d))}"` : ""}><span class="n">${t.live ? '<i class="livedot"></i>' : ""}${esc(t.label)}</span>
       <span class="v">${num(t.ltp, 2)}</span><span class="c ${cls(t.change)}">${chg(t.change, t.pct)}</span></div>`; }).join("") ||
-    `<div class="tk"><span class="n">Market data</span><span class="c muted">appears after the first forecast run</span></div>`;
+    `<div class="tk"><span class="n">Market data</span><span class="c muted">updating, check back in a few minutes</span></div>`;
   $$("#ticker .tk.click").forEach(b => b.onclick = () => { S.sel = b.dataset.sel; mbStore.setItem("mb-sel", S.sel); go("home"); });
 }
 
@@ -1687,19 +1687,47 @@ function wireGuess(d) { $$("#gbox .gb").forEach(b => b.onclick = async () => {
   try { const r = await post("/api/guess", {id: idOf(d), guess: b.dataset.g, note: $("#g-note").value});
     $("#g-msg").innerHTML = `Saved: <b>${r.guess.toUpperCase()}</b> · locks ${esc(r.locks_at.replace("T", " "))}`; await loadGuessData(); renderHome(); }
   catch (e) { $("#g-msg").innerHTML = `<span class="dn">${esc(e.message)}</span>`; } }); }
-async function loadGuessData() { if (!S.live) return; try { S.guesses = await api("/api/guesses"); } catch (e) { S.guesses = []; } }
+// next Indian trading session after a close date (weekends and NSE/BSE holidays skipped)
+const NSE_HOL = ["2026-10-02", "2026-10-20", "2026-11-10", "2026-11-24", "2026-12-25"];
+function nextSession(asof) { const d = new Date(asof + "T00:00:00Z"); do { d.setUTCDate(d.getUTCDate() + 1); } while ([0, 6].includes(d.getUTCDay()) || NSE_HOL.includes(d.toISOString().slice(0, 10))); return d.toISOString().slice(0, 10); }
+function istNow() { const n = new Date(Date.now() + 5.5 * 3600e3); return {date: n.toISOString().slice(0, 10), min: n.getUTCHours() * 60 + n.getUTCMinutes()}; }
+function guessLocked(asof) { const s = nextSession(asof), n = istNow(); return n.date > s || (n.date === s && n.min >= 9 * 60 + 15); }
+// online copy: paper trades are kept on this device and graded from the published results
+function localGuesses() { try { return JSON.parse(mbStore.getItem("mb-guesses") || "[]"); } catch (e) { return []; } }
+async function gradeLocal(list) {
+  const D = await loadScorecard().catch(() => null), rows = {};
+  (D && D.items || []).forEach(it => it.rows.forEach(r => rows[it.key + "|" + r.made_after] = r));
+  return list.map(g => { const r = rows[g.key + "|" + g.asof]; if (!r) return {...g, right: null};
+    const actual = r.actual > 0 ? "up" : "down"; return {...g, actual, right: g.guess === actual, tool_right: g.tool === actual}; });
+}
+async function loadGuessData() {
+  if (!S.live) { S.guesses = await gradeLocal(localGuesses()); return; }
+  try { S.guesses = await api("/api/guesses"); } catch (e) { S.guesses = []; }
+}
+async function saveGuess(d, guess) {
+  if (S.live) return post("/api/guess", {id: idOf(d), guess});
+  const L = localGuesses().filter(g => !(g.id === idOf(d) && g.asof === d.asof));
+  L.unshift({id: idOf(d), key: d.key, name: d.name, asof: d.asof, guess, tool: d.p_up >= d.p_down ? "up" : "down", at: Date.now()});
+  mbStore.setItem("mb-guesses", JSON.stringify(L.slice(0, 500)));
+}
 async function loadGuesses() {
   await loadGuessData();
   const done = S.guesses.filter(g => g.right != null), me = done.filter(g => g.right).length, tool = done.filter(g => g.tool_right).length, up = done.filter(g => g.actual === "up").length;
-  $("#g-score").innerHTML = `<div class="stat"><span>You</span><b>${done.length ? pct(me / done.length) : "–"}</b><span>${me} of ${done.length} right</span></div>
-    <div class="stat"><span>The tool (same days)</span><b>${done.length ? pct(tool / done.length) : "–"}</b><span>${tool} of ${done.length}</span></div>
-    <div class="stat"><span>"Always up" (same days)</span><b>${done.length ? pct(up / done.length) : "–"}</b><span>${up} of ${done.length}</span></div>`;
+  $("#g-score").innerHTML = `<div class="stat"><span>You</span><b>${done.length ? pct(me / done.length) : "–"}</b><span>${done.length ? `${me} of ${done.length} right` : "No scored picks yet"}</span></div>
+    <div class="stat"><span>The tool (same days)</span><b>${done.length ? pct(tool / done.length) : "–"}</b><span>${done.length ? `${tool} of ${done.length}` : "No scored days yet"}</span></div>
+    <div class="stat"><span>"Always up" (same days)</span><b>${done.length ? pct(up / done.length) : "–"}</b><span>${done.length ? `${up} of ${done.length}` : "No scored days yet"}</span></div>`;
   $("#g-today").innerHTML = S.latest.map(d => { const g = S.guesses.find(x => x.id === idOf(d) && x.asof === d.asof), m = MOOD[d.mood] || MOOD.uncertain;
     return `<div class="rec"><div class="d">${esc(d.exchange)}</div><div><b>${esc(d.name)}</b> <span class="small muted">tool: ${m.ic} ${m.w}</span></div>
       <div style="display:flex;gap:6px"><button class="btn ghost sm gq" data-id="${esc(idOf(d))}" data-g="up" style="${g && g.guess === "up" ? "border-color:var(--bull);color:var(--bull2)" : ""}">▲</button>
       <button class="btn ghost sm gq" data-id="${esc(idOf(d))}" data-g="down" style="${g && g.guess === "down" ? "border-color:var(--bear);color:var(--bear2)" : ""}">▼</button></div></div>`; }).join("") || `<div class="empty">No forecasts yet.</div>`;
-  const nxt = S.latest[0] ? S.latest[0].asof : null; $("#g-lock").textContent = nxt ? `· for the session after ${fmtDate(nxt)}, locks at 09:15` : "";
-  $$("#g-today .gq").forEach(b => b.onclick = async () => { try { await post("/api/guess", {id: b.dataset.id, guess: b.dataset.g}); loadGuesses(); } catch (e) { toast("" + esc(e.message)); } });
+  const nxt = S.latest[0] ? S.latest[0].asof : null, ses = nxt ? nextSession(nxt) : null, locked = nxt ? guessLocked(nxt) : false;
+  const sd = ses ? new Date(ses + "T00:00:00Z").toLocaleDateString("en-IN", {weekday: "short", day: "numeric", month: "short", timeZone: "UTC"}) : "";
+  $("#g-lock").textContent = !nxt ? "" : locked ? `· for ${sd} · locked at 09:15, results after the 15:30 close` : `· for ${sd} · you can choose until 09:15`;
+  if (locked) $$("#g-today .gq").forEach(b => { b.disabled = true; b.style.opacity = ".45"; b.title = "Locked at 09:15"; });
+  $$("#g-today .gq").forEach(b => b.onclick = async () => {
+    if (guessLocked(nxt)) { toast("Locked at 09:15 for today. New picks open after this evening's run."); return loadGuesses(); }
+    const d = S.latest.find(x => idOf(x) === b.dataset.id);
+    try { await saveGuess(d, b.dataset.g); loadGuesses(); } catch (e) { toast("" + esc(e.message)); } });
   $("#g-hist").innerHTML = S.guesses.map(g => `<div class="rec"><div class="d">${fmtDate(g.asof)}</div><div><b>${esc(g.name)}</b> <span class="small muted">you: ${g.guess === "up" ? "▲ up" : "▼ down"} · tool: ${g.tool === "up" ? "▲" : "▼"}${g.note ? " · " + esc(g.note) : ""}</span></div>
     <div>${g.right == null ? '<span class="small muted">⏳ waiting</span>' : `<span class="pill ${g.right ? "ok" : "bad"}">${g.right ? "✓ you" : "✗ you"}</span> <span class="pill ${g.tool_right ? "ok" : "bad"}">${g.tool_right ? "✓" : "✗"} tool</span>`}</div></div>`).join("") || `<div class="empty small">No guesses yet.</div>`;
 }

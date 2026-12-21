@@ -7,7 +7,7 @@ on:
     - cron: "35 3 * * 6"          # 03:35 UTC = 09:05 IST Saturday: weekly report
   push:                           # app or website changed: rebuild the website (no new forecast)
     branches: [main]
-    paths: ["brain/**", ".github/workflows/daily.yml"]
+    paths: ["brain/**", ".github/workflows/daily.yml", "cloud/latest.json", "cloud/journals/**"]
   workflow_dispatch:
     inputs:
       backtest_symbol:
@@ -95,7 +95,10 @@ jobs:
           if [ "$(date -u +%u)" = "6" ]; then python -m brain web weekly && python -m brain web strategy; else python -m brain web daily --ensure-tests; fi
 
       - name: Build the read-only web app
-        run: python -m brain web export --out site
+        run: |
+          # a code/data push doesn't run the forecast, so fetch price history for the charts and ticker first
+          if [ "${{ github.event_name }}" = "push" ] || [ ! -d data_lab/_raw ]; then python -m brain web prices || true; fi
+          python -m brain web export --out site
 
       - name: Save state for tomorrow
         run: |

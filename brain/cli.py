@@ -230,6 +230,20 @@ def cmd_web(args):
     if args.action == "serve":
         from .web.server import main as serve
         serve(port=args.port, lan=args.lan, open_browser=args.open)
+    elif args.action == "prices":    # price history for the website (watchlist, top ticker, world markets)
+        from .lab.data import GLOBAL, fetch
+        from .lab.symbols import resolve
+        from .web.market import STRIP
+        from .web.server import load_settings, watch_items
+        tick = []
+        for q in watch_items(load_settings()):
+            try:
+                sym, _, ex = q.partition("@")
+                i = resolve(sym, (ex.split(":")[0] or "NSE"))
+                tick += [i.ticker] + ([i.benchmark] if i.benchmark else [])
+            except Exception as e:
+                print("skip", q, e)
+        fetch(sorted(set(tick + [t for t, _, _ in STRIP] + list(GLOBAL.values()))))
     elif args.action == "export":
         from .web.export import export_static
         print("Exported read-only site to", export_static(args.out))
@@ -336,7 +350,7 @@ def main(argv=None):
     s.add_argument("--no-placebo", action="store_true"); s.add_argument("--offline", action="store_true")
     s.add_argument("--notify", action="store_true", help="send the bullish/bearish summary (WhatsApp/email/Telegram/ntfy)")
     s = sub.add_parser("web", help="start the Market Brain web app (or export a read-only copy)")
-    s.add_argument("action", nargs="?", default="serve", choices=["serve", "export", "daily", "weekly", "strategy"])
+    s.add_argument("action", nargs="?", default="serve", choices=["serve", "export", "daily", "weekly", "strategy", "prices"])
     s.add_argument("--lan", action="store_true", help="allow phones on the same Wi-Fi to connect")
     s.add_argument("--port", type=int, default=8790); s.add_argument("--open", action="store_true")
     s.add_argument("--out", default="site"); s.add_argument("--offline", action="store_true")

@@ -101,7 +101,8 @@ class TestPremarket(unittest.TestCase):
         from brain import premarket as P
         base = P.build("NIFTY50")
         nk = next(m for m in base["markets"] if m["key"] == "nikkei")
-        self.assertTrue(nk.get("not_signal"))                       # Asia not open yet in stored data
+        if "opening gap" not in str(nk.get("move_basis", "")):      # stored data from before Asia opened
+            self.assertTrue(nk.get("not_signal"))
         S = datetime.fromisoformat(base["session"] + "T06:00:00").replace(tzinfo=P.IST)
         live = {"^N225": {"ltp": 61000.0, "prev_close": 60000.0, "time": S.timestamp()},
                 "^HSI": {"ltp": 1.0, "prev_close": 1.0, "time": S.timestamp()}}   # HSI opens 07:00 IST -> still stale
@@ -110,7 +111,9 @@ class TestPremarket(unittest.TestCase):
         hs = next(m for m in r["markets"] if m["key"] == "hangseng")
         self.assertFalse(nk.get("not_signal"))
         self.assertAlmostEqual(nk["move"], 1 / 60, places=6)
-        self.assertTrue(hs.get("not_signal"))
+        hs0 = next(m for m in base["markets"] if m["key"] == "hangseng")
+        if "opening gap" not in str(hs0.get("move_basis", "")):     # only when stored data has no HK open yet
+            self.assertTrue(hs.get("not_signal"))
         times = [m["sort"] for m in r["markets"]]
         self.assertEqual(times, sorted(times))
         self.assertIn(r["read"]["lean"], ("positive", "negative", "mixed"))

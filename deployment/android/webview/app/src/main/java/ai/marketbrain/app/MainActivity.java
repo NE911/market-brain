@@ -139,14 +139,18 @@ public class MainActivity extends Activity {
         String mode = prefs.getString("mode", "");
         if (mode.equals("phone")) startOnPhone();
         else if ((mode.equals("pc") || mode.equals("online")) && !prefs.getString("url", "").isEmpty()) web.loadUrl(prefs.getString("url", ""));
-        else choose();
+        else {                                         // first start: the same online copy as the laptop, so both always match
+            prefs.edit().putString("mode", "online").putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply();
+            web.loadUrl(onlineDefault());
+        }
     }
 
     private void choose() {
         new AlertDialog.Builder(this).setTitle("Where should Market Brain run?").setCancelable(false)
-            .setItems(new String[]{"On this phone (everything works here)", "On my PC (same Wi-Fi)", "Online copy (daily results, anywhere)"}, (d, which) -> {
-                if (which == 0) { prefs.edit().putString("mode", "phone").apply(); startOnPhone(); }
-                else askUrl(which == 1 ? "pc" : "online");
+            .setItems(new String[]{"Online copy - same as the laptop (recommended)", "On this phone only (separate, offline)", "On my PC (same Wi-Fi)"}, (d, which) -> {
+                if (which == 0) { prefs.edit().putString("mode", "online").putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply(); web.loadUrl(onlineDefault()); }
+                else if (which == 1) { prefs.edit().putString("mode", "phone").apply(); startOnPhone(); }
+                else askUrl("pc");
             }).show();
     }
 

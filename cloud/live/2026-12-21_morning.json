@@ -1,0 +1,197 @@
+{
+ "phase": "morning",
+ "ran_at": "2026-12-21T02:38:42.216239+00:00",
+ "seconds": 1916,
+ "data": {
+  "^NSEI": "to 2026-12-18 (+3 recent bars)",
+  "000001.SS": "to 2026-12-21 (+3 recent bars)",
+  "^KS11": "to 2026-12-21 (+3 recent bars)",
+  "^AXJO": "to 2026-12-21 (+2 recent bars)",
+  "^HSI": "to 2026-12-21 (+3 recent bars)",
+  "^BSESN": "to 2026-12-18 (+3 recent bars)",
+  "^N225": "to 2026-12-21 (+3 recent bars)"
+ },
+ "forecasts": [
+  {
+   "name": "Nifty 50",
+   "key": "NIFTY50",
+   "mood": "bullish",
+   "p_up": 0.6489,
+   "p_down": 0.3269,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "BSE Sensex",
+   "key": "BSESENSEX",
+   "mood": "bullish",
+   "p_up": 0.6,
+   "p_down": 0.3921,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty Bank",
+   "key": "NIFTYBANK",
+   "mood": "bullish",
+   "p_up": 0.5468,
+   "p_down": 0.4173,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty IT",
+   "key": "NIFTYIT",
+   "mood": "uncertain",
+   "p_up": 0.3532,
+   "p_down": 0.3037,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty Pharma",
+   "key": "NIFTYPHARMA",
+   "mood": "uncertain",
+   "p_up": 0.2264,
+   "p_down": 0.1654,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty Auto",
+   "key": "NIFTYAUTO",
+   "mood": "sideways",
+   "p_up": 0.3574,
+   "p_down": 0.1858,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty FMCG",
+   "key": "NIFTYFMCG",
+   "mood": "uncertain",
+   "p_up": 0.2811,
+   "p_down": 0.2509,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty Metal",
+   "key": "NIFTYMETAL",
+   "mood": "bullish",
+   "p_up": 0.4651,
+   "p_down": 0.2627,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Nifty PSU Bank",
+   "key": "NIFTYPSUBANK",
+   "mood": "uncertain",
+   "p_up": 0.3159,
+   "p_down": 0.3883,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Reliance Industries",
+   "key": "RELIANCE_NSE",
+   "mood": "bullish",
+   "p_up": 0.5997,
+   "p_down": 0.3226,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "HDFC Bank",
+   "key": "HDFCBANK_NSE",
+   "mood": "uncertain",
+   "p_up": 0.1848,
+   "p_down": 0.1854,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "ICICI Bank",
+   "key": "ICICIBANK_NSE",
+   "mood": "uncertain",
+   "p_up": 0.2328,
+   "p_down": 0.1699,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Infosys",
+   "key": "INFY_NSE",
+   "mood": "sideways",
+   "p_up": 0.337,
+   "p_down": 0.2352,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "TCS",
+   "key": "TCS_NSE",
+   "mood": "uncertain",
+   "p_up": 0.2729,
+   "p_down": 0.2494,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Bharti Airtel",
+   "key": "BHARTIARTL_NSE",
+   "mood": "uncertain",
+   "p_up": 0.2139,
+   "p_down": 0.1612,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "State Bank of India",
+   "key": "SBIN_NSE",
+   "mood": "uncertain",
+   "p_up": 0.1758,
+   "p_down": 0.1708,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Larsen & Toubro",
+   "key": "LT_NSE",
+   "mood": "uncertain",
+   "p_up": 0.1598,
+   "p_down": 0.1013,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "ITC",
+   "key": "ITC_NSE",
+   "mood": "uncertain",
+   "p_up": 0.2414,
+   "p_down": 0.1885,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Hindustan Unilever",
+   "key": "HINDUNILVR_NSE",
+   "mood": "uncertain",
+   "p_up": 0.1987,
+   "p_down": 0.1483,
+   "locked": null,
+   "asof": "2026-12-18"
+  },
+  {
+   "name": "Tata Motors PV (TMPV)",
+   "key": "TMPV_NSE",
+   "mood": "sideways",
+   "p_up": 0.3216,
+   "p_down": 0.1943,
+   "locked": null,
+   "asof": "2026-12-18"
+  }
+ ],
+ "skipped": []
+}

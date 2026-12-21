@@ -57,3 +57,13 @@ Save it to the project. Be honest: five sessions (about 100 calls across 20 inst
 ## If something fails
 - **Browser pane offline (PC asleep):** say so. A later run can catch up, because each evening fetch carries the last 3 bars. A missed morning means no locked forecast that day; never back-fill one after the open.
 - **Morning run still going at 09:15:** forecasts that weren't locked in time are not counted.
+
+## Keeping the phone app and laptop in sync (from 21 Dec)
+Both devices open the same online copy, https://ne911.github.io/market-brain/; the APK does this by default.
+That copy is built only from the GitHub repo's `cloud/` folder.
+
+- **After a local (fallback) run:** `cycle.morning` and `cycle.evening` call `to_cloud()`, which copies the journals, latest.json, learning and reviews into `cloud/`.
+  1. Rebuild `MarketBrain_project.zip` into Downloads.
+  2. Ask Neelesh to double-click `update_github.bat`.
+  3. The push of `cloud/latest.json` or `cloud/journals/**` rebuilds the site.
+- **When GitHub's own scheduled run works:** it commits `cloud/` itself and nothing is needed.

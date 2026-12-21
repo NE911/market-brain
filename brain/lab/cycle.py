@@ -59,6 +59,7 @@ def morning(bars: str | None = None, news: bool = True) -> dict:
            "data": {k: v for k, v in merged.items() if k in RF.ASIA or k in ("^NSEI", "^BSESN")}, "forecasts": rows,
            "skipped": res.get("skipped")}
     (LIVE / f"{day}_morning.json").write_text(json.dumps(out, indent=1, default=str))
+    to_cloud()
     return out
 
 
@@ -119,6 +120,7 @@ def evening(bars: str | None = None, news: bool = False) -> dict:
     except Exception as e:
         res.setdefault("notes", []).append(f"learning: {e}")
     review = write_review()
+    to_cloud()
     return {"phase": "evening", "seconds": round(time.time() - t0), "scored_today": review["scored_today"],
             "live_total": review["live_total"], "review": review["path"],
             "data": {k: v for k, v in merged.items() if k in ("^NSEI", "^BSESN", "^NSEBANK")}}
@@ -192,3 +194,20 @@ def write_review() -> dict:
     path.write_text("\n".join(lines))
     return {"path": str(path), "scored_today": len(today), "live_total": int(len(lf)),
             "right_today": int(today["correct"].sum()) if len(today) else 0}
+
+
+def to_cloud() -> list[str]:
+    """Copy this computer's live-test state into cloud/ so GitHub (and every device using the online copy)
+    has the same forecasts, journals, learning and reviews. Same layout the GitHub daily run uses."""
+    import shutil
+    c = Path("cloud"); (c / "journals").mkdir(parents=True, exist_ok=True); (c / "live").mkdir(exist_ok=True)
+    done = []
+    for f in Path("ledger_lab").glob("*_journal.sqlite"):
+        shutil.copy2(f, c / "journals" / f.name); done.append(f.name)
+    for src, dst in (("state/latest.json", "latest.json"), ("state/learning.json", "learning.json"),
+                     ("state/learning_log.json", "learning_log.json"), ("state/latest_after_close.json", "latest_after_close.json")):
+        if Path(src).exists():
+            shutil.copy2(src, c / dst); done.append(dst)
+    for f in LIVE.glob("*"):
+        shutil.copy2(f, c / "live" / f.name); done.append("live/" + f.name)
+    return done
