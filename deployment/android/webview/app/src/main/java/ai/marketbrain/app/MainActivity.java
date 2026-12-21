@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.widget.Toast;
 import android.text.InputType;
 import android.view.KeyEvent;
 import android.webkit.JavascriptInterface;
@@ -49,14 +50,18 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(0xFFF5F7FA);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override public void onReceivedError(WebView v, android.webkit.WebResourceRequest r, android.webkit.WebResourceError err) {
+                if (r != null && r.isForMainFrame()) showOffline();      // no internet: a clear page with a Retry button
+            }
+        });
         web.addJavascriptInterface(new Bridge(), "MBPhone");
         makeChannel();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         scheduleMorningReminder(this);
         open();
-        checkApkUpdate();
+        handleInstallStatus(getIntent());
     }
 
     /** Native app updates (rare): if the update repository has a newer APK, offer to download it. */
@@ -78,9 +83,9 @@ public class MainActivity extends Activity {
                 final String url = j.optString("url", "");
                 if (latest > mine && url.startsWith("https://github.com/" + repo + "/") && prefs.getLong("apk_skip", 0) != latest) {
                     runOnUiThread(() -> new AlertDialog.Builder(this).setTitle("Market Brain app update")
-                        .setMessage("A newer version of the Android app is ready (" + j.optString("version_name", "") + "). Download it now? "
-                            + "Android will ask you to confirm the install.")
-                        .setPositiveButton("Download", (d, w) -> startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))))
+                        .setMessage("A newer version of the app is ready (" + j.optString("version_name", "") + "). Update now? "
+                            + "It downloads inside the app; Android asks you to confirm the install. Your settings stay.")
+                        .setPositiveButton("Update", (d, w) -> installUpdate(url))
                         .setNegativeButton("Later", null)
                         .setNeutralButton("Skip this version", (d, w) -> prefs.edit().putLong("apk_skip", latest).apply()).show());
                 }
@@ -88,10 +93,63 @@ public class MainActivity extends Activity {
         }, "mb-apk-update").start();
     }
 
+    /** In-app update: download the new APK from GitHub and hand it to Android's installer (no browser, no new download page). */
+    private void installUpdate(final String url) {
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            Toast.makeText(this, "Allow Market Brain to install updates, then tap Update again", Toast.LENGTH_LONG).show();
+            startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                android.net.Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        Toast.makeText(this, "Downloading the update...", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                c.setInstanceFollowRedirects(true); c.setConnectTimeout(15000); c.setReadTimeout(60000);
+                android.content.pm.PackageInstaller pkg = getPackageManager().getPackageInstaller();
+                android.content.pm.PackageInstaller.SessionParams sp =
+                    new android.content.pm.PackageInstaller.SessionParams(android.content.pm.PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                int id = pkg.createSession(sp);
+                try (android.content.pm.PackageInstaller.Session ses = pkg.openSession(id);
+                     java.io.InputStream in = c.getInputStream(); java.io.OutputStream out = ses.openWrite("market-brain", 0, -1)) {
+                    byte[] buf = new byte[65536];
+                    for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                    ses.fsync(out);
+                    out.close();
+                    Intent done = new Intent(this, MainActivity.class).setAction("MB_INSTALL_STATUS");
+                    int fl = android.app.PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? android.app.PendingIntent.FLAG_MUTABLE : 0);
+                    ses.commit(android.app.PendingIntent.getActivity(this, 7, done, fl).getIntentSender());
+                }
+            } catch (Throwable t) {
+                runOnUiThread(() -> Toast.makeText(this, "Update failed: " + t.getMessage(), Toast.LENGTH_LONG).show());
+            }
+        }, "mb-apk-install").start();
+    }
+
+    private void handleInstallStatus(Intent i) {
+        if (i == null || !"MB_INSTALL_STATUS".equals(i.getAction())) return;
+        int st = i.getIntExtra(android.content.pm.PackageInstaller.EXTRA_STATUS, -999);
+        if (st == android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (confirm != null) startActivity(confirm);
+        } else if (st != android.content.pm.PackageInstaller.STATUS_SUCCESS && st != -999) {
+            Toast.makeText(this, "Update not installed: " + i.getStringExtra(android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override protected void onResume() {            // look for app updates at most every 6 hours while in use
+        super.onResume();
+        long now = System.currentTimeMillis();
+        if (now - prefs.getLong("apk_checked", 0) > 6 * 3600_000L) { prefs.edit().putLong("apk_checked", now).apply(); checkApkUpdate(); }
+    }
+
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); handleInstallStatus(i); }
+
     /** JavaScript bridge: the web app calls MBPhone.notify(title, text) after the daily forecast. */
     class Bridge {
         @JavascriptInterface public void notify(String title, String text) { postSummary(MainActivity.this, title, text, 1); }
         @JavascriptInterface public String mode() { return prefs.getString("mode", ""); }
+        @JavascriptInterface public void retry() { runOnUiThread(() -> web.loadUrl(onlineDefault())); }
     }
 
     private void makeChannel() {
@@ -131,22 +189,19 @@ public class MainActivity extends Activity {
         return p.length == 2 ? "https://" + p[0].toLowerCase() + ".github.io/" + p[1] + "/" : "https://github.com/";
     }
 
+    private void showOffline() {
+        web.loadDataWithBaseURL(null, "<html><body style='margin:0;padding:28px;font-family:sans-serif;background:#f5f7fa'>"
+            + "<div style='font-size:20px;font-weight:700'>Market Brain needs the internet</div>"
+            + "<div style='margin:12px 0 20px;color:#444'>Check Wi-Fi or mobile data, then tap Retry.</div>"
+            + "<button onclick='MBPhone.retry()' style='font-size:16px;padding:12px 22px;border:0;border-radius:10px;background:#2c4fd6;color:#fff'>Retry</button>"
+            + "</body></html>", "text/html", "utf-8", null);
+    }
+
+    /** Always the online copy (GitHub Pages): same data as the laptop, nothing to choose. */
     private void open() {
-        String saved = prefs.getString("url", "");
-        if (saved.contains("YOUR-NAME")) {             // fix the old placeholder address (showed a GitHub 404 page)
-            prefs.edit().putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply();
-        }
-        if (!prefs.getBoolean("moved_to_full_app", false)) {
-            prefs.edit().putBoolean("moved_to_full_app", true).apply();
-            if (prefs.getString("mode", "").equals("online")) prefs.edit().putString("mode", "phone").apply();
-        }
-        String mode = prefs.getString("mode", "");
-        if (mode.equals("phone")) startOnPhone();
-        else if ((mode.equals("pc") || mode.equals("online")) && !prefs.getString("url", "").isEmpty()) web.loadUrl(prefs.getString("url", ""));
-        else {                                         // first start: full app on the phone, synced with GitHub like the laptop
-            prefs.edit().putString("mode", "phone").apply();
-            startOnPhone();
-        }
+        prefs.edit().putString("mode", "online").putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply();
+        web.getSettings().setCacheMode(android.webkit.WebSettings.LOAD_DEFAULT);
+        web.loadUrl(onlineDefault());
     }
 
     private void choose() {
@@ -203,7 +258,7 @@ public class MainActivity extends Activity {
     }
 
     @Override public boolean onKeyLongPress(int k, KeyEvent e) {
-        if (k == KeyEvent.KEYCODE_BACK) { choose(); return true; }
+        if (k == KeyEvent.KEYCODE_BACK) { web.reload(); return true; }   // long-press Back = refresh
         return super.onKeyLongPress(k, e);
     }
     @Override public boolean onKeyDown(int k, KeyEvent e) {
@@ -218,8 +273,6 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (web != null && web.canGoBack()) { web.goBack(); return; }
-        new AlertDialog.Builder(this).setTitle("Market Brain")
-            .setItems(new String[]{"Change where Market Brain runs", "Close the app"}, (d, w) -> { if (w == 0) choose(); else finish(); })
-            .show();
+        finish();
     }
 }

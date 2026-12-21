@@ -151,15 +151,13 @@ def browser_plan(names_kinds: list[tuple[str, str]] | None = None) -> dict:
     return plan
 
 
-def browser_js(urls: list[str], per_feed: int = 10) -> str:
+JS_TAIL = 'const C=x=>x?x[1].replace(/<!\\[CDATA\\[|\\]\\]>/g,\'\').replace(/&amp;/g,\'&\').replace(/&#39;|&apos;/g,"\'").replace(/&quot;/g,\'"\').trim():\'\';await Promise.all(U.map(async u=>{try{const txt=await (await fetch(u)).text();out[u]=txt.split(/<item[ >]/).slice(1).map(it=>({t:C(it.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/)).slice(0,150),d:C(it.match(/<pubDate[^>]*>([\\s\\S]*?)<\\/pubDate>/))})).filter(i=>!i.d||Date.parse(i.d)>lim).slice(0,PER)}catch(e){out[u]=\'err \'+e}}));return JSON.stringify(out)})()'
+
+
+def browser_js(urls: list[str], per_feed: int = 6) -> str:
     """JavaScript for a page on the same website: fetch each feed and return only recent headlines (small)."""
     import json as _j
-    return ("(async()=>{const U=" + _j.dumps(urls) + ";const out={};const lim=Date.now()-48*3600e3;"
-            "await Promise.all(U.map(async u=>{try{const x=new DOMParser().parseFromString(await (await fetch(u)).text(),'text/xml');"
-            "out[u]=[...x.querySelectorAll('item')].map(i=>({t:(i.querySelector('title')||{}).textContent||'',"
-            "d:(i.querySelector('pubDate')||{}).textContent||'',l:(i.querySelector('link')||{}).textContent||''}))"
-            ".filter(i=>!i.d||Date.parse(i.d)>lim).slice(0," + str(per_feed) + ")}catch(e){out[u]='err '+e}}));"
-            "return JSON.stringify(out)})()")
+    return ("(async()=>{const U=" + _j.dumps(urls) + ";const out={};const lim=Date.now()-48*3600e3;" + JS_TAIL.replace("PER", str(per_feed)))
 
 
 def parse_rss(xml_bytes: bytes, source: str) -> list[dict]:

@@ -1,6 +1,8 @@
 # Five-day live test: runbook (21, 22, 23, 24 and 28 Dec 2026)
 
-**Primary runner (from 21 Dec): GitHub Actions, `daily.yml`.** The laptop can be off. It runs:
+**Correction, 21 Dec:** GitHub's 07:20 schedule fired about 6 hours late on day 1 (it ran 13:26–15:27 IST and correctly locked nothing). So the morning lock stays on the browser-based run through the laptop, and GitHub is the backup and publisher.
+
+**Backup runner: GitHub Actions, `daily.yml`.** It runs:
 - **07:20 IST:** `web daily`, which fetches data, retrains and locks the pre-open forecasts. It won't lock after 09:10 IST.
 - **16:20 IST:** `lab cycle evening`, which scores, retrains, self-learns and writes `cloud/live/<date>_review.md`.
 
@@ -23,6 +25,12 @@ Thu 24 and Mon 28 Dec. Research and paper testing only: no orders, no trading.
 2. Run `deployment/fetch_recent.js` with javascript_tool. It returns JSON for every ticker on file:
    the last 3 daily bars, including today's opening bar for Japan, Korea, Hong Kong, China and Australia.
 3. Write the JSON to `live_bars/<date>_morning.json`.
+3a. News (Moneycontrol, ET, Mint, Business Standard, CNBC-TV18, NDTV Profit, plus a Google News search per watchlist name and the geopolitics topics):
+    1. Run `python3 -m brain lab news-js`. It prints a JS snippet for each website.
+    2. For each website, open a page on that site in the browser, run its JS, and save the returned JSON.
+    3. Merge the results and run `python3 -m brain lab news-save <file>`.
+
+    The news module reads these cached feeds (fresh for 12 h) when direct access is blocked.
 4. In the background, run `python3 -m brain lab cycle morning live_bars/<date>_morning.json`. It:
    - merges the bars, keeping Asia's still-open bars only for the opening gaps;
    - retrains every model;

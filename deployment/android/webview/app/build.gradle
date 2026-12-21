@@ -25,8 +25,15 @@ android {
             pip { install "numpy"; install "pandas==2.1.3"; install "scipy==1.8.1"; install "scikit-learn==1.3.2" }
         }
     }
+    // one fixed key for every build, so a new version installs over the old one (in-app updates need this)
+    signingConfigs {
+        mb {
+            storeFile file("mb-release.keystore"); storePassword "marketbrain"
+            keyAlias "marketbrain"; keyPassword "marketbrain"
+        }
+    }
     buildTypes {
-        debug { debuggable true }
+        debug { debuggable true; signingConfig signingConfigs.mb }
         release { minifyEnabled false }
     }
 }
@@ -35,7 +42,7 @@ android {
 def mbDir = layout.buildDirectory.dir("mb_py").get().asFile
 delete(mbDir)
 copy {
-    from("../../..") {
+    from("../../../..") {                   // repository root (app -> webview -> android -> deployment -> root)
         include "brain/**"
         exclude "**/__pycache__/**", "**/*.pyc"
     }

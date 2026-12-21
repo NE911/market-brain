@@ -241,6 +241,7 @@ html:not([data-mood=bullish]):not([data-mood=bearish]) .mood-chip{display:none}
 .hi-row{display:grid;grid-template-columns:150px minmax(0,1.2fr) minmax(0,1.6fr);gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
 .hi-l{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.hi-m{display:flex;flex-direction:column;gap:2px;font-size:13px}
 @media (max-width:760px){.hi-row{grid-template-columns:1fr}.hi-l{flex-direction:row;gap:10px;align-items:center}.hbar,.hbar.conf{grid-template-columns:minmax(0,1fr) 70px 40px}}
+.card,.side,section [id^="l-"]{scroll-margin-top:170px}
 .pa-last tr[data-pa]{cursor:pointer}.pa-last tr[data-pa]:hover td{background:var(--panel2)}
 @media (max-width:820px){.gtopics{grid-template-columns:1fr}}
 .bell-g{margin:14px 0 4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
@@ -539,9 +540,9 @@ details summary{list-style:revert}
           </div>
           <p class="small muted" id="a-hint">Example: "up or down by 5 points or more tomorrow".</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-            <button class="btn live" id="a-go">Get tomorrow's call</button>
-            <button class="btn ghost live" id="a-test">Test it on 10 years</button></div>
-          <p class="small dim static-only hidden">This online copy is read-only. Ask on the PC or phone app.</p>
+            <button class="btn" id="a-go">Get tomorrow's call</button>
+            <button class="btn ghost" id="a-test">Test it on 10 years</button></div>
+          <p class="small dim static-only hidden" id="a-static-note">On the online copy, Ask covers the 20 indices and shares in the daily run. A share outside that list can be asked on the laptop app.</p>
         </div>
       </section>
 
@@ -594,8 +595,8 @@ details summary{list-style:revert}
             <div style="display:flex;gap:8px"><select class="in" id="ap-when" style="width:110px"><option value="above">goes above</option><option value="below">goes below</option></select>
               <input class="in" id="ap-lvl" type="number" step="0.05" placeholder="Level"><button class="btn sm" id="ap-add">Add</button></div></div>
           <div style="margin-top:12px"><button class="btn sm" id="al-save">Save alerts</button> <span id="al-msg" class="small"></span></div></div>
-        <div class="card"><h4>Recent alerts</h4><div id="al-log" class="small"></div></div>
-        <p class="small dim static-only hidden">This online copy is read-only. Messages from the cloud are set up as GitHub Secrets (see cloud/README.md).</p>
+        <div class="card live"><h4>Recent alerts</h4><div id="al-log" class="small"></div></div>
+        <div class="card static-only hidden"><h4>Morning message</h4><p class="small">The morning Bullish/Bearish summary is sent by the daily run. To choose WhatsApp, email or Telegram and add price alerts, open Market Brain on the laptop (Start Market Brain on this laptop) and set them here once; they then work everywhere.</p></div>
       </section>
 
 
@@ -1312,6 +1313,15 @@ async function mget(path, staticFile) {
   if (S.live) { const r = await fetch(path); if (!r.ok) throw new Error("no data"); return r.json(); }
   const r = await fetch("data/" + staticFile); if (!r.ok) throw new Error("no data"); return r.json();
 }
+// online copy: candle files come in 1M / 6M / 1Y / 5Y; pick the right one and cut it to the range asked
+const CANDLE_FILE = {"1D": "1M", "1W": "1M", "1M": "1M", "3M": "6M", "6M": "6M", "1Y": "1Y", "3Y": "5Y", "5Y": "5Y"};
+const RANGE_DAYS = {"1D": 4, "1W": 8, "1M": 31, "3M": 92, "6M": 183, "1Y": 366, "3Y": 1096, "5Y": 1830};
+async function candlesFor(d, range) {
+  const data = await mget(`/api/candles?symbol=${encodeURIComponent(d.query || d.name)}&exchange=${d.exchange}&range=${range}`, `candles_${d.key}_${CANDLE_FILE[range] || "5Y"}.json`);
+  if (S.live || !data.candles || !data.candles.length) return data;
+  const last = data.candles[data.candles.length - 1].t, cut = last - (RANGE_DAYS[range] || 1830) * 86400;
+  return {...data, candles: data.candles.filter(c => c.t >= cut)};
+}
 async function loadMarket() {
   try { S.strip = await mget("/api/strip?live=" + liveQ(), "strip.json"); } catch (e) { S.strip = []; }
   try { S.watch = await mget("/api/watch?live=" + liveQ(), "watch.json"); } catch (e) {}
@@ -1336,8 +1346,7 @@ async function loadChart(d) {
   const el = $("#chart"); if (!el) return;
   el.innerHTML = `<div class="empty small">Loading chart…</div>`;
   let data;
-  try { data = await mget(`/api/candles?symbol=${encodeURIComponent(d.query || d.name)}&exchange=${d.exchange}&range=${S.range}`,
-                          `candles_${d.key}_${["1D", "1W", "1M", "3M"].includes(S.range) ? "1M" : ["6M", "1Y"].includes(S.range) ? S.range : "5Y"}.json`); }
+  try { data = await candlesFor(d, S.range); }
   catch (e) { el.innerHTML = `<div class="empty small">No chart data yet for ${esc(d.name)}.</div>`; return; }
   drawChart(el, data.candles || [], d, data.interval);
 }
@@ -1577,10 +1586,24 @@ function tgl(id) { return $(`#${id} button.on`).dataset.v; }
 function askParams() { const a = parseFloat($("#a-amt").value || "5"), u = tgl("a-unit");
   return {symbol: $("#a-sym").value.trim(), exchange: tgl("a-ex"), points: u === "points" ? a : null, pct: u === "pct" ? a : null}; }
 function askHint() { const p = askParams(); $("#a-hint").textContent = `Example: "${p.symbol || "Nifty 50"} up or down by ${p.pct ? p.pct + "%" : p.points + " points (₹ for a share)"} or more tomorrow".`; }
+// online copy: answer from the daily run for the 20 tracked names
+function findTracked(sym) {
+  const n = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""), q = n(sym);
+  return S.latest.find(d => [d.name, d.query, d.key, d.ticker].some(x => n(x) === q))
+      || S.latest.find(d => [d.name, d.query].some(x => n(x).includes(q) || (q.length > 3 && q.includes(n(x)))));
+}
+function staticAsk(sym, test) {
+  const d = findTracked(sym);
+  if (!d) { toast(`${esc(sym)} isn't in the daily run. Tracked: ${S.latest.map(x => esc(x.name)).join(", ")}. For other shares use the full app.`); return; }
+  if (test) { S.sc.key = d.key; go("history"); return; }
+  S.sel = idOf(d); mbStore.setItem("mb-sel", S.sel); go("home"); toast(`Tomorrow's call for ${esc(d.name)} (from the daily run)`);
+}
 $("#a-go").onclick = () => { const p = askParams(); if (!p.symbol) return $("#a-sym").focus();
+  if (!S.live) return staticAsk(p.symbol, false);
   startJob("/api/forecast", p, "Tomorrow's call for " + p.symbol, async res => { await loadLatest(); const d = (res.details || [])[0];
     if (d) { S.sel = idOf(d); mbStore.setItem("mb-sel", S.sel); } go("home"); }); };
 $("#a-test").onclick = () => { const p = askParams(); if (!p.symbol) return $("#a-sym").focus();
+  if (!S.live) { const d = findTracked(p.symbol); if (d) { S.hi.key = d.key; go("history"); return; } return staticAsk(p.symbol, true); }
   startJob("/api/backtest", {...p, placebo: true}, "10-year test for " + p.symbol + " (several minutes)", res => { go("tests"); toast(`✓ Test finished for ${esc(res.name)}.`); }); };
 
 // ---------------------------------------------------------------- 10-year tests
@@ -1747,8 +1770,7 @@ async function initCompare() {
 }
 async function drawCompare() {
   const A = S.latest.find(x => idOf(x) === S.cmp.a), B = S.latest.find(x => idOf(x) === S.cmp.b); if (!A || !B) return;
-  const f = ["1M", "3M"].includes(S.cmp.range) ? "1M" : ["6M", "1Y"].includes(S.cmp.range) ? S.cmp.range : "5Y";
-  const get = d => mget(`/api/candles?symbol=${encodeURIComponent(d.query || d.name)}&exchange=${d.exchange}&range=${S.cmp.range}`, `candles_${d.key}_${f}.json`).catch(() => ({candles: []}));
+  const get = d => candlesFor(d, S.cmp.range).catch(() => ({candles: []}));
   const [ca, cb, qa, qb] = await Promise.all([get(A), get(B), loadQuote(A), loadQuote(B)]);
   const el = $("#c-chart"), W = el.clientWidth || 700, H = 300, padR = 56, padB = 22;
   const map = c => new Map(c.candles.map(x => [new Date(x.t * 1000).toISOString().slice(0, 10), x.c]));
@@ -1814,6 +1836,14 @@ async function watchVersion() {
   }
 }
 async function loadUpdatesUI(check) {
+  if (!S.live) {   // online copy (and the Android app): always the newest version, nothing to do
+    let v = {}; try { v = await (await fetch("version.json", {cache: "no-store"})).json(); } catch (e) {}
+    $("#upd-stats").innerHTML = `<div><span>This version</span><b>${esc(v.version || "–")}</b></div><div><span>Built</span><b style="font-size:13px">${esc(v.built || "–")}</b></div>`;
+    $("#upd-msg").textContent = "Always up to date: each time you open the app it loads the newest version. If the Android app itself needs an update, it offers it inside the app.";
+    $("#upd-check") && $("#upd-check").classList.add("hidden");
+    const intro = $("#upd-card .small.muted"); if (intro) intro.textContent = "Updates arrive by themselves, over the air.";
+    return;
+  }
   const v = await versionInfo(!!check && S.live); S.ver.info = v;
   if (S.settings && $("#upd-repo") && !$("#upd-repo").value) $("#upd-repo").value = S.settings.update_repo || (v && v.repo) || "";
   $("#upd-stats").innerHTML = `<div><span>This version</span><b>${esc((v && v.version) || "–")}</b></div>
@@ -1831,7 +1861,8 @@ setTimeout(watchVersion, 4000); setInterval(watchVersion, 30 * 60 * 1000);
 
 // ---------------------------------------------------------------- alerts UI
 async function loadAlertsUI() {
-  if (!S.live || !S.settings) { try { S.settings = await api("/api/settings"); } catch (e) { return; } }
+  if (!S.live) return;   // online copy: alerts are set up in the full app (laptop)
+  if (!S.settings) { try { S.settings = await api("/api/settings"); } catch (e) { return; } }
   const a = S.settings.alerts || {}; $("#al-strong").checked = a.strong_call !== false; $("#al-flip").checked = a.call_flip !== false; $("#al-news").checked = a.big_news !== false;
   S.alPrices = (a.price || []).slice();
   $("#ap-sym").innerHTML = S.latest.map(d => `<option value="${esc(d.query || d.name)}|${esc(d.exchange)}">${esc(d.name)} (${esc(d.exchange)})</option>`).join("");

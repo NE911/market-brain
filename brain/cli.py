@@ -191,6 +191,23 @@ def cmd_lab(args):
         from .lab.refresh import fetch_js
         print(fetch_js())
         return
+    if args.action == "news-js":       # JS per website for a browser to collect headlines (sites blocked here)
+        from . import news as NW
+        from .web.server import load_settings, watch_items
+        nk = []
+        try:
+            import json as _j
+            from pathlib import Path as _P
+            L = _j.loads(_P("state/latest.json").read_text())
+            nk = [(d["name"], d.get("kind", "index")) for d in L.values()]
+        except Exception:
+            pass
+        print(json.dumps({site: NW.browser_js(urls) for site, urls in NW.browser_plan(nk).items()}))
+        return
+    if args.action == "news-save":     # save what the browser collected: python -m brain lab news-save items.json
+        from . import news as NW
+        print(NW.save_browser_items(json.loads(open(args.symbols[0], encoding="utf-8").read())), "feeds saved")
+        return
     if args.action == "cycle":
         from .lab import cycle as CY
         phase, bars = args.symbols[0], (args.symbols[1] if len(args.symbols) > 1 else "online")
@@ -341,7 +358,7 @@ def main(argv=None):
     s.add_argument("question", nargs="?", help="question for `agent ask`")
     s.add_argument("--force", action="store_true"); s.add_argument("--model")
     s = sub.add_parser("lab", help="Prediction Lab: any NSE/BSE index or stock, X-point/X-%% forecasts with reasoning")
-    s.add_argument("action", choices=["fetch", "import-bundle", "backtest", "predict", "daily", "cycle", "fetch-js"])
+    s.add_argument("action", choices=["fetch", "import-bundle", "backtest", "predict", "daily", "cycle", "fetch-js", "news-js", "news-save"])
     s.add_argument("symbols", nargs="*", help='e.g. "nifty 50" sensex "tata motors" RELIANCE (or a bundle path)')
     s.add_argument("--exchange", default="NSE", choices=["NSE", "BSE"])
     s.add_argument("--points", type=float, help="threshold in index/price points, e.g. 5")
