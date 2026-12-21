@@ -26,11 +26,23 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (MarketBrain research; +local)"}
+def _gn(q: str) -> str:
+    return "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q, "hl": "en-IN", "gl": "IN", "ceid": "IN:en"})
+
+
+# Indian market news. Moneycontrol's own RSS stopped updating in 2024, so each site's latest market stories
+# come through Google News' site search (one source, always current); the direct feeds stay as a backup.
 MARKET_FEEDS = [
+    ("Moneycontrol", _gn("site:moneycontrol.com (Sensex OR Nifty OR stocks) when:1d")),
+    ("Economic Times", _gn("site:economictimes.indiatimes.com markets when:1d")),
+    ("Mint", _gn("site:livemint.com market when:1d")),
+    ("Business Standard", _gn("site:business-standard.com markets when:1d")),
+    ("CNBC-TV18", _gn("site:cnbctv18.com market when:1d")),
+    ("NDTV Profit", _gn("site:ndtvprofit.com market when:1d")),
     ("Economic Times Markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
-    ("Moneycontrol", "https://www.moneycontrol.com/rss/marketreports.xml"),
-    ("Moneycontrol", "https://www.moneycontrol.com/rss/latestnews.xml"),
+    ("Mint", "https://www.livemint.com/rss/markets"),
 ]
+CACHE_DIR = "news_cache"      # feeds saved by a browser where this computer can't reach the sites directly
 
 # event type -> (emoji, plain name, usual direction: +1 good, -1 bad, 0 depends, big-move risk)
 EVENTS = {
@@ -72,11 +84,82 @@ def _get(url: str, timeout: float = 8.0) -> bytes:
     hit = _CACHE.get(url)
     if hit and time.time() - hit[0] < 600:          # same feed reused for every symbol in one run
         return hit[1]
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read()
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read()
+    except Exception:
+        data = _from_cache_file(url)
+        if data is None:
+            raise
     _CACHE[url] = (time.time(), data)
     return data
+
+
+def _cache_path(url: str):
+    import hashlib
+    from pathlib import Path
+    return Path(CACHE_DIR) / (hashlib.sha1(url.encode()).hexdigest()[:20] + ".xml")
+
+
+def _from_cache_file(url: str, max_age_h: float = 12) -> bytes | None:
+    import time
+    p = _cache_path(url)
+    if p.exists() and time.time() - p.stat().st_mtime < max_age_h * 3600:
+        return p.read_bytes()
+    return None
+
+
+def save_browser_items(by_url: dict) -> int:
+    """by_url: {feed url: [{"t": title, "d": pubDate, "l": link}]} gathered by a browser. Written as small RSS files."""
+    from pathlib import Path
+    from xml.sax.saxutils import escape
+    Path(CACHE_DIR).mkdir(exist_ok=True)
+    n = 0
+    for url, items in by_url.items():
+        if not isinstance(items, list):
+            continue
+        body = "".join(f"<item><title>{escape(i.get('t', ''))}</title><pubDate>{escape(i.get('d', ''))}</pubDate>"
+                       f"<link>{escape(i.get('l', ''))}</link></item>" for i in items)
+        _cache_path(url).write_text(f"<?xml version='1.0'?><rss><channel>{body}</channel></rss>", encoding="utf-8")
+        n += 1
+    return n
+
+
+def browser_plan(names_kinds: list[tuple[str, str]] | None = None) -> dict:
+    """Feed URLs grouped by website, for a browser to collect when the sites are blocked here.
+    names_kinds: (name, kind) of each watchlist item for its Google News search."""
+    from urllib.parse import urlparse
+    urls = [u for _, u in MARKET_FEEDS]
+    for name, kind in names_kinds or []:
+        q = re.sub(r"\(.*?\)", "", name).strip()
+        query = f'"{q}" stock' if kind == "stock" else f"{q} stock market"
+        urls.append("https://news.google.com/rss/search?" + urllib.parse.urlencode(
+            {"q": f"{query} when:2d", "hl": "en-IN", "gl": "IN", "ceid": "IN:en"}))
+    try:
+        from .geo import TOPICS, GN
+        for t in TOPICS:
+            q = t[1] if isinstance(t, (list, tuple)) else t.get("q")
+            if q:
+                urls.append(GN.format(q=urllib.parse.quote(q)))
+    except Exception:
+        pass
+    plan = {}
+    for u in urls:
+        o = urlparse(u)
+        plan.setdefault(f"{o.scheme}://{o.netloc}", []).append(u)
+    return plan
+
+
+def browser_js(urls: list[str], per_feed: int = 10) -> str:
+    """JavaScript for a page on the same website: fetch each feed and return only recent headlines (small)."""
+    import json as _j
+    return ("(async()=>{const U=" + _j.dumps(urls) + ";const out={};const lim=Date.now()-48*3600e3;"
+            "await Promise.all(U.map(async u=>{try{const x=new DOMParser().parseFromString(await (await fetch(u)).text(),'text/xml');"
+            "out[u]=[...x.querySelectorAll('item')].map(i=>({t:(i.querySelector('title')||{}).textContent||'',"
+            "d:(i.querySelector('pubDate')||{}).textContent||'',l:(i.querySelector('link')||{}).textContent||''}))"
+            ".filter(i=>!i.d||Date.parse(i.d)>lim).slice(0," + str(per_feed) + ")}catch(e){out[u]='err '+e}}));"
+            "return JSON.stringify(out)})()")
 
 
 def parse_rss(xml_bytes: bytes, source: str) -> list[dict]:

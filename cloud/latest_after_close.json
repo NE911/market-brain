@@ -8,27 +8,27 @@
   "ticker": "^NSEI",
   "threshold": "5 points",
   "timing": "after_close",
-  "asof": "2026-12-18",
-  "close": 25728.55,
-  "mood": "bullish",
+  "asof": "2026-12-21",
+  "close": 25562.55,
+  "mood": "uncertain",
   "lean": "UP",
-  "signal": "BULLISH",
-  "p_up": 0.5925,
-  "p_down": 0.3798,
-  "p_within": 0.0278,
-  "expected_points": 35.967902079995795,
+  "signal": "UNCERTAIN",
+  "p_up": 0.5046,
+  "p_down": 0.4612,
+  "p_within": 0.0343,
+  "expected_points": 3.8346700930683806,
   "range_points": [
-   -286.9082584509515,
-   362.9155453415254
+   -307.5946035406353,
+   319.13018824374194
   ],
   "validated": false,
   "validation_note": "2023+ backtest: 54.2% vs always-up 53.3%",
-  "forward_scored": 0,
-  "forward_accuracy": null,
+  "forward_scored": 1,
+  "forward_accuracy": 0.0,
   "extras": {
    "range80": [
-    -286.9082584509515,
-    362.9155453415254
+    -307.5946035406353,
+    319.13018824374194
    ],
    "health": {
     "years": [
@@ -710,8 +710,8 @@
     "grade": "C"
    },
    "range90": [
-    -394.1291860767102,
-    470.136472967284
+    -411.0041941850576,
+    422.53977888816416
    ],
    "range_cover": {
     "80": 0.7991803278688525,
@@ -730,66 +730,66 @@
      "300"
     ],
     "up": [
-     0.5925,
-     0.562774275,
-     0.537119025,
-     0.489067275,
-     0.400293,
-     0.24310867500000002,
-     0.13315845
+     0.5046,
+     0.47928421800000004,
+     0.457435038,
+     0.41651197800000006,
+     0.34090776,
+     0.20704242600000003,
+     0.10647060000000001
     ],
     "down": [
-     0.3798,
-     0.36074543400000003,
-     0.344300094,
-     0.313498314,
-     0.25659288,
-     0.155835738,
-     0.08535625200000001
+     0.4612,
+     0.438061596,
+     0.418091636,
+     0.38068831599999997,
+     0.31158672,
+     0.189234972,
+     0.0973132
     ],
     "bands": [
      {
       "band": "5\u201310",
-      "up": 0.029725725000000036,
-      "down": 0.019054565999999995
+      "up": 0.02531578200000001,
+      "down": 0.023138404
      },
      {
       "band": "10\u201320",
-      "up": 0.02565525000000002,
-      "down": 0.01644534000000003
+      "up": 0.021849180000000024,
+      "down": 0.01996996000000001
      },
      {
       "band": "20\u201350",
-      "up": 0.04805174999999995,
-      "down": 0.03080178
+      "up": 0.040923059999999956,
+      "down": 0.03740332000000002
      },
      {
       "band": "50\u2013100",
-      "up": 0.08877427500000001,
-      "down": 0.05690543399999998
+      "up": 0.07560421800000006,
+      "down": 0.06910159599999999
      },
      {
       "band": "100\u2013200",
-      "up": 0.15718432499999999,
-      "down": 0.10075714200000002
+      "up": 0.13386533399999997,
+      "down": 0.12235174799999998
      },
      {
       "band": "200\u2013300",
-      "up": 0.10995022500000001,
-      "down": 0.070479486
+      "up": 0.10057182600000002,
+      "down": 0.091921772
      },
      {
       "band": "300+",
-      "up": 0.13315845,
-      "down": 0.08535625200000001
+      "up": 0.10647060000000001,
+      "down": 0.0973132
      }
     ],
-    "within": 0.027699999999999947,
+    "within": 0.03419999999999995,
     "within_label": "\u00b15",
     "most_likely": {
      "side": "up",
      "band": "100\u2013200",
-     "p": 0.5925
+     "p": 0.5046
     }
    }
   },
@@ -799,212 +799,212 @@
      "key": "nikkei",
      "label": "Japan (Nikkei 225)",
      "region": "Asia",
-     "move": 0.011915318822502331,
-     "move_text": "+1.20%",
-     "level": 60482.35,
-     "corr": 0.03348935242408735,
-     "similar_days": 672,
-     "india_up_after": 0.5699404761904762
+     "move": 0.01568931940756948,
+     "move_text": "+1.58%",
+     "level": 61438.76,
+     "corr": 0.03328296442224034,
+     "similar_days": 554,
+     "india_up_after": 0.5703971119133574
     },
     {
      "key": "kospi",
      "label": "Korea (KOSPI)",
      "region": "Asia",
-     "move": -0.0006172664655662753,
-     "move_text": "-0.06%",
-     "level": 5150.48,
-     "corr": -0.03270875174726613,
-     "similar_days": 1024,
-     "india_up_after": 0.544921875
+     "move": 0.02679260180063042,
+     "move_text": "+2.72%",
+     "level": 5290.34,
+     "corr": -0.032697499916728434,
+     "similar_days": 274,
+     "india_up_after": 0.5182481751824818
     },
     {
      "key": "hangseng",
      "label": "Hong Kong (Hang Seng)",
      "region": "Asia",
-     "move": 0.006106359158104301,
-     "move_text": "+0.61%",
-     "level": 22006.641,
-     "corr": -0.01671306136867268,
-     "similar_days": 921,
-     "india_up_after": 0.5559174809989142
+     "move": 0.00941450741920507,
+     "move_text": "+0.95%",
+     "level": 22214.8,
+     "corr": -0.016952931968289803,
+     "similar_days": 794,
+     "india_up_after": 0.5579345088161209
     },
     {
      "key": "shanghai",
      "label": "China (Shanghai)",
      "region": "Asia",
-     "move": 0.001022142547126054,
-     "move_text": "+0.10%",
-     "level": 3619.74,
-     "corr": -0.015058179993727161,
-     "similar_days": 1119,
-     "india_up_after": 0.5531724754244861
+     "move": 0.0012482054011265845,
+     "move_text": "+0.12%",
+     "level": 3624.261,
+     "corr": -0.015162463354006525,
+     "similar_days": 1108,
+     "india_up_after": 0.5532490974729242
     },
     {
      "key": "dax",
      "label": "Germany (DAX)",
      "region": "Europe",
-     "move": 0.014086188718474732,
-     "move_text": "+1.42%",
-     "level": 25175.51,
-     "corr": 0.06665123252751362,
-     "similar_days": 556,
-     "india_up_after": 0.5557553956834532
+     "move": 0.011428551383097172,
+     "move_text": "+1.15%",
+     "level": 25464.88,
+     "corr": 0.06635590401484825,
+     "similar_days": 656,
+     "india_up_after": 0.5594512195121951
     },
     {
      "key": "ftse",
      "label": "UK (FTSE 100)",
      "region": "Europe",
-     "move": 0.009453488377767286,
-     "move_text": "+0.95%",
-     "level": 10596.3,
-     "corr": 0.030738151094680668,
-     "similar_days": 612,
-     "india_up_after": 0.5277777777777778
+     "move": 0.008317287187386871,
+     "move_text": "+0.84%",
+     "level": 10684.8,
+     "corr": 0.030492417425733793,
+     "similar_days": 663,
+     "india_up_after": 0.5248868778280543
     },
     {
      "key": "dow",
      "label": "US (Dow Jones)",
      "region": "US",
-     "move": 0.021826951714051787,
-     "move_text": "+2.21%",
-     "level": 48973.789,
-     "corr": 0.04604117928559536,
-     "similar_days": 252,
-     "india_up_after": 0.5753968253968254
+     "move": 0.012193953896279735,
+     "move_text": "+1.23%",
+     "level": 49574.63,
+     "corr": 0.04548798365596892,
+     "similar_days": 546,
+     "india_up_after": 0.5714285714285714
     },
     {
      "key": "spx",
      "label": "US (S&P 500)",
      "region": "US",
-     "move": 0.03140827245807278,
-     "move_text": "+3.19%",
-     "level": 7196.6001,
-     "corr": 0.04552253651193287,
-     "similar_days": 126,
-     "india_up_after": 0.5793650793650794
+     "move": 0.014447831072499995,
+     "move_text": "+1.46%",
+     "level": 7301.33,
+     "corr": 0.044711543429637964,
+     "similar_days": 509,
+     "india_up_after": 0.5795677799607073
     },
     {
      "key": "nasdaq",
      "label": "US tech (Nasdaq)",
      "region": "US",
-     "move": 0.040603312701241456,
-     "move_text": "+4.14%",
-     "level": 24420.18,
-     "corr": 0.0392648909667016,
-     "similar_days": 134,
-     "india_up_after": 0.5746268656716418
+     "move": 0.018983152307575493,
+     "move_text": "+1.92%",
+     "level": 24888.18,
+     "corr": 0.03842083807175228,
+     "similar_days": 499,
+     "india_up_after": 0.5871743486973948
     },
     {
      "key": "usvix",
      "label": "US fear gauge (VIX)",
      "region": "US fear",
-     "move": -0.15387030264523838,
-     "move_text": "-14.26%",
-     "level": 20.379999,
-     "corr": -0.04313962227880292,
-     "similar_days": 280,
-     "india_up_after": 0.5678571428571428
+     "move": -0.15865869942838698,
+     "move_text": "-14.67%",
+     "level": 17.39,
+     "corr": -0.042729697180085735,
+     "similar_days": 265,
+     "india_up_after": 0.5735849056603773
     },
     {
      "key": "copper",
      "label": "Copper",
      "region": "Commodities",
-     "move": 0.03555014260031636,
-     "move_text": "+3.62%",
-     "level": 5.4115,
-     "corr": 0.07415074001537215,
-     "similar_days": 253,
-     "india_up_after": 0.5928853754940712
+     "move": -0.005280479174243875,
+     "move_text": "-0.53%",
+     "level": 5.383,
+     "corr": 0.07320965798275002,
+     "similar_days": 848,
+     "india_up_after": 0.5011792452830188
     },
     {
      "key": "silver",
      "label": "Silver",
      "region": "Commodities",
-     "move": 0.04583870358085325,
-     "move_text": "+4.69%",
-     "level": 43.321999,
-     "corr": 0.04798962774571034,
-     "similar_days": 234,
-     "india_up_after": 0.5811965811965812
+     "move": -0.013384965365167489,
+     "move_text": "-1.33%",
+     "level": 42.746,
+     "corr": 0.047440305875628204,
+     "similar_days": 646,
+     "india_up_after": 0.5247678018575851
     },
     {
      "key": "crude",
      "label": "Brent crude",
      "region": "Commodities",
-     "move": 0.03958665115258281,
-     "move_text": "+4.04%",
-     "level": 89.660004,
-     "corr": 0.046160135761031375,
-     "similar_days": 336,
-     "india_up_after": 0.5416666666666666
+     "move": 0.0040071291374931175,
+     "move_text": "+0.40%",
+     "level": 90.02,
+     "corr": 0.04580709061480341,
+     "similar_days": 1076,
+     "india_up_after": 0.5362453531598513
     },
     {
      "key": "gold",
      "label": "Gold",
      "region": "Commodities",
-     "move": 0.025986787613701778,
-     "move_text": "+2.63%",
-     "level": 3734.6001,
-     "corr": 0.04374786969966166,
-     "similar_days": 224,
-     "india_up_after": 0.5714285714285714
+     "move": -0.015298780679837379,
+     "move_text": "-1.52%",
+     "level": 3677.9,
+     "corr": 0.043185677589953314,
+     "similar_days": 377,
+     "india_up_after": 0.5411140583554377
     },
     {
      "key": "dxy",
      "label": "US dollar index",
      "region": "Currencies",
-     "move": -0.005360430383923552,
-     "move_text": "-0.53%",
-     "level": 106.05,
-     "corr": -0.07162602437767494,
-     "similar_days": 501,
-     "india_up_after": 0.6007984031936128
+     "move": 0.0022605265347988997,
+     "move_text": "+0.23%",
+     "level": 106.29,
+     "corr": -0.07124347021094136,
+     "similar_days": 821,
+     "india_up_after": 0.51278928136419
     },
     {
      "key": "usdinr",
      "label": "Rupee per dollar",
      "region": "Currencies",
-     "move": 0.0021681951985879724,
-     "move_text": "+0.22%",
-     "level": 92.295097,
-     "corr": -0.03686172080225021,
-     "similar_days": 750,
-     "india_up_after": 0.49333333333333335
+     "move": 0.0001614039936463368,
+     "move_text": "+0.02%",
+     "level": 92.309998,
+     "corr": -0.03701529637968403,
+     "similar_days": 1093,
+     "india_up_after": 0.5114364135407137
     },
     {
      "key": "us10y",
      "label": "US 10-year yield",
      "region": "Rates",
-     "move": 0.07600020000000018,
-     "move_text": "+7.60 bp",
-     "level": 4.9710002,
-     "corr": 0.034708566197382947,
-     "similar_days": 504,
-     "india_up_after": 0.5436507936507936
+     "move": 0.008000000000000007,
+     "move_text": "+0.80 bp",
+     "level": 4.979,
+     "corr": 0.0342366204092881,
+     "similar_days": 1127,
+     "india_up_after": 0.5483584738243124
     }
    ],
    "lines": [
-    "US fear gauge (VIX) eased (less fear) 14.26%; after 280 similar days in the past 10 years, the next session went up 57% of the time (link strength -0.04).",
-    "US 10-year yield rose 7.60 bp; after 504 similar days in the past 10 years, the next session went up 54% of the time (link strength +0.03).",
-    "Copper rose 3.62%; after 253 similar days in the past 10 years, the next session went up 59% of the time (link strength +0.07).",
-    "Silver rose 4.69%; after 234 similar days in the past 10 years, the next session went up 58% of the time (link strength +0.05)."
+    "US fear gauge (VIX) eased (less fear) 14.67%; after 265 similar days in the past 10 years, the next session went up 57% of the time (link strength -0.04).",
+    "Korea (KOSPI) rose 2.72%; after 274 similar days in the past 10 years, the next session went up 52% of the time (link strength -0.03).",
+    "Germany (DAX) rose 1.15%; after 656 similar days in the past 10 years, the next session went up 56% of the time (link strength +0.07).",
+    "US tech (Nasdaq) rose 1.92%; after 499 similar days in the past 10 years, the next session went up 59% of the time (link strength +0.04)."
    ],
    "regions": {
-    "Asia": 0.004606638515541603,
-    "Europe": 0.011769838548121008,
-    "US": 0.031279512291122004
+    "Asia": 0.013286158507132887,
+    "Europe": 0.009872919285242022,
+    "US": 0.01520831242545174
    }
   },
   "news": null,
   "regime": "Normal-vol uptrend",
-  "vix": 13.39,
+  "vix": 13.615,
   "learning": {
    "note": {
     "trust": "normal",
     "flags": [],
     "goods": [],
     "regime": "Normal-vol uptrend",
-    "vix": 13.39,
+    "vix": 13.615,
     "gpr_pct": 0.6666666666666666
    },
    "lessons": [
@@ -1029,9 +1029,9 @@
   },
   "geo": null,
   "premarket": {
-   "asof": "2026-12-18",
-   "session": "2026-12-21",
-   "session_label": "Mon 21 Dec 2026",
+   "asof": "2026-12-21",
+   "session": "2026-12-22",
+   "session_label": "Tue 22 Dec 2026",
    "lock": "08:45 IST",
    "open": "09:15 IST",
    "markets": [
@@ -1043,18 +1043,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "22:00",
-     "when": "closed Fri 22:00 IST",
-     "sort": -3000.0,
+     "when": "closed Mon 22:00 IST",
+     "sort": -120.0,
      "move": 0.00835197191472492,
      "move_basis": "session Fri 18 Dec",
      "level": 10684.8,
      "move_text": "+0.84%",
-     "corr": 0.13684919810544738,
-     "india_up_when_up": 0.5893416927899686,
+     "corr": 0.13662037940380986,
+     "india_up_when_up": 0.5887265135699373,
      "india_up_when_down": 0.49318463444857497,
-     "same_direction": 0.5447912444264289,
-     "days": 2467,
-     "flat_below": 0.002116566030667122
+     "same_direction": 0.5450121654501217,
+     "days": 2466,
+     "flat_below": 0.002117892952138989
     },
     {
      "key": "dax",
@@ -1064,18 +1064,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "22:00",
-     "when": "closed Fri 22:00 IST",
-     "sort": -3000.0,
-     "move": 0.011494146493953972,
+     "when": "closed Mon 22:00 IST",
+     "sort": -120.0,
+     "move": 0.011494106772812263,
      "move_basis": "session Fri 18 Dec",
-     "level": 25464.881,
+     "level": 25464.88,
      "move_text": "+1.15%",
-     "corr": 0.146709608381854,
-     "india_up_when_up": 0.5789473684210527,
-     "india_up_when_down": 0.4889975550122249,
-     "same_direction": 0.5301986218078638,
-     "days": 2467,
-     "flat_below": 0.0027299622313481375
+     "corr": 0.14647681486063402,
+     "india_up_when_up": 0.5795454545454546,
+     "india_up_when_down": 0.4883720930232558,
+     "same_direction": 0.5304136253041363,
+     "days": 2466,
+     "flat_below": 0.002734497784965678
     },
     {
      "key": "spx",
@@ -1085,18 +1085,18 @@
      "kind": "overnight",
      "used_in_model": true,
      "time_ist": "02:30",
-     "when": "closed Sat 02:30 IST",
-     "sort": -2730.0,
-     "move": 0.014552705242021124,
+     "when": "closed Tue 02:30 IST",
+     "sort": 150.0,
+     "move": 0.01455270544423759,
      "move_basis": "session Fri 18 Dec",
-     "level": 7301.3301,
+     "level": 7301.33,
      "move_text": "+1.46%",
-     "corr": 0.2629909385184768,
-     "india_up_when_up": 0.6384297520661157,
+     "corr": 0.26253785199104884,
+     "india_up_when_up": 0.637396694214876,
      "india_up_when_down": 0.4118421052631579,
-     "same_direction": 0.5893798135387109,
-     "days": 2467,
-     "flat_below": 0.00250943193779285
+     "same_direction": 0.589213300892133,
+     "days": 2466,
+     "flat_below": 0.002511915720700697
     },
     {
      "key": "nasdaq",
@@ -1106,18 +1106,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "02:30",
-     "when": "closed Sat 02:30 IST",
-     "sort": -2730.0,
+     "when": "closed Tue 02:30 IST",
+     "sort": 150.0,
      "move": 0.019164477903111266,
      "move_basis": "session Fri 18 Dec",
      "level": 24888.18,
      "move_text": "+1.92%",
-     "corr": 0.25281747233013907,
+     "corr": 0.25232946873425277,
      "india_up_when_up": 0.630346232179226,
-     "india_up_when_down": 0.4260752688172043,
-     "same_direction": 0.5845156059991893,
-     "days": 2467,
-     "flat_below": 0.003447055085355699
+     "india_up_when_down": 0.4266487213997308,
+     "same_direction": 0.5843471208434712,
+     "days": 2466,
+     "flat_below": 0.0034502417685440268
     },
     {
      "key": "dow",
@@ -1127,18 +1127,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "02:30",
-     "when": "closed Sat 02:30 IST",
-     "sort": -2730.0,
-     "move": 0.012268603517689991,
+     "when": "closed Tue 02:30 IST",
+     "sort": 150.0,
+     "move": 0.012268603267176159,
      "move_basis": "session Fri 18 Dec",
-     "level": 49574.629,
+     "level": 49574.63,
      "move_text": "+1.23%",
-     "corr": 0.2687701673636261,
-     "india_up_when_up": 0.6412371134020619,
-     "india_up_when_down": 0.403530895334174,
-     "same_direction": 0.5893798135387109,
-     "days": 2467,
-     "flat_below": 0.0023661526521374654
+     "corr": 0.26840542972079773,
+     "india_up_when_up": 0.6402061855670103,
+     "india_up_when_down": 0.4027777777777778,
+     "same_direction": 0.589213300892133,
+     "days": 2466,
+     "flat_below": 0.0023743037831295832
     },
     {
      "key": "usvix",
@@ -1148,18 +1148,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "02:45",
-     "when": "closed Sat 02:45 IST",
-     "sort": -2715.0,
-     "move": -0.14671247039806046,
+     "when": "closed Tue 02:45 IST",
+     "sort": 165.0,
+     "move": -0.14671246319921483,
      "move_basis": "session Fri 18 Dec",
-     "level": 17.389999,
+     "level": 17.39,
      "move_text": "-14.67%",
-     "corr": -0.1898699861930317,
+     "corr": -0.18946808859710862,
      "india_up_when_up": 0.42197253433208487,
-     "india_up_when_down": 0.6245019920318725,
-     "same_direction": 0.42197000405350626,
-     "days": 2467,
-     "flat_below": 0.019646380157170962
+     "india_up_when_down": 0.6251246261216351,
+     "same_direction": 0.42173560421735606,
+     "days": 2466,
+     "flat_below": 0.019645750281373803
     },
     {
      "key": "asx",
@@ -1169,17 +1169,17 @@
      "kind": "asia",
      "used_in_model": false,
      "time_ist": "04:30",
-     "when": "opens 04:30 IST on Mon 21 Dec",
+     "when": "opens 04:30 IST on Tue 22 Dec",
      "sort": 270,
-     "move": 0.007324218422066542,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 04:30 IST",
+     "move": 0.00989952550550166,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 04:30 IST",
      "not_signal": true,
-     "move_text": "+0.73%",
-     "corr": 0.176799176642737,
+     "move_text": "+0.99%",
+     "corr": 0.17679281672362562,
      "india_up_when_up": 0.6498800959232613,
-     "india_up_when_down": 0.4550561797752809,
-     "same_direction": 0.19361525704809288,
-     "days": 2412,
+     "india_up_when_down": 0.4565826330532213,
+     "same_direction": 0.1936955620074658,
+     "days": 2411,
      "flat_below": 0.0
     },
     {
@@ -1190,18 +1190,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "05:30",
-     "when": "opens 05:30 IST on Mon 21 Dec",
+     "when": "opens 05:30 IST on Tue 22 Dec",
      "sort": 330,
-     "move": 0.011986589021576899,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 05:30 IST",
+     "move": 0.015813042978654268,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 05:30 IST",
      "not_signal": true,
-     "move_text": "+1.20%",
-     "corr": 0.2799296929197742,
-     "india_up_when_up": 0.6464323748668797,
-     "india_up_when_down": 0.4067357512953368,
-     "same_direction": 0.5962705984388552,
-     "days": 2306,
-     "flat_below": 0.0023773955258054036
+     "move_text": "+1.58%",
+     "corr": 0.2793581551399321,
+     "india_up_when_up": 0.6457446808510638,
+     "india_up_when_down": 0.4064935064935065,
+     "same_direction": 0.5956616052060738,
+     "days": 2305,
+     "flat_below": 0.002379575533674183
     },
     {
      "key": "kospi",
@@ -1211,19 +1211,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "05:30",
-     "when": "opens 05:30 IST on Mon 21 Dec",
+     "when": "opens 05:30 IST on Tue 22 Dec",
      "sort": 330,
-     "move": -0.0006170759958137317,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 05:30 IST",
+     "move": 0.027154750625184576,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 05:30 IST",
      "not_signal": true,
-     "move_text": "-0.06%",
-     "corr": 0.2936824998413775,
+     "move_text": "+2.72%",
+     "corr": 0.293253045319791,
      "india_up_when_up": 0.6530408773678963,
      "india_up_when_down": 0.346875,
-     "same_direction": 0.6230703259005146,
-     "days": 2332,
-     "flat_below": 0.0019305101606374442,
-     "flat": true
+     "same_direction": 0.6229086229086229,
+     "days": 2331,
+     "flat_below": 0.0019331339328730324
     },
     {
      "key": "hangseng",
@@ -1233,18 +1232,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "07:00",
-     "when": "opens 07:00 IST on Mon 21 Dec",
+     "when": "opens 07:00 IST on Tue 22 Dec",
      "sort": 420,
-     "move": 0.006125040975793139,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 07:00 IST",
+     "move": 0.009458963294714628,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 07:00 IST",
      "not_signal": true,
-     "move_text": "+0.61%",
-     "corr": 0.3739464911236345,
+     "move_text": "+0.95%",
+     "corr": 0.3737961450144523,
      "india_up_when_up": 0.6759956942949408,
-     "india_up_when_down": 0.3732303732303732,
-     "same_direction": 0.6286201022146508,
-     "days": 2348,
-     "flat_below": 0.0023028185130946066
+     "india_up_when_down": 0.3741935483870968,
+     "same_direction": 0.628035790370686,
+     "days": 2347,
+     "flat_below": 0.002303492792413042
     },
     {
      "key": "shanghai",
@@ -1254,18 +1253,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "07:00",
-     "when": "opens 07:00 IST on Mon 21 Dec",
+     "when": "opens 07:00 IST on Tue 22 Dec",
      "sort": 420,
-     "move": 0.0010226651128497632,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 07:00 IST",
+     "move": 0.0012489847337102677,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 07:00 IST",
      "not_signal": true,
-     "move_text": "+0.10%",
-     "corr": 0.23332076498795248,
+     "move_text": "+0.12%",
+     "corr": 0.23336201978927074,
      "india_up_when_up": 0.6308943089430894,
-     "india_up_when_down": 0.45666991236611487,
-     "same_direction": 0.5548331166016471,
-     "days": 2307,
-     "flat_below": 0.0008881245044790043
+     "india_up_when_down": 0.45622568093385213,
+     "same_direction": 0.5546400693842151,
+     "days": 2306,
+     "flat_below": 0.000888232505604547
     },
     {
      "key": "crude",
@@ -1277,16 +1276,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": 0.004015090162164281,
+     "move": 0.0040151684140083965,
      "move_basis": "session Fri 18 Dec",
-     "level": 90.019997,
+     "level": 90.02,
      "move_text": "+0.40%",
-     "corr": 0.038978665077056454,
-     "india_up_when_up": 0.5547667342799188,
+     "corr": 0.039079529457159395,
+     "india_up_when_up": 0.5553299492385787,
      "india_up_when_down": 0.5169811320754717,
-     "same_direction": 0.5111471422780706,
-     "days": 2467,
-     "flat_below": 0.005823433428564728,
+     "same_direction": 0.5109489051094891,
+     "days": 2466,
+     "flat_below": 0.00582190225141177,
      "flat": true
     },
     {
@@ -1299,16 +1298,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": -0.015182401992652528,
+     "move": -0.015182348845927174,
      "move_basis": "session Fri 18 Dec",
-     "level": 3677.8999,
+     "level": 3677.9,
      "move_text": "-1.52%",
-     "corr": 0.0611869639044974,
-     "india_up_when_up": 0.564,
-     "india_up_when_down": 0.5037406483790524,
-     "same_direction": 0.5326307255776247,
-     "days": 2467,
-     "flat_below": 0.002549819551231791
+     "corr": 0.0617149536649878,
+     "india_up_when_up": 0.5651302605210421,
+     "india_up_when_down": 0.5031133250311333,
+     "same_direction": 0.5332522303325223,
+     "days": 2466,
+     "flat_below": 0.0025499345149019026
     },
     {
      "key": "silver",
@@ -1320,16 +1319,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": -0.013295808441341705,
+     "move": -0.013295785051474995,
      "move_basis": "session Fri 18 Dec",
-     "level": 42.745998,
+     "level": 42.746,
      "move_text": "-1.33%",
-     "corr": 0.10598755790955322,
-     "india_up_when_up": 0.581151832460733,
+     "corr": 0.10624655116006217,
+     "india_up_when_up": 0.5817610062893082,
      "india_up_when_down": 0.4848837209302326,
-     "same_direction": 0.5379002837454399,
-     "days": 2467,
-     "flat_below": 0.004775184392948162
+     "same_direction": 0.5381184103811841,
+     "days": 2466,
+     "flat_below": 0.004777256689890985
     },
     {
      "key": "copper",
@@ -1341,16 +1340,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": -0.005266580430564605,
+     "move": -0.005266561951399851,
      "move_basis": "session Fri 18 Dec",
-     "level": 5.3829999,
+     "level": 5.383,
      "move_text": "-0.53%",
-     "corr": 0.14032381986736658,
-     "india_up_when_up": 0.5982532751091703,
-     "india_up_when_down": 0.47024504084014,
-     "same_direction": 0.5476286988244832,
-     "days": 2467,
-     "flat_below": 0.00429877706156756
+     "corr": 0.1401405898892092,
+     "india_up_when_up": 0.5976008724100327,
+     "india_up_when_down": 0.47079439252336447,
+     "same_direction": 0.5474452554744526,
+     "days": 2466,
+     "flat_below": 0.004294129526951046
     },
     {
      "key": "dxy",
@@ -1366,12 +1365,12 @@
      "move_basis": "session Fri 18 Dec",
      "level": 106.29,
      "move_text": "+0.23%",
-     "corr": -0.10108595375458132,
+     "corr": -0.10126062956692568,
      "india_up_when_up": 0.49187432286023836,
-     "india_up_when_down": 0.5913348946135831,
-     "same_direction": 0.45845156059991893,
-     "days": 2467,
-     "flat_below": 0.0012173743669653403
+     "india_up_when_down": 0.5920281359906213,
+     "same_direction": 0.4582319545823195,
+     "days": 2466,
+     "flat_below": 0.001218100271800665
     },
     {
      "key": "us10y",
@@ -1383,16 +1382,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": 0.007999900000000615,
+     "move": 0.008000000000000007,
      "move_basis": "session Fri 18 Dec",
-     "level": 4.9790001,
+     "level": 4.979,
      "move_text": "+1 bp",
-     "corr": -0.028623849280958617,
-     "india_up_when_up": 0.5229166666666667,
-     "india_up_when_down": 0.5448430493273543,
-     "same_direction": 0.48155654641264695,
-     "days": 2467,
-     "flat_below": 0.01550000000000007,
+     "corr": -0.02874017455453492,
+     "india_up_when_up": 0.5234619395203337,
+     "india_up_when_down": 0.5454545454545454,
+     "same_direction": 0.4813463098134631,
+     "days": 2466,
+     "flat_below": 0.015500000000000014,
      "flat": true
     },
     {
@@ -1405,16 +1404,17 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": 0.002170547433525183,
-     "move_basis": "session Fri 18 Dec",
-     "level": 92.295097,
-     "move_text": "+0.22%",
-     "corr": -0.06874337811295225,
+     "move": 0.00016141701997174351,
+     "move_basis": "session Sat 19 Dec",
+     "level": 92.309998,
+     "move_text": "+0.02%",
+     "corr": -0.0687410525954955,
      "india_up_when_up": 0.49148694665153236,
      "india_up_when_down": 0.5714285714285714,
-     "same_direction": 0.46453182002432103,
-     "days": 2467,
-     "flat_below": 0.0008731973527550951
+     "same_direction": 0.4643146796431468,
+     "days": 2466,
+     "flat_below": 0.0008732898278766832,
+     "flat": true
     },
     {
      "key": "esf",
@@ -1443,44 +1443,53 @@
    ],
    "read": {
     "lean": "positive",
-    "score": 0.781,
+    "score": 0.846,
     "pointing_up": 6,
-    "pointing_down": 5,
+    "pointing_down": 4,
     "strongest": [
      {
       "label": "US fear gauge (VIX)",
       "move_text": "-14.67%",
-      "corr": -0.1898699861930317,
-      "up_after": 0.6245019920318725
+      "corr": -0.18946808859710862,
+      "up_after": 0.6251246261216351
      },
      {
       "label": "US tech (Nasdaq)",
       "move_text": "+1.92%",
-      "corr": 0.25281747233013907,
+      "corr": 0.25232946873425277,
       "up_after": 0.630346232179226
      },
      {
       "label": "US (S&P 500)",
       "move_text": "+1.46%",
-      "corr": 0.2629909385184768,
-      "up_after": 0.6384297520661157
+      "corr": 0.26253785199104884,
+      "up_after": 0.637396694214876
      }
     ],
-    "text": "Signals so far lean positive: 6 markets point up for India and 5 point down (tiny moves and Asian markets not yet open are left out), weighted by how closely each has tracked the Indian market over 10 years."
+    "text": "Signals so far lean positive: 6 markets point up for India and 4 point down (tiny moves and Asian markets not yet open are left out), weighted by how closely each has tracked the Indian market over 10 years."
    }
   },
-  "simple_html": "<h3>Nifty 50 - next trading day after 18 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for Nifty 50. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: BULLISH \ud83d\udc02 - more likely to go UP.</strong> Confidence: medium.</p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>59 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>38 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 3 in 100</li>\n</ul>\n<p>Most likely move: about 36 points up. Most days it should land between 287 points down and 363 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>Short-term momentum (MACD) went down 0.4% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The US dollar worldwide went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The US stock market (S&amp;P 500) in its last session went up 3.1% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>Days left to the weekly F&amp;O expiry is 4 - this usually helps the price go UP \ud83d\udc02.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 3 times and down 2 times.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 6 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>",
-  "tech_html": "<h3>Nifty 50 (NSE) - next session after 2026-12-18</h3>\n<p>Forecast made after the close. Last close 25,728.55.</p>\n<table>\n<thead>\n<tr>\n<th>Outcome</th>\n<th>Probability</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Up 5 points or more</td>\n<td><strong>59%</strong></td>\n</tr>\n<tr>\n<td>Down 5 points or more</td>\n<td><strong>38%</strong></td>\n</tr>\n<tr>\n<td>Within \u00b15 points</td>\n<td>3%</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Leaning UP</strong> (signal: BULLISH). Expected move +36.0 points; 80% range -287 to +363 points.\n<strong>Market regime:</strong> Normal-vol uptrend.</p>\n<p><strong>Main reasons (largest pushes in the model's linear view):</strong></p>\n<ul>\n<li>MACD histogram (as % of price): -0.41% - pushes <strong>UP</strong> (moderate)</li>\n<li>US dollar index, last session: -0.54% - pushes <strong>UP</strong> (moderate)</li>\n<li>S&amp;P 500 in its last session: +3.14% - pushes <strong>UP</strong> (mild)</li>\n<li>Days to weekly F&amp;O expiry: 4 - pushes <strong>UP</strong> (mild)</li>\n<li>Distance below the 1-year high: -2.28% - pushes <strong>DOWN</strong> (mild)</li>\n<li>US 10-year yield, last change: +8 bp - pushes <strong>UP</strong> (mild)</li>\n</ul>\n<p><strong>Most similar past situations and what happened next:</strong> 2022-09-09: +103 pts (+0.6%); 2024-01-19: -384 pts (-1.8%); 2019-06-07: +52 pts (+0.4%); 2025-12-11: +148 pts (+0.6%); 2021-07-23: -32 pts (-0.2%)\n(3 of 5 went up.)</p>\n<p><strong>How reliable is this?</strong> When the tool was this confident before (20-30% edge), it called the direction right 59% of the time over 370 earlier sessions. Track record before this date: 53.8% direction accuracy over 2431 sessions (simply always guessing the more common direction would have scored 54.0%); last 60 sessions 57%.</p>\n<p><strong>Caveats:</strong> Research and paper testing only - not investment advice.</p>",
-  "simple_full_html": "<h3>Nifty 50 - next trading day after 18 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for Nifty 50. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: BULLISH \ud83d\udc02 - more likely to go UP.</strong> Confidence: medium.</p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>59 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>38 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 3 in 100</li>\n</ul>\n<p>Most likely move: about 36 points up. Most days it should land between 287 points down and 363 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>Short-term momentum (MACD) went down 0.4% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The US dollar worldwide went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The US stock market (S&amp;P 500) in its last session went up 3.1% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>Days left to the weekly F&amp;O expiry is 4 - this usually helps the price go UP \ud83d\udc02.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 3 times and down 2 times.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 6 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>\n<p><strong>Strong call:</strong> not available for this one: in the 10-year test no confidence level was right 75% of the time on enough days.</p>\n<h3>How big could the move be?</h3>\n<table>\n<thead>\n<tr>\n<th>Move next session</th>\n<th>Up \ud83d\udd35</th>\n<th>Down \ud83d\udd34</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5\u201310 points</td>\n<td>3 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>10\u201320 points</td>\n<td>3 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>20\u201350 points</td>\n<td>5 in 100</td>\n<td>3 in 100</td>\n</tr>\n<tr>\n<td>50\u2013100 points</td>\n<td>9 in 100</td>\n<td>6 in 100</td>\n</tr>\n<tr>\n<td>100\u2013200 points</td>\n<td>16 in 100</td>\n<td>10 in 100</td>\n</tr>\n<tr>\n<td>200\u2013300 points</td>\n<td>11 in 100</td>\n<td>7 in 100</td>\n</tr>\n<tr>\n<td>300+ points</td>\n<td>13 in 100</td>\n<td>9 in 100</td>\n</tr>\n<tr>\n<td>Stays within \u00b15</td>\n<td>3 in 100</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>If it goes <strong>up</strong>, the move is most likely about <strong>100\u2013200</strong> points (the middle of the expected sizes).</p>\n<h3>Where it should close</h3>\n<ul>\n<li><strong>8 days in 10:</strong> between \u2212287 and +363 (checked since 2023: right 80% of days)</li>\n<li><strong>9 days in 10:</strong> between \u2212394 and +470 (checked since 2023: right 90% of days)</li>\n</ul>\n<h3>World markets (known before the forecast)</h3>\n<p><strong>Asia</strong> \ud83d\udd35 +0.46% \u00b7 <strong>Europe</strong> \ud83d\udd35 +1.18% \u00b7 <strong>US</strong> \ud83d\udd35 +3.13%\n- US fear gauge (VIX) eased (less fear) 14.26%; after 280 similar days in the past 10 years, the next session went up 57% of the time (link strength -0.04).\n- US 10-year yield rose 7.60 bp; after 504 similar days in the past 10 years, the next session went up 54% of the time (link strength +0.03).\n- Copper rose 3.62%; after 253 similar days in the past 10 years, the next session went up 59% of the time (link strength +0.07).\n- Silver rose 4.69%; after 234 similar days in the past 10 years, the next session went up 58% of the time (link strength +0.05).</p>\n<p><em>Source: Yahoo Finance daily closes; links measured over the last 10 years up to today.</em></p>",
+  "simple_html": "<h3>Nifty 50 - next trading day after 21 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for Nifty 50. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: NO CLEAR CALL \u2696\ufe0f - could go either way.</strong> Confidence: low.</p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>50 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>46 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 3 in 100</li>\n</ul>\n<p>Most likely move: about 4 points up. Most days it should land between 308 points down and 319 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>Short-term momentum (MACD) went down 0.4% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>Days left to the weekly F&amp;O expiry is 1 - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The US dollar worldwide over the past week went up 0.7% - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The price is near the bottom of its recent range - this usually pulls the price DOWN \ud83d\udc3b.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 4 times and down 1 time.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 5 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>",
+  "tech_html": "<h3>Nifty 50 (NSE) - next session after 2026-12-21</h3>\n<p>Forecast made after the close. Last close 25,562.55.</p>\n<table>\n<thead>\n<tr>\n<th>Outcome</th>\n<th>Probability</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Up 5 points or more</td>\n<td><strong>50%</strong></td>\n</tr>\n<tr>\n<td>Down 5 points or more</td>\n<td><strong>46%</strong></td>\n</tr>\n<tr>\n<td>Within \u00b15 points</td>\n<td>3%</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Leaning UP</strong> (signal: UNCERTAIN). Expected move +3.8 points; 80% range -308 to +319 points.\n<strong>Market regime:</strong> Normal-vol uptrend.</p>\n<p><strong>Main reasons (largest pushes in the model's linear view):</strong></p>\n<ul>\n<li>MACD histogram (as % of price): -0.45% - pushes <strong>UP</strong> (moderate)</li>\n<li>Days to weekly F&amp;O expiry: 1 - pushes <strong>DOWN</strong> (mild)</li>\n<li>US dollar index over 5 sessions: +0.74% - pushes <strong>DOWN</strong> (mild)</li>\n<li>Position in Bollinger band (0 = lower, 1 = upper): +0.20 - pushes <strong>DOWN</strong> (mild)</li>\n<li>US dollar index, last session: +0.23% - pushes <strong>DOWN</strong> (mild)</li>\n<li>Brent crude over 5 sessions: +6.01% - pushes <strong>DOWN</strong> (mild)</li>\n</ul>\n<p><strong>Most similar past situations and what happened next:</strong> 2024-02-12: +127 pts (+0.6%); 2024-03-19: +22 pts (+0.1%); 2025-06-03: +78 pts (+0.3%); 2025-12-08: -121 pts (-0.5%); 2024-08-14: +397 pts (+1.7%)\n(4 of 5 went up.)</p>\n<p><strong>How reliable is this?</strong> When the tool was this confident before (&lt;5% edge), it called the direction right 51% of the time over 576 earlier sessions. Track record before this date: 53.8% direction accuracy over 2432 sessions (simply always guessing the more common direction would have scored 53.9%); last 60 sessions 55%.</p>\n<p><strong>Caveats:</strong> The up and down probabilities are close: treat this as uncertain. Research and paper testing only - not investment advice.</p>",
+  "simple_full_html": "<h3>Nifty 50 - next trading day after 21 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for Nifty 50. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: NO CLEAR CALL \u2696\ufe0f - could go either way.</strong> Confidence: low.</p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>50 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>46 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 3 in 100</li>\n</ul>\n<p>Most likely move: about 4 points up. Most days it should land between 308 points down and 319 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>Short-term momentum (MACD) went down 0.4% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>Days left to the weekly F&amp;O expiry is 1 - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The US dollar worldwide over the past week went up 0.7% - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The price is near the bottom of its recent range - this usually pulls the price DOWN \ud83d\udc3b.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 4 times and down 1 time.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 5 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>\n<p><strong>Strong call:</strong> not available for this one: in the 10-year test no confidence level was right 75% of the time on enough days.</p>\n<h3>How big could the move be?</h3>\n<table>\n<thead>\n<tr>\n<th>Move next session</th>\n<th>Up \ud83d\udd35</th>\n<th>Down \ud83d\udd34</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5\u201310 points</td>\n<td>3 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>10\u201320 points</td>\n<td>2 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>20\u201350 points</td>\n<td>4 in 100</td>\n<td>4 in 100</td>\n</tr>\n<tr>\n<td>50\u2013100 points</td>\n<td>8 in 100</td>\n<td>7 in 100</td>\n</tr>\n<tr>\n<td>100\u2013200 points</td>\n<td>13 in 100</td>\n<td>12 in 100</td>\n</tr>\n<tr>\n<td>200\u2013300 points</td>\n<td>10 in 100</td>\n<td>9 in 100</td>\n</tr>\n<tr>\n<td>300+ points</td>\n<td>11 in 100</td>\n<td>10 in 100</td>\n</tr>\n<tr>\n<td>Stays within \u00b15</td>\n<td>3 in 100</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>If it goes <strong>up</strong>, the move is most likely about <strong>100\u2013200</strong> points (the middle of the expected sizes).</p>\n<h3>Where it should close</h3>\n<ul>\n<li><strong>8 days in 10:</strong> between \u2212308 and +319 (checked since 2023: right 80% of days)</li>\n<li><strong>9 days in 10:</strong> between \u2212411 and +423 (checked since 2023: right 90% of days)</li>\n</ul>\n<h3>World markets (known before the forecast)</h3>\n<p><strong>Asia</strong> \ud83d\udd35 +1.33% \u00b7 <strong>Europe</strong> \ud83d\udd35 +0.99% \u00b7 <strong>US</strong> \ud83d\udd35 +1.52%\n- US fear gauge (VIX) eased (less fear) 14.67%; after 265 similar days in the past 10 years, the next session went up 57% of the time (link strength -0.04).\n- Korea (KOSPI) rose 2.72%; after 274 similar days in the past 10 years, the next session went up 52% of the time (link strength -0.03).\n- Germany (DAX) rose 1.15%; after 656 similar days in the past 10 years, the next session went up 56% of the time (link strength +0.07).\n- US tech (Nasdaq) rose 1.92%; after 499 similar days in the past 10 years, the next session went up 59% of the time (link strength +0.04).</p>\n<p><em>Source: Yahoo Finance daily closes; links measured over the last 10 years up to today.</em></p>",
   "history": [
    {
-    "forecast for session after": "2026-12-18",
+    "forecast for session after": "2026-12-21",
     "in simple words": "We said UP \ud83d\udc02 (bullish); waiting for the market close",
+    "P(up 5 points+)": "50%",
+    "P(down 5 points+)": "46%",
+    "signal": "UNCERTAIN",
+    "actual": "pending",
+    "direction": "-"
+   },
+   {
+    "forecast for session after": "2026-12-18",
+    "in simple words": "We said UP \ud83d\udc02 (bullish); it went DOWN 166.0 points - \u274c wrong",
     "P(up 5 points+)": "59%",
     "P(down 5 points+)": "38%",
     "signal": "BULLISH",
-    "actual": "pending",
-    "direction": "-"
+    "actual": "-166.0 pts (-0.65%) on 2026-12-21",
+    "direction": "WRONG"
    }
   ]
  },
@@ -1493,27 +1502,27 @@
   "ticker": "^BSESN",
   "threshold": "5 points",
   "timing": "after_close",
-  "asof": "2026-12-18",
-  "close": 83654.398,
+  "asof": "2026-12-21",
+  "close": 83277.82,
   "mood": "uncertain",
   "lean": "UP",
   "signal": "UNCERTAIN",
-  "p_up": 0.5451,
-  "p_down": 0.4416,
-  "p_within": 0.0133,
-  "expected_points": 57.992589925505115,
+  "p_up": 0.4959,
+  "p_down": 0.4904,
+  "p_within": 0.0137,
+  "expected_points": -1.8320918869147316,
   "range_points": [
-   -1037.8497673233887,
-   1168.3704185494373
+   -1056.531952666012,
+   1066.4813562798213
   ],
   "validated": false,
   "validation_note": "2023+ backtest: 53.6% vs always-up 52.6%",
-  "forward_scored": 0,
-  "forward_accuracy": null,
+  "forward_scored": 1,
+  "forward_accuracy": 0.0,
   "extras": {
    "range80": [
-    -1037.8497673233887,
-    1168.3704185494373
+    -1056.531952666012,
+    1066.4813562798213
    ],
    "health": {
     "years": [
@@ -2195,8 +2204,8 @@
     "grade": "C"
    },
    "range90": [
-    -1423.9382998511333,
-    1554.4589510771816
+    -1428.0592817315328,
+    1438.0086853453422
    ],
    "range_cover": {
     "80": 0.797741273100616,
@@ -2218,28 +2227,28 @@
      "1,000"
     ],
     "up": [
-     0.5451,
-     0.5451,
-     0.5451,
-     0.5218896420000001,
-     0.495305115,
-     0.42529792200000005,
-     0.391229172,
-     0.295013571,
-     0.211149936,
-     0.135152094
+     0.4959,
+     0.4959,
+     0.4959,
+     0.474784578,
+     0.450599535,
+     0.386911098,
+     0.355917348,
+     0.26838603899999997,
+     0.180512559,
+     0.114438843
     ],
     "down": [
-     0.4416,
-     0.4416,
-     0.4416,
-     0.42279667200000004,
-     0.40125984,
-     0.344545152,
-     0.316945152,
-     0.23899833599999998,
-     0.17105817599999998,
-     0.109490304
+     0.4904,
+     0.4904,
+     0.4904,
+     0.46951876800000003,
+     0.44560195999999996,
+     0.382619888,
+     0.351969888,
+     0.26540938399999997,
+     0.17851050400000001,
+     0.113169608
     ],
     "bands": [
      {
@@ -2254,51 +2263,51 @@
      },
      {
       "band": "20\u201350",
-      "up": 0.02321035799999993,
-      "down": 0.018803327999999953
+      "up": 0.021115421999999995,
+      "down": 0.020881231999999972
      },
      {
       "band": "50\u2013100",
-      "up": 0.02658452700000008,
-      "down": 0.02153683200000006
+      "up": 0.024185043000000017,
+      "down": 0.023916808000000067
      },
      {
       "band": "100\u2013200",
-      "up": 0.07000719299999997,
-      "down": 0.05671468799999996
+      "up": 0.06368843699999999,
+      "down": 0.06298207199999994
      },
      {
       "band": "200\u2013300",
-      "up": 0.034068750000000037,
-      "down": 0.027600000000000013
+      "up": 0.030993749999999987,
+      "down": 0.03065000000000001
      },
      {
       "band": "300\u2013500",
-      "up": 0.09621560100000004,
-      "down": 0.07794681600000003
+      "up": 0.08753130900000006,
+      "down": 0.08656050400000004
      },
      {
       "band": "500\u2013750",
-      "up": 0.08386363499999996,
-      "down": 0.06794016
+      "up": 0.08787347999999998,
+      "down": 0.08689887999999996
      },
      {
       "band": "750\u20131,000",
-      "up": 0.07599784200000001,
-      "down": 0.06156787199999998
+      "up": 0.06607371599999999,
+      "down": 0.06534089600000001
      },
      {
       "band": "1,000+",
-      "up": 0.135152094,
-      "down": 0.109490304
+      "up": 0.114438843,
+      "down": 0.113169608
      }
     ],
-    "within": 0.013299999999999979,
+    "within": 0.01369999999999999,
     "within_label": "\u00b15",
     "most_likely": {
      "side": "up",
      "band": "500\u2013750",
-     "p": 0.5451
+     "p": 0.4959
     }
    }
   },
@@ -2308,212 +2317,212 @@
      "key": "kospi",
      "label": "Korea (KOSPI)",
      "region": "Asia",
-     "move": -0.0006172664655662753,
-     "move_text": "-0.06%",
-     "level": 5150.48,
-     "corr": -0.03665073816831893,
-     "similar_days": 1024,
-     "india_up_after": 0.5419921875
+     "move": 0.02679260180063042,
+     "move_text": "+2.72%",
+     "level": 5290.34,
+     "corr": -0.0366450603354233,
+     "similar_days": 274,
+     "india_up_after": 0.5145985401459854
     },
     {
      "key": "nikkei",
      "label": "Japan (Nikkei 225)",
      "region": "Asia",
-     "move": 0.011915318822502331,
-     "move_text": "+1.20%",
-     "level": 60482.35,
-     "corr": 0.033841082989868994,
-     "similar_days": 673,
-     "india_up_after": 0.5572065378900446
+     "move": 0.01568931940756948,
+     "move_text": "+1.58%",
+     "level": 61438.76,
+     "corr": 0.03370268867981553,
+     "similar_days": 554,
+     "india_up_after": 0.5595667870036101
     },
     {
      "key": "hangseng",
      "label": "Hong Kong (Hang Seng)",
      "region": "Asia",
-     "move": 0.006106359158104301,
-     "move_text": "+0.61%",
-     "level": 22006.641,
-     "corr": -0.015509822264275669,
-     "similar_days": 921,
-     "india_up_after": 0.5439739413680782
+     "move": 0.00941450741920507,
+     "move_text": "+0.95%",
+     "level": 22214.8,
+     "corr": -0.015708504351571388,
+     "similar_days": 794,
+     "india_up_after": 0.5428211586901763
     },
     {
      "key": "shanghai",
      "label": "China (Shanghai)",
      "region": "Asia",
-     "move": 0.001022142547126054,
-     "move_text": "+0.10%",
-     "level": 3619.74,
-     "corr": -0.012724359483460476,
-     "similar_days": 1118,
-     "india_up_after": 0.5420393559928444
+     "move": 0.0012482054011265845,
+     "move_text": "+0.12%",
+     "level": 3624.261,
+     "corr": -0.012817718745570784,
+     "similar_days": 1107,
+     "india_up_after": 0.5429087624209575
     },
     {
      "key": "dax",
      "label": "Germany (DAX)",
      "region": "Europe",
-     "move": 0.014086188718474732,
-     "move_text": "+1.42%",
-     "level": 25175.51,
-     "corr": 0.06873723090723835,
-     "similar_days": 556,
-     "india_up_after": 0.5467625899280576
+     "move": 0.011428551383097172,
+     "move_text": "+1.15%",
+     "level": 25464.88,
+     "corr": 0.06853472703015778,
+     "similar_days": 656,
+     "india_up_after": 0.5533536585365854
     },
     {
      "key": "ftse",
      "label": "UK (FTSE 100)",
      "region": "Europe",
-     "move": 0.009453488377767286,
-     "move_text": "+0.95%",
-     "level": 10596.3,
-     "corr": 0.03230277930089387,
-     "similar_days": 612,
-     "india_up_after": 0.5196078431372549
+     "move": 0.008317287187386871,
+     "move_text": "+0.84%",
+     "level": 10684.8,
+     "corr": 0.03213370084234799,
+     "similar_days": 663,
+     "india_up_after": 0.5158371040723982
     },
     {
      "key": "dow",
      "label": "US (Dow Jones)",
      "region": "US",
-     "move": 0.021826951714051787,
-     "move_text": "+2.21%",
-     "level": 48973.789,
-     "corr": 0.04851068179189344,
-     "similar_days": 252,
-     "india_up_after": 0.5595238095238095
+     "move": 0.012193953896279735,
+     "move_text": "+1.23%",
+     "level": 49574.63,
+     "corr": 0.048109148731218854,
+     "similar_days": 545,
+     "india_up_after": 0.5596330275229358
     },
     {
      "key": "spx",
      "label": "US (S&P 500)",
      "region": "US",
-     "move": 0.03140827245807278,
-     "move_text": "+3.19%",
-     "level": 7196.6001,
-     "corr": 0.047824569032572706,
-     "similar_days": 126,
-     "india_up_after": 0.5714285714285714
+     "move": 0.014447831072499995,
+     "move_text": "+1.46%",
+     "level": 7301.33,
+     "corr": 0.04722508709058817,
+     "similar_days": 508,
+     "india_up_after": 0.5649606299212598
     },
     {
      "key": "nasdaq",
      "label": "US tech (Nasdaq)",
      "region": "US",
-     "move": 0.040603312701241456,
-     "move_text": "+4.14%",
-     "level": 24420.18,
-     "corr": 0.04189252104256504,
-     "similar_days": 134,
-     "india_up_after": 0.5746268656716418
+     "move": 0.018983152307575493,
+     "move_text": "+1.92%",
+     "level": 24888.18,
+     "corr": 0.04126927689267417,
+     "similar_days": 499,
+     "india_up_after": 0.5731462925851704
     },
     {
      "key": "usvix",
      "label": "US fear gauge (VIX)",
      "region": "US fear",
-     "move": -0.15387030264523838,
-     "move_text": "-14.26%",
-     "level": 20.379999,
-     "corr": -0.044875596952537435,
-     "similar_days": 279,
-     "india_up_after": 0.5519713261648745
+     "move": -0.15865869942838698,
+     "move_text": "-14.67%",
+     "level": 17.39,
+     "corr": -0.0446076307328365,
+     "similar_days": 264,
+     "india_up_after": 0.5606060606060606
     },
     {
      "key": "copper",
      "label": "Copper",
      "region": "Commodities",
-     "move": 0.03555014260031636,
-     "move_text": "+3.62%",
-     "level": 5.4115,
-     "corr": 0.06663623825753703,
-     "similar_days": 253,
-     "india_up_after": 0.5612648221343873
+     "move": -0.005280479174243875,
+     "move_text": "-0.53%",
+     "level": 5.383,
+     "corr": 0.06589258898769265,
+     "similar_days": 848,
+     "india_up_after": 0.49764150943396224
     },
     {
      "key": "silver",
      "label": "Silver",
      "region": "Commodities",
-     "move": 0.04583870358085325,
-     "move_text": "+4.69%",
-     "level": 43.321999,
-     "corr": 0.046695882169521516,
-     "similar_days": 234,
-     "india_up_after": 0.5384615384615384
+     "move": -0.013384965365167489,
+     "move_text": "-1.33%",
+     "level": 42.746,
+     "corr": 0.046306384750577856,
+     "similar_days": 646,
+     "india_up_after": 0.5309597523219814
     },
     {
      "key": "gold",
      "label": "Gold",
      "region": "Commodities",
-     "move": 0.025986787613701778,
-     "move_text": "+2.63%",
-     "level": 3734.6001,
-     "corr": 0.042438494607473766,
-     "similar_days": 224,
-     "india_up_after": 0.5491071428571429
+     "move": -0.015298780679837379,
+     "move_text": "-1.52%",
+     "level": 3677.9,
+     "corr": 0.04205531254640905,
+     "similar_days": 377,
+     "india_up_after": 0.5358090185676393
     },
     {
      "key": "crude",
      "label": "Brent crude",
      "region": "Commodities",
-     "move": 0.03958665115258281,
-     "move_text": "+4.04%",
-     "level": 89.660004,
-     "corr": 0.04153840011753591,
-     "similar_days": 336,
-     "india_up_after": 0.5357142857142857
+     "move": 0.0040071291374931175,
+     "move_text": "+0.40%",
+     "level": 90.02,
+     "corr": 0.04130307600052205,
+     "similar_days": 1076,
+     "india_up_after": 0.5353159851301115
     },
     {
      "key": "dxy",
      "label": "US dollar index",
      "region": "Currencies",
-     "move": -0.005360430383923552,
-     "move_text": "-0.53%",
-     "level": 106.05,
-     "corr": -0.06620359515051666,
-     "similar_days": 501,
-     "india_up_after": 0.592814371257485
+     "move": 0.0022605265347988997,
+     "move_text": "+0.23%",
+     "level": 106.29,
+     "corr": -0.06592833934814218,
+     "similar_days": 821,
+     "india_up_after": 0.5054811205846529
     },
     {
      "key": "usdinr",
      "label": "Rupee per dollar",
      "region": "Currencies",
-     "move": 0.0021681951985879724,
-     "move_text": "+0.22%",
-     "level": 92.295097,
-     "corr": -0.03543015180002337,
-     "similar_days": 750,
-     "india_up_after": 0.4866666666666667
+     "move": 0.0001614039936463368,
+     "move_text": "+0.02%",
+     "level": 92.309998,
+     "corr": -0.035542157150471765,
+     "similar_days": 1094,
+     "india_up_after": 0.5073126142595978
     },
     {
      "key": "us10y",
      "label": "US 10-year yield",
      "region": "Rates",
-     "move": 0.07600020000000018,
-     "move_text": "+7.60 bp",
-     "level": 4.9710002,
-     "corr": 0.03650745095045336,
-     "similar_days": 505,
-     "india_up_after": 0.5326732673267327
+     "move": 0.008000000000000007,
+     "move_text": "+0.80 bp",
+     "level": 4.979,
+     "corr": 0.036149071234770166,
+     "similar_days": 1126,
+     "india_up_after": 0.5399644760213144
     }
    ],
    "lines": [
-    "US fear gauge (VIX) eased (less fear) 14.26%; after 279 similar days in the past 10 years, the next session went up 55% of the time (link strength -0.04).",
-    "US 10-year yield rose 7.60 bp; after 505 similar days in the past 10 years, the next session went up 53% of the time (link strength +0.04).",
-    "Copper rose 3.62%; after 253 similar days in the past 10 years, the next session went up 56% of the time (link strength +0.07).",
-    "Silver rose 4.69%; after 234 similar days in the past 10 years, the next session went up 54% of the time (link strength +0.05)."
+    "US fear gauge (VIX) eased (less fear) 14.67%; after 264 similar days in the past 10 years, the next session went up 56% of the time (link strength -0.04).",
+    "Korea (KOSPI) rose 2.72%; after 274 similar days in the past 10 years, the next session went up 51% of the time (link strength -0.04).",
+    "US tech (Nasdaq) rose 1.92%; after 499 similar days in the past 10 years, the next session went up 57% of the time (link strength +0.04).",
+    "Germany (DAX) rose 1.15%; after 656 similar days in the past 10 years, the next session went up 55% of the time (link strength +0.07)."
    ],
    "regions": {
-    "Asia": 0.004606638515541603,
-    "Europe": 0.011769838548121008,
-    "US": 0.031279512291122004
+    "Asia": 0.013286158507132887,
+    "Europe": 0.009872919285242022,
+    "US": 0.01520831242545174
    }
   },
   "news": null,
   "regime": "Normal-vol uptrend",
-  "vix": 13.39,
+  "vix": 13.615,
   "learning": {
    "note": {
     "trust": "normal",
     "flags": [],
     "goods": [],
     "regime": "Normal-vol uptrend",
-    "vix": 13.39,
+    "vix": 13.615,
     "gpr_pct": 0.6666666666666666
    },
    "lessons": [
@@ -2540,9 +2549,9 @@
   },
   "geo": null,
   "premarket": {
-   "asof": "2026-12-18",
-   "session": "2026-12-21",
-   "session_label": "Mon 21 Dec 2026",
+   "asof": "2026-12-21",
+   "session": "2026-12-22",
+   "session_label": "Tue 22 Dec 2026",
    "lock": "08:45 IST",
    "open": "09:15 IST",
    "markets": [
@@ -2554,18 +2563,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "22:00",
-     "when": "closed Fri 22:00 IST",
-     "sort": -3000.0,
+     "when": "closed Mon 22:00 IST",
+     "sort": -120.0,
      "move": 0.00835197191472492,
      "move_basis": "session Fri 18 Dec",
      "level": 10684.8,
      "move_text": "+0.84%",
-     "corr": 0.1343825595540671,
-     "india_up_when_up": 0.5826359832635983,
+     "corr": 0.13422963322947074,
+     "india_up_when_up": 0.5820271682340648,
      "india_up_when_down": 0.49379652605459057,
-     "same_direction": 0.5405844155844156,
-     "days": 2464,
-     "flat_below": 0.002116566030667122
+     "same_direction": 0.5408038976857491,
+     "days": 2463,
+     "flat_below": 0.002119219873610856
     },
     {
      "key": "dax",
@@ -2575,18 +2584,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "22:00",
-     "when": "closed Fri 22:00 IST",
-     "sort": -3000.0,
-     "move": 0.011494146493953972,
+     "when": "closed Mon 22:00 IST",
+     "sort": -120.0,
+     "move": 0.011494106772812263,
      "move_basis": "session Fri 18 Dec",
-     "level": 25464.881,
+     "level": 25464.88,
      "move_text": "+1.15%",
-     "corr": 0.14456609380513064,
-     "india_up_when_up": 0.5743801652892562,
-     "india_up_when_down": 0.48655256723716384,
-     "same_direction": 0.5284090909090909,
-     "days": 2464,
-     "flat_below": 0.002731031126031569
+     "corr": 0.14441611859044212,
+     "india_up_when_up": 0.5755693581780539,
+     "india_up_when_down": 0.48592411260709917,
+     "same_direction": 0.5286236297198539,
+     "days": 2463,
+     "flat_below": 0.002736895549216356
     },
     {
      "key": "spx",
@@ -2596,18 +2605,18 @@
      "kind": "overnight",
      "used_in_model": true,
      "time_ist": "02:30",
-     "when": "closed Sat 02:30 IST",
-     "sort": -2730.0,
-     "move": 0.014552705242021124,
+     "when": "closed Tue 02:30 IST",
+     "sort": 150.0,
+     "move": 0.01455270544423759,
      "move_basis": "session Fri 18 Dec",
-     "level": 7301.3301,
+     "level": 7301.33,
      "move_text": "+1.46%",
-     "corr": 0.25553175382419674,
-     "india_up_when_up": 0.6387163561076604,
+     "corr": 0.2551904693831198,
+     "india_up_when_up": 0.6376811594202898,
      "india_up_when_down": 0.4057971014492754,
-     "same_direction": 0.5888798701298701,
-     "days": 2464,
-     "flat_below": 0.0025102517413564396
+     "same_direction": 0.5887129516849371,
+     "days": 2463,
+     "flat_below": 0.0025127598964813647
     },
     {
      "key": "nasdaq",
@@ -2617,18 +2626,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "02:30",
-     "when": "closed Sat 02:30 IST",
-     "sort": -2730.0,
+     "when": "closed Tue 02:30 IST",
+     "sort": 150.0,
      "move": 0.019164477903111266,
      "move_basis": "session Fri 18 Dec",
      "level": 24888.18,
      "move_text": "+1.92%",
-     "corr": 0.24573335457693035,
+     "corr": 0.2453628433870103,
      "india_up_when_up": 0.6279306829765545,
-     "india_up_when_down": 0.41801075268817206,
-     "same_direction": 0.5844155844155844,
-     "days": 2464,
-     "flat_below": 0.0034502417685440268
+     "india_up_when_down": 0.4185733512786003,
+     "same_direction": 0.5842468534307754,
+     "days": 2463,
+     "flat_below": 0.0034552872923602207
     },
     {
      "key": "dow",
@@ -2638,18 +2647,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "02:30",
-     "when": "closed Sat 02:30 IST",
-     "sort": -2730.0,
-     "move": 0.012268603517689991,
+     "when": "closed Tue 02:30 IST",
+     "sort": 150.0,
+     "move": 0.012268603267176159,
      "move_basis": "session Fri 18 Dec",
-     "level": 49574.629,
+     "level": 49574.63,
      "move_text": "+1.23%",
-     "corr": 0.26273695067146047,
-     "india_up_when_up": 0.640495867768595,
-     "india_up_when_down": 0.39974779319041615,
-     "same_direction": 0.5896915584415584,
-     "days": 2464,
-     "flat_below": 0.0023692786624986417
+     "corr": 0.2624700359718735,
+     "india_up_when_up": 0.640124095139607,
+     "india_up_when_down": 0.398989898989899,
+     "same_direction": 0.5895249695493301,
+     "days": 2463,
+     "flat_below": 0.0023762028933993484
     },
     {
      "key": "usvix",
@@ -2659,18 +2668,18 @@
      "kind": "overnight",
      "used_in_model": false,
      "time_ist": "02:45",
-     "when": "closed Sat 02:45 IST",
-     "sort": -2715.0,
-     "move": -0.14671247039806046,
+     "when": "closed Tue 02:45 IST",
+     "sort": 165.0,
+     "move": -0.14671246319921483,
      "move_basis": "session Fri 18 Dec",
-     "level": 17.389999,
+     "level": 17.39,
      "move_text": "-14.67%",
-     "corr": -0.18336799204317197,
+     "corr": -0.18311003352781424,
      "india_up_when_up": 0.4069912609238452,
-     "india_up_when_down": 0.6197604790419161,
-     "same_direction": 0.4159902597402597,
-     "days": 2464,
-     "flat_below": 0.01965183171164997
+     "india_up_when_down": 0.6203796203796204,
+     "same_direction": 0.4157531465692245,
+     "days": 2463,
+     "flat_below": 0.019646380157170962
     },
     {
      "key": "asx",
@@ -2680,17 +2689,17 @@
      "kind": "asia",
      "used_in_model": false,
      "time_ist": "04:30",
-     "when": "opens 04:30 IST on Mon 21 Dec",
+     "when": "opens 04:30 IST on Tue 22 Dec",
      "sort": 270,
-     "move": 0.007324218422066542,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 04:30 IST",
+     "move": 0.00989952550550166,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 04:30 IST",
      "not_signal": true,
-     "move_text": "+0.73%",
-     "corr": 0.17221717388355032,
+     "move_text": "+0.99%",
+     "corr": 0.17221651708621274,
      "india_up_when_up": 0.6418269230769231,
-     "india_up_when_down": 0.44662921348314605,
-     "same_direction": 0.1924512650352551,
-     "days": 2411,
+     "india_up_when_down": 0.4481792717086835,
+     "same_direction": 0.19253112033195022,
+     "days": 2410,
      "flat_below": 0.0
     },
     {
@@ -2701,18 +2710,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "05:30",
-     "when": "opens 05:30 IST on Mon 21 Dec",
+     "when": "opens 05:30 IST on Tue 22 Dec",
      "sort": 330,
-     "move": 0.011986589021576899,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 05:30 IST",
+     "move": 0.015813042978654268,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 05:30 IST",
      "not_signal": true,
-     "move_text": "+1.20%",
-     "corr": 0.2743596091436089,
-     "india_up_when_up": 0.6517571884984026,
-     "india_up_when_down": 0.3950777202072539,
-     "same_direction": 0.6021691973969632,
-     "days": 2305,
-     "flat_below": 0.002377488960581764
+     "move_text": "+1.58%",
+     "corr": 0.27390999235633023,
+     "india_up_when_up": 0.6510638297872341,
+     "india_up_when_down": 0.3948051948051948,
+     "same_direction": 0.6015625,
+     "days": 2304,
+     "flat_below": 0.0023795955867950136
     },
     {
      "key": "kospi",
@@ -2722,19 +2731,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "05:30",
-     "when": "opens 05:30 IST on Mon 21 Dec",
+     "when": "opens 05:30 IST on Tue 22 Dec",
      "sort": 330,
-     "move": -0.0006170759958137317,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 05:30 IST",
+     "move": 0.027154750625184576,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 05:30 IST",
      "not_signal": true,
-     "move_text": "-0.06%",
-     "corr": 0.2894580888214993,
+     "move_text": "+2.72%",
+     "corr": 0.28913615434479867,
      "india_up_when_up": 0.6457085828343313,
      "india_up_when_down": 0.34375,
-     "same_direction": 0.6203346203346203,
-     "days": 2331,
-     "flat_below": 0.0019304177649753784,
-     "flat": true
+     "same_direction": 0.6201716738197425,
+     "days": 2330,
+     "flat_below": 0.0019318682445862712
     },
     {
      "key": "hangseng",
@@ -2744,18 +2752,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "07:00",
-     "when": "opens 07:00 IST on Mon 21 Dec",
+     "when": "opens 07:00 IST on Tue 22 Dec",
      "sort": 420,
-     "move": 0.006125040975793139,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 07:00 IST",
+     "move": 0.009458963294714628,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 07:00 IST",
      "not_signal": true,
-     "move_text": "+0.61%",
-     "corr": 0.367967965839673,
+     "move_text": "+0.95%",
+     "corr": 0.3678462835538729,
      "india_up_when_up": 0.6702586206896551,
-     "india_up_when_down": 0.36936936936936937,
-     "same_direction": 0.6284618662121858,
-     "days": 2347,
-     "flat_below": 0.002303492792413042
+     "india_up_when_down": 0.37032258064516127,
+     "same_direction": 0.6278772378516624,
+     "days": 2346,
+     "flat_below": 0.002303924903482024
     },
     {
      "key": "shanghai",
@@ -2765,18 +2773,18 @@
      "kind": "asia",
      "used_in_model": true,
      "time_ist": "07:00",
-     "when": "opens 07:00 IST on Mon 21 Dec",
+     "when": "opens 07:00 IST on Tue 22 Dec",
      "sort": 420,
-     "move": 0.0010226651128497632,
-     "move_basis": "last close Fri 18 Dec; this morning's gap shows after 07:00 IST",
+     "move": 0.0012489847337102677,
+     "move_basis": "last close Mon 21 Dec; this morning's gap shows after 07:00 IST",
      "not_signal": true,
-     "move_text": "+0.10%",
-     "corr": 0.22640495527882826,
+     "move_text": "+0.12%",
+     "corr": 0.226442426340747,
      "india_up_when_up": 0.6302931596091205,
-     "india_up_when_down": 0.4537487828627069,
-     "same_direction": 0.55724197745013,
-     "days": 2306,
-     "flat_below": 0.000888232505604547
+     "india_up_when_down": 0.4527750730282376,
+     "same_direction": 0.5570498915401302,
+     "days": 2305,
+     "flat_below": 0.0008883405067300898
     },
     {
      "key": "crude",
@@ -2788,16 +2796,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": 0.004015090162164281,
+     "move": 0.0040151684140083965,
      "move_basis": "session Fri 18 Dec",
-     "level": 90.019997,
+     "level": 90.02,
      "move_text": "+0.40%",
-     "corr": 0.03832082352865801,
-     "india_up_when_up": 0.5578093306288032,
+     "corr": 0.03843536174552206,
+     "india_up_when_up": 0.5583756345177665,
      "india_up_when_down": 0.5132408575031526,
-     "same_direction": 0.5137987012987013,
-     "days": 2464,
-     "flat_below": 0.00582190225141177,
+     "same_direction": 0.513601299228583,
+     "days": 2463,
+     "flat_below": 0.005820371074258812,
      "flat": true
     },
     {
@@ -2810,16 +2818,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": -0.015182401992652528,
+     "move": -0.015182348845927174,
      "move_basis": "session Fri 18 Dec",
-     "level": 3677.8999,
+     "level": 3677.9,
      "move_text": "-1.52%",
-     "corr": 0.05498757673119527,
-     "india_up_when_up": 0.5555555555555556,
-     "india_up_when_down": 0.50625,
-     "same_direction": 0.5263798701298701,
-     "days": 2464,
-     "flat_below": 0.0025499345149019026
+     "corr": 0.055401956208686924,
+     "india_up_when_up": 0.5566700100300903,
+     "india_up_when_down": 0.5056179775280899,
+     "same_direction": 0.5269995939910678,
+     "days": 2463,
+     "flat_below": 0.002550049478572014
     },
     {
      "key": "silver",
@@ -2831,16 +2839,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": -0.013295808441341705,
+     "move": -0.013295785051474995,
      "move_basis": "session Fri 18 Dec",
-     "level": 42.745998,
+     "level": 42.746,
      "move_text": "-1.33%",
-     "corr": 0.09980311481180616,
-     "india_up_when_up": 0.5706806282722513,
+     "corr": 0.10001915280314529,
+     "india_up_when_up": 0.5712788259958071,
      "india_up_when_down": 0.486013986013986,
-     "same_direction": 0.5304383116883117,
-     "days": 2464,
-     "flat_below": 0.004781573555374702
+     "same_direction": 0.5306536743808363,
+     "days": 2463,
+     "flat_below": 0.004783818123915595
     },
     {
      "key": "copper",
@@ -2852,16 +2860,16 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": -0.005266580430564605,
+     "move": -0.005266561951399851,
      "move_basis": "session Fri 18 Dec",
-     "level": 5.3829999,
+     "level": 5.383,
      "move_text": "-0.53%",
-     "corr": 0.13178371099749783,
-     "india_up_when_up": 0.5825136612021858,
-     "india_up_when_down": 0.4672131147540984,
-     "same_direction": 0.5434253246753247,
-     "days": 2464,
-     "flat_below": 0.004296480957082155
+     "corr": 0.13158597824914675,
+     "india_up_when_up": 0.5818777292576419,
+     "india_up_when_down": 0.46776084407971863,
+     "same_direction": 0.5432399512789281,
+     "days": 2463,
+     "flat_below": 0.004294074201305342
     },
     {
      "key": "dxy",
@@ -2877,12 +2885,12 @@
      "move_basis": "session Fri 18 Dec",
      "level": 106.29,
      "move_text": "+0.23%",
-     "corr": -0.09953145447618886,
+     "corr": -0.09967051913700116,
      "india_up_when_up": 0.49783080260303686,
-     "india_up_when_down": 0.5744431418522861,
-     "same_direction": 0.46631493506493504,
-     "days": 2464,
-     "flat_below": 0.0012171643447668468
+     "india_up_when_down": 0.5751173708920188,
+     "same_direction": 0.46609825416159156,
+     "days": 2463,
+     "flat_below": 0.0012173743669653403
     },
     {
      "key": "us10y",
@@ -2894,15 +2902,15 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": 0.007999900000000615,
+     "move": 0.008000000000000007,
      "move_basis": "session Fri 18 Dec",
-     "level": 4.9790001,
+     "level": 4.979,
      "move_text": "+1 bp",
-     "corr": -0.029892451639327425,
-     "india_up_when_up": 0.5130616509926855,
-     "india_up_when_down": 0.5426008968609866,
-     "same_direction": 0.4805194805194805,
-     "days": 2464,
+     "corr": -0.029992267751003956,
+     "india_up_when_up": 0.5135983263598326,
+     "india_up_when_down": 0.5432098765432098,
+     "same_direction": 0.48030856678846934,
+     "days": 2463,
      "flat_below": 0.01550000000000007,
      "flat": true
     },
@@ -2916,16 +2924,17 @@
      "time_ist": "24h",
      "when": "trades round the clock",
      "sort": 520,
-     "move": 0.002170547433525183,
-     "move_basis": "session Fri 18 Dec",
-     "level": 92.295097,
-     "move_text": "+0.22%",
-     "corr": -0.06669152424178276,
+     "move": 0.00016141701997174351,
+     "move_basis": "session Sat 19 Dec",
+     "level": 92.309998,
+     "move_text": "+0.02%",
+     "corr": -0.06669104079527316,
      "india_up_when_up": 0.489216799091941,
      "india_up_when_down": 0.5704225352112676,
-     "same_direction": 0.4630681818181818,
-     "days": 2464,
-     "flat_below": 0.0008723675837830902
+     "same_direction": 0.4628501827040195,
+     "days": 2463,
+     "flat_below": 0.0008731973527550951,
+     "flat": true
     },
     {
      "key": "esf",
@@ -2954,44 +2963,53 @@
    ],
    "read": {
     "lean": "positive",
-    "score": 0.774,
+    "score": 0.838,
     "pointing_up": 6,
-    "pointing_down": 5,
+    "pointing_down": 4,
     "strongest": [
      {
       "label": "US fear gauge (VIX)",
       "move_text": "-14.67%",
-      "corr": -0.18336799204317197,
-      "up_after": 0.6197604790419161
+      "corr": -0.18311003352781424,
+      "up_after": 0.6203796203796204
      },
      {
       "label": "US tech (Nasdaq)",
       "move_text": "+1.92%",
-      "corr": 0.24573335457693035,
+      "corr": 0.2453628433870103,
       "up_after": 0.6279306829765545
      },
      {
       "label": "US (S&P 500)",
       "move_text": "+1.46%",
-      "corr": 0.25553175382419674,
-      "up_after": 0.6387163561076604
+      "corr": 0.2551904693831198,
+      "up_after": 0.6376811594202898
      }
     ],
-    "text": "Signals so far lean positive: 6 markets point up for India and 5 point down (tiny moves and Asian markets not yet open are left out), weighted by how closely each has tracked the Indian market over 10 years."
+    "text": "Signals so far lean positive: 6 markets point up for India and 4 point down (tiny moves and Asian markets not yet open are left out), weighted by how closely each has tracked the Indian market over 10 years."
    }
   },
-  "simple_html": "<h3>BSE Sensex - next trading day after 18 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for BSE Sensex. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: NO CLEAR CALL \u2696\ufe0f - could go either way.</strong> Confidence: low.</p>\n<p><em>The numbers lean up, but the tool noticed its own recent forecasts getting worse, so it is holding back today.</em></p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>55 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>44 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 1 in 100</li>\n</ul>\n<p>Most likely move: about 58 points up. Most days it should land between 1,038 points down and 1,168 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>The US dollar worldwide went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The US stock market (S&amp;P 500) in its last session went up 3.1% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>Trading activity compared with normal is lower than usual - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>Short-term momentum (MACD) went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 4 times and down 1 time.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 6 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>",
-  "tech_html": "<h3>BSE Sensex (BSE) - next session after 2026-12-18</h3>\n<p>Forecast made after the close. Last close 83,654.40.</p>\n<table>\n<thead>\n<tr>\n<th>Outcome</th>\n<th>Probability</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Up 5 points or more</td>\n<td><strong>55%</strong></td>\n</tr>\n<tr>\n<td>Down 5 points or more</td>\n<td><strong>44%</strong></td>\n</tr>\n<tr>\n<td>Within \u00b15 points</td>\n<td>1%</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Leaning UP</strong> (signal: UNCERTAIN). Expected move +58.0 points; 80% range -1,038 to +1,168 points.\n<strong>Market regime:</strong> Normal-vol uptrend.</p>\n<p><strong>Main reasons (largest pushes in the model's linear view):</strong></p>\n<ul>\n<li>US dollar index, last session: -0.54% - pushes <strong>UP</strong> (moderate)</li>\n<li>S&amp;P 500 in its last session: +3.14% - pushes <strong>UP</strong> (mild)</li>\n<li>Volume vs its 60-day average: -0.9 sd - pushes <strong>DOWN</strong> (mild)</li>\n<li>MACD histogram (as % of price): -0.46% - pushes <strong>UP</strong> (mild)</li>\n<li>Distance below the 1-year high: -2.46% - pushes <strong>DOWN</strong> (mild)</li>\n<li>Days to weekly F&amp;O expiry: 4 - pushes <strong>UP</strong> (mild)</li>\n</ul>\n<p><strong>Most similar past situations and what happened next:</strong> 2021-07-02: +395 pts (+0.8%); 2019-06-07: +169 pts (+0.4%); 2021-07-23: -124 pts (-0.2%); 2025-12-11: +450 pts (+0.5%); 2022-09-09: +322 pts (+0.5%)\n(4 of 5 went up.)</p>\n<p><strong>How reliable is this?</strong> When the tool was this confident before (10-20% edge), it called the direction right 55% of the time over 771 earlier sessions. Track record before this date: 52.6% direction accuracy over 2430 sessions (simply always guessing the more common direction would have scored 53.5%); last 60 sessions 57%.</p>\n<p><strong>Caveats:</strong> The up and down probabilities are close: treat this as uncertain. Research and paper testing only - not investment advice.</p>",
-  "simple_full_html": "<h3>BSE Sensex - next trading day after 18 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for BSE Sensex. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: NO CLEAR CALL \u2696\ufe0f - could go either way.</strong> Confidence: low.</p>\n<p><em>The numbers lean up, but the tool noticed its own recent forecasts getting worse, so it is holding back today.</em></p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>55 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>44 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 1 in 100</li>\n</ul>\n<p>Most likely move: about 58 points up. Most days it should land between 1,038 points down and 1,168 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>The US dollar worldwide went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The US stock market (S&amp;P 500) in its last session went up 3.1% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>Trading activity compared with normal is lower than usual - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>Short-term momentum (MACD) went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 4 times and down 1 time.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 6 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>\n<p><strong>Strong call:</strong> not available for this one: in the 10-year test no confidence level was right 75% of the time on enough days.</p>\n<h3>How big could the move be?</h3>\n<table>\n<thead>\n<tr>\n<th>Move next session</th>\n<th>Up \ud83d\udd35</th>\n<th>Down \ud83d\udd34</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5\u201310 points</td>\n<td>0 in 100</td>\n<td>0 in 100</td>\n</tr>\n<tr>\n<td>10\u201320 points</td>\n<td>0 in 100</td>\n<td>0 in 100</td>\n</tr>\n<tr>\n<td>20\u201350 points</td>\n<td>2 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>50\u2013100 points</td>\n<td>3 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>100\u2013200 points</td>\n<td>7 in 100</td>\n<td>6 in 100</td>\n</tr>\n<tr>\n<td>200\u2013300 points</td>\n<td>3 in 100</td>\n<td>3 in 100</td>\n</tr>\n<tr>\n<td>300\u2013500 points</td>\n<td>10 in 100</td>\n<td>8 in 100</td>\n</tr>\n<tr>\n<td>500\u2013750 points</td>\n<td>8 in 100</td>\n<td>7 in 100</td>\n</tr>\n<tr>\n<td>750\u20131,000 points</td>\n<td>8 in 100</td>\n<td>6 in 100</td>\n</tr>\n<tr>\n<td>1,000+ points</td>\n<td>14 in 100</td>\n<td>11 in 100</td>\n</tr>\n<tr>\n<td>Stays within \u00b15</td>\n<td>1 in 100</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>If it goes <strong>up</strong>, the move is most likely about <strong>500\u2013750</strong> points (the middle of the expected sizes).</p>\n<h3>Where it should close</h3>\n<ul>\n<li><strong>8 days in 10:</strong> between \u22121,038 and +1,168 (checked since 2023: right 80% of days)</li>\n<li><strong>9 days in 10:</strong> between \u22121,424 and +1,554 (checked since 2023: right 91% of days)</li>\n</ul>\n<h3>World markets (known before the forecast)</h3>\n<p><strong>Asia</strong> \ud83d\udd35 +0.46% \u00b7 <strong>Europe</strong> \ud83d\udd35 +1.18% \u00b7 <strong>US</strong> \ud83d\udd35 +3.13%\n- US fear gauge (VIX) eased (less fear) 14.26%; after 279 similar days in the past 10 years, the next session went up 55% of the time (link strength -0.04).\n- US 10-year yield rose 7.60 bp; after 505 similar days in the past 10 years, the next session went up 53% of the time (link strength +0.04).\n- Copper rose 3.62%; after 253 similar days in the past 10 years, the next session went up 56% of the time (link strength +0.07).\n- Silver rose 4.69%; after 234 similar days in the past 10 years, the next session went up 54% of the time (link strength +0.05).</p>\n<p><em>Source: Yahoo Finance daily closes; links measured over the last 10 years up to today.</em></p>",
+  "simple_html": "<h3>BSE Sensex - next trading day after 21 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for BSE Sensex. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: NO CLEAR CALL \u2696\ufe0f - could go either way.</strong> Confidence: low.</p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>50 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>49 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 1 in 100</li>\n</ul>\n<p>Most likely move: about 2 points down. Most days it should land between 1,057 points down and 1,066 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>Short-term momentum (MACD) went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The price is in the middle of its recent range - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The US stock market over the past week went up 3.3% - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The US dollar worldwide over the past week went up 0.7% - this usually pulls the price DOWN \ud83d\udc3b.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 2 times and down 3 times.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 5 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>",
+  "tech_html": "<h3>BSE Sensex (BSE) - next session after 2026-12-21</h3>\n<p>Forecast made after the close. Last close 83,277.82.</p>\n<table>\n<thead>\n<tr>\n<th>Outcome</th>\n<th>Probability</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Up 5 points or more</td>\n<td><strong>50%</strong></td>\n</tr>\n<tr>\n<td>Down 5 points or more</td>\n<td><strong>49%</strong></td>\n</tr>\n<tr>\n<td>Within \u00b15 points</td>\n<td>1%</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Leaning UP</strong> (signal: UNCERTAIN). Expected move -1.8 points; 80% range -1,057 to +1,066 points.\n<strong>Market regime:</strong> Normal-vol uptrend.</p>\n<p><strong>Main reasons (largest pushes in the model's linear view):</strong></p>\n<ul>\n<li>MACD histogram (as % of price): -0.49% - pushes <strong>UP</strong> (mild)</li>\n<li>Position in Bollinger band (0 = lower, 1 = upper): +0.23 - pushes <strong>DOWN</strong> (mild)</li>\n<li>S&amp;P 500 over 5 sessions: +3.27% - pushes <strong>DOWN</strong> (mild)</li>\n<li>US dollar index over 5 sessions: +0.74% - pushes <strong>DOWN</strong> (mild)</li>\n<li>Days to weekly F&amp;O expiry: 1 - pushes <strong>DOWN</strong> (mild)</li>\n<li>Distance below the 1-year high: -2.90% - pushes <strong>DOWN</strong> (mild)</li>\n</ul>\n<p><strong>Most similar past situations and what happened next:</strong> 2024-02-12: +483 pts (+0.7%); 2021-11-15: -396 pts (-0.7%); 2019-12-09: -248 pts (-0.6%); 2025-06-02: -636 pts (-0.8%); 2017-04-10: +213 pts (+0.7%)\n(2 of 5 went up.)</p>\n<p><strong>How reliable is this?</strong> When the tool was this confident before (&lt;5% edge), it called the direction right 49% of the time over 688 earlier sessions. Track record before this date: 52.5% direction accuracy over 2431 sessions (simply always guessing the more common direction would have scored 53.5%); last 60 sessions 55%.</p>\n<p><strong>Caveats:</strong> The up and down probabilities are close: treat this as uncertain. Research and paper testing only - not investment advice.</p>",
+  "simple_full_html": "<h3>BSE Sensex - next trading day after 21 Dec 2026</h3>\n<blockquote>\n<p>\u26a0\ufe0f <strong>Careful:</strong> in our 10-year test this forecast was not reliably better than a simple guess for BSE Sensex. Treat it as close to a coin flip.</p>\n</blockquote>\n<p><strong>Our view: NO CLEAR CALL \u2696\ufe0f - could go either way.</strong> Confidence: low.</p>\n<ul>\n<li>Chance it goes <strong>UP by 5 points or more</strong>: <strong>50 in 100</strong></li>\n<li>Chance it goes <strong>DOWN by 5 points or more</strong>: <strong>49 in 100</strong></li>\n<li>Chance it stays <strong>within 5 points</strong>: 1 in 100</li>\n</ul>\n<p>Most likely move: about 2 points down. Most days it should land between 1,057 points down and 1,066 points up.</p>\n<p><strong>Why we think so:</strong></p>\n<ul>\n<li>Short-term momentum (MACD) went down 0.5% - this usually helps the price go UP \ud83d\udc02.</li>\n<li>The price is in the middle of its recent range - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The US stock market over the past week went up 3.3% - this usually pulls the price DOWN \ud83d\udc3b.</li>\n<li>The US dollar worldwide over the past week went up 0.7% - this usually pulls the price DOWN \ud83d\udc3b.</li>\n</ul>\n<p><strong>In the past:</strong> on the 5 days that looked most like today, the price went up the next day 2 times and down 3 times.</p>\n<p><strong>How often has this been right?</strong> When we were this sure before, we were right about 5 times out of 10.</p>\n<p><strong>Words used:</strong> <em>Bullish</em> = expected to rise. <em>Bearish</em> = expected to fall. <em>Points</em> = the index number, e.g. Nifty going from 25,700 to 25,705 is up 5 points.</p>\n<p><strong>Remember:</strong> this is a forecast, not a promise. Even a good forecast is wrong about 4 times in 10. For learning and paper testing only - not advice to buy or sell.</p>\n<p><strong>Strong call:</strong> not available for this one: in the 10-year test no confidence level was right 75% of the time on enough days.</p>\n<h3>How big could the move be?</h3>\n<table>\n<thead>\n<tr>\n<th>Move next session</th>\n<th>Up \ud83d\udd35</th>\n<th>Down \ud83d\udd34</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5\u201310 points</td>\n<td>0 in 100</td>\n<td>0 in 100</td>\n</tr>\n<tr>\n<td>10\u201320 points</td>\n<td>0 in 100</td>\n<td>0 in 100</td>\n</tr>\n<tr>\n<td>20\u201350 points</td>\n<td>2 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>50\u2013100 points</td>\n<td>2 in 100</td>\n<td>2 in 100</td>\n</tr>\n<tr>\n<td>100\u2013200 points</td>\n<td>6 in 100</td>\n<td>6 in 100</td>\n</tr>\n<tr>\n<td>200\u2013300 points</td>\n<td>3 in 100</td>\n<td>3 in 100</td>\n</tr>\n<tr>\n<td>300\u2013500 points</td>\n<td>9 in 100</td>\n<td>9 in 100</td>\n</tr>\n<tr>\n<td>500\u2013750 points</td>\n<td>9 in 100</td>\n<td>9 in 100</td>\n</tr>\n<tr>\n<td>750\u20131,000 points</td>\n<td>7 in 100</td>\n<td>7 in 100</td>\n</tr>\n<tr>\n<td>1,000+ points</td>\n<td>11 in 100</td>\n<td>11 in 100</td>\n</tr>\n<tr>\n<td>Stays within \u00b15</td>\n<td>1 in 100</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>If it goes <strong>up</strong>, the move is most likely about <strong>500\u2013750</strong> points (the middle of the expected sizes).</p>\n<h3>Where it should close</h3>\n<ul>\n<li><strong>8 days in 10:</strong> between \u22121,057 and +1,066 (checked since 2023: right 80% of days)</li>\n<li><strong>9 days in 10:</strong> between \u22121,428 and +1,438 (checked since 2023: right 91% of days)</li>\n</ul>\n<h3>World markets (known before the forecast)</h3>\n<p><strong>Asia</strong> \ud83d\udd35 +1.33% \u00b7 <strong>Europe</strong> \ud83d\udd35 +0.99% \u00b7 <strong>US</strong> \ud83d\udd35 +1.52%\n- US fear gauge (VIX) eased (less fear) 14.67%; after 264 similar days in the past 10 years, the next session went up 56% of the time (link strength -0.04).\n- Korea (KOSPI) rose 2.72%; after 274 similar days in the past 10 years, the next session went up 51% of the time (link strength -0.04).\n- US tech (Nasdaq) rose 1.92%; after 499 similar days in the past 10 years, the next session went up 57% of the time (link strength +0.04).\n- Germany (DAX) rose 1.15%; after 656 similar days in the past 10 years, the next session went up 55% of the time (link strength +0.07).</p>\n<p><em>Source: Yahoo Finance daily closes; links measured over the last 10 years up to today.</em></p>",
   "history": [
    {
-    "forecast for session after": "2026-12-18",
+    "forecast for session after": "2026-12-21",
     "in simple words": "We said UP \ud83d\udc02 (bullish); waiting for the market close",
-    "P(up 5 points+)": "55%",
-    "P(down 5 points+)": "44%",
+    "P(up 5 points+)": "50%",
+    "P(down 5 points+)": "49%",
     "signal": "UNCERTAIN",
     "actual": "pending",
     "direction": "-"
+   },
+   {
+    "forecast for session after": "2026-12-18",
+    "in simple words": "We said UP \ud83d\udc02 (bullish); it went DOWN 376.6 points - \u274c wrong",
+    "P(up 5 points+)": "55%",
+    "P(down 5 points+)": "44%",
+    "signal": "UNCERTAIN",
+    "actual": "-376.6 pts (-0.45%) on 2026-12-21",
+    "direction": "WRONG"
    }
   ]
  }

@@ -136,20 +136,24 @@ public class MainActivity extends Activity {
         if (saved.contains("YOUR-NAME")) {             // fix the old placeholder address (showed a GitHub 404 page)
             prefs.edit().putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply();
         }
+        if (!prefs.getBoolean("moved_to_full_app", false)) {
+            prefs.edit().putBoolean("moved_to_full_app", true).apply();
+            if (prefs.getString("mode", "").equals("online")) prefs.edit().putString("mode", "phone").apply();
+        }
         String mode = prefs.getString("mode", "");
         if (mode.equals("phone")) startOnPhone();
         else if ((mode.equals("pc") || mode.equals("online")) && !prefs.getString("url", "").isEmpty()) web.loadUrl(prefs.getString("url", ""));
-        else {                                         // first start: the same online copy as the laptop, so both always match
-            prefs.edit().putString("mode", "online").putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply();
-            web.loadUrl(onlineDefault());
+        else {                                         // first start: full app on the phone, synced with GitHub like the laptop
+            prefs.edit().putString("mode", "phone").apply();
+            startOnPhone();
         }
     }
 
     private void choose() {
         new AlertDialog.Builder(this).setTitle("Where should Market Brain run?").setCancelable(false)
-            .setItems(new String[]{"Online copy - same as the laptop (recommended)", "On this phone only (separate, offline)", "On my PC (same Wi-Fi)"}, (d, which) -> {
-                if (which == 0) { prefs.edit().putString("mode", "online").putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply(); web.loadUrl(onlineDefault()); }
-                else if (which == 1) { prefs.edit().putString("mode", "phone").apply(); startOnPhone(); }
+            .setItems(new String[]{"On this phone - full app, synced with the laptop (recommended)", "Online copy - view only", "On my PC (same Wi-Fi)"}, (d, which) -> {
+                if (which == 0) { prefs.edit().putString("mode", "phone").apply(); startOnPhone(); }
+                else if (which == 1) { prefs.edit().putString("mode", "online").putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply(); web.loadUrl(onlineDefault()); }
                 else askUrl("pc");
             }).show();
     }

@@ -52,6 +52,7 @@ DEFAULT_SETTINGS = {
     "news_check": True,
     "alerts": {"strong_call": True, "call_flip": True, "big_news": True, "price": []},
     "live_prices": True,
+    "cloud_sync": True,         # pull the shared forecasts/journals/learning from GitHub (read-only)
     "update_repo": "",          # owner/repo on GitHub that publishes over-the-air updates
     "auto_update": True,        # check for updates when the app starts
     "feeds": {"order": ["angel", "yahoo"], "angel": {"api_key": "", "client_code": "", "mpin": "", "totp_secret": ""}},
@@ -581,6 +582,12 @@ class Handler(BaseHTTPRequestHandler):
                 key = (q.get("key") or [""])[0]
                 d = next((x for x in latest if x.get("key") == key), None)
                 return self._json((HI.build(d) if d else None) or {})
+            if p == "/api/sync":
+                from . import sync as SY
+                from .. import ota as OTA
+                if (q.get("now") or [""])[0] == "1":
+                    return self._json(SY.pull(OTA.update_repo(load_settings())))
+                return self._json(SY.status())
             if p == "/api/scorecard":
                 from . import scorecard as SC
                 lp = Path("state/latest.json")
@@ -723,6 +730,12 @@ def main(host: str | None = None, port: int | None = None, lan: bool = False, op
     host = host or os.environ.get("MB_HOST") or ("0.0.0.0" if lan else "127.0.0.1")
     port = int(port or os.environ.get("MB_PORT") or 8790)
     JOBS = Jobs()
+    try:                                   # same forecasts and track record as every other device (read-only pull)
+        from . import sync as SY
+        from .. import ota as OTA
+        SY.start_background(lambda: OTA.update_repo(load_settings()) if load_settings().get("cloud_sync", True) else "")
+    except Exception as e:
+        print("shared-results sync off:", e)
     srv = ThreadingHTTPServer((host, port), Handler)
     print(f"Market Brain is running:  http://127.0.0.1:{port}")
     if host == "0.0.0.0":

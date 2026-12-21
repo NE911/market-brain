@@ -113,7 +113,13 @@ jobs:
           git config user.email "market-brain-bot@users.noreply.github.com"
           git add cloud
           git commit -m "Daily forecast $(date -u +%F)" -- cloud || echo "nothing to commit"
-          git push
+          # someone may have pushed while this ran (e.g. the live-test results): put this run on top of theirs;
+          # where both changed the same file, the newer pushed copy wins, so locked forecasts are never rolled back
+          for i in 1 2 3; do
+            git push && break
+            git pull --rebase -X ours --no-edit origin main || { git rebase --abort; git pull --no-rebase -X theirs --no-edit origin main; }
+            sleep 5
+          done
 
       - name: Add the over-the-air package to the website (Cloudflare Pages serves it at /ota/)
         run: |

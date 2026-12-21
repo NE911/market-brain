@@ -24,8 +24,8 @@ GOAL = 0.80
 
 # code: (kind, text). kind: plus = helped, minus = hurt, info = context
 REASONS = {
-    "conf_hi": ("plus", "The tool was fairly sure (65%+ one way)"),
-    "conf_lo": ("minus", "A close call: chances were nearly even (under 55%)"),
+    "conf_hi": ("plus", "The tool leaned clearly one way (65%+ of the up/down chance on one side)"),
+    "conf_lo": ("minus", "A close call: up and down chances were nearly even"),
     "asia_with": ("plus", "Asian markets opened the same way as the call"),
     "asia_against": ("minus", "Asian markets opened against the call"),
     "trend_with": ("plus", "The market was in a steady trend and it carried on"),
@@ -130,7 +130,7 @@ def reasons_for(r) -> list[str]:
     sgn = 1 if up_call else -1
     act = r.actual_points
     right = bool(r.correct)
-    conf = max(r.p_up, r.p_down)
+    conf = max(r.p_up, r.p_down) / max(1e-9, r.p_up + r.p_down)   # how one-sided the up/down lean was
     out = []
     if conf >= 0.65:
         out.append("conf_hi")
