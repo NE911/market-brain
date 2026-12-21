@@ -51,9 +51,10 @@ def morning(bars: str | None = None, news: bool = True) -> dict:
     LIVE.mkdir(exist_ok=True)
     day = datetime.now(timezone.utc).astimezone().date().isoformat()
     rows = []
+    locked = {(r["key"], r["asof"]) for r in _journal_rows() if r["timing"] == "pre_open"}
     for d in res["details"]:
         rows.append({"name": d.get("name"), "key": d.get("key"), "mood": d.get("mood"), "p_up": d.get("p_up"),
-                     "p_down": d.get("p_down"), "locked": d.get("journal_written"), "asof": d.get("asof")})
+                     "p_down": d.get("p_down"), "locked": (d.get("key"), d.get("asof")) in locked, "asof": d.get("asof")})
     out = {"phase": "morning", "ran_at": datetime.now(timezone.utc).isoformat(), "seconds": round(time.time() - t0),
            "data": {k: v for k, v in merged.items() if k in RF.ASIA or k in ("^NSEI", "^BSESN")}, "forecasts": rows,
            "skipped": res.get("skipped")}

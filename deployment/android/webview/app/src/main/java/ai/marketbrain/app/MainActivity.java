@@ -123,7 +123,19 @@ public class MainActivity extends Activity {
         am.setInexactRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
     }
 
+    /** The free online copy built by GitHub: https://<owner>.github.io/<repo>/ from the update source. */
+    private String onlineDefault() {
+        String repo = getString(R.string.update_repo).trim();
+        if (repo.startsWith("https://")) return repo.endsWith("/") ? repo : repo + "/";
+        String[] p = repo.split("/");
+        return p.length == 2 ? "https://" + p[0].toLowerCase() + ".github.io/" + p[1] + "/" : "https://github.com/";
+    }
+
     private void open() {
+        String saved = prefs.getString("url", "");
+        if (saved.contains("YOUR-NAME")) {             // fix the old placeholder address (showed a GitHub 404 page)
+            prefs.edit().putString("url", onlineDefault()).putString("online_url", onlineDefault()).apply();
+        }
         String mode = prefs.getString("mode", "");
         if (mode.equals("phone")) startOnPhone();
         else if ((mode.equals("pc") || mode.equals("online")) && !prefs.getString("url", "").isEmpty()) web.loadUrl(prefs.getString("url", ""));
@@ -140,7 +152,7 @@ public class MainActivity extends Activity {
 
     private void askUrl(final String mode) {
         final EditText e = new EditText(this); e.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
-        e.setText(prefs.getString(mode + "_url", mode.equals("pc") ? "http://192.168.1.10:8790/" : "https://YOUR-NAME.github.io/market-brain/"));
+        e.setText(prefs.getString(mode + "_url", mode.equals("pc") ? "http://192.168.1.10:8790/" : onlineDefault()));
         new AlertDialog.Builder(this).setTitle(mode.equals("pc") ? "PC address (shown when you start Market Brain on the PC)" : "Online copy address")
             .setView(e).setCancelable(false)
             .setPositiveButton("Open", (d, w) -> { String u = e.getText().toString().trim();
@@ -193,5 +205,13 @@ public class MainActivity extends Activity {
     @Override public boolean onKeyUp(int k, KeyEvent e) {
         if (k == KeyEvent.KEYCODE_BACK && !e.isCanceled()) { if (web.canGoBack()) web.goBack(); else moveTaskToBack(true); return true; }
         return super.onKeyUp(k, e);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web != null && web.canGoBack()) { web.goBack(); return; }
+        new AlertDialog.Builder(this).setTitle("Market Brain")
+            .setItems(new String[]{"Change where Market Brain runs", "Close the app"}, (d, w) -> { if (w == 0) choose(); else finish(); })
+            .show();
     }
 }

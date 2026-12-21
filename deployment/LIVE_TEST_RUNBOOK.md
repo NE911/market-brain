@@ -1,5 +1,19 @@
 # Five-day live test: runbook (21, 22, 23, 24 and 28 Dec 2026)
 
+**Primary runner (from 21 Dec): GitHub Actions, `daily.yml`.** The laptop can be off. It runs:
+- **07:20 IST:** `web daily`, which fetches data, retrains and locks the pre-open forecasts. It won't lock after 09:10 IST.
+- **16:20 IST:** `lab cycle evening`, which scores, retrains, self-learns and writes `cloud/live/<date>_review.md`.
+
+It skips weekends and NSE holidays. Results are committed to `NE911/market-brain` under `cloud/`, and the website is updated at https://ne911.github.io/market-brain.
+
+**At each scheduled check-in:**
+1. Read the GitHub results first with WebFetch:
+   - https://github.com/NE911/market-brain/actions
+   - raw `cloud/live/<date>_review.md`
+   - raw `cloud/latest.json`
+2. Report from those results.
+3. Use the browser-based runs below only as a fallback, if GitHub's run failed or didn't happen.
+
 NSE/BSE are closed on Fri 25 Dec (Christmas), so the five working days are Mon 21, Tue 22, Wed 23,
 Thu 24 and Mon 28 Dec. Research and paper testing only: no orders, no trading.
 
