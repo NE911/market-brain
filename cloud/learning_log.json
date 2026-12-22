@@ -663,5 +663,145 @@
   "when": "2026-12-21T11:28:31+00:00",
   "stem": "lab_TCS_NSE_1pct_pre_open",
   "lesson": "Weaker when geopolitical risk is 'normal': right 52% over 747 days (average 53%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BHARTIARTL_NSE_1pct_pre_open",
+  "lesson": "Form is fading: right 40% over the last 60 calls vs 54% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BHARTIARTL_NSE_1pct_pre_open",
+  "lesson": "Weaker when market condition is 'Normal-vol uptrend': right 50% over 484 days (average 54%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BHARTIARTL_NSE_1pct_pre_open",
+  "lesson": "Weaker when market condition is 'Normal-vol range-bound': right 51% over 69 days (average 54%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BHARTIARTL_NSE_1pct_pre_open",
+  "lesson": "Weaker when India VIX is 'normal (13-16)': right 52% over 803 days (average 54%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BHARTIARTL_NSE_1pct_pre_open",
+  "lesson": "Stronger when India VIX is 'fearful (20+)': right 59% over 434 days (average 54%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BSESENSEX_5points_pre_open",
+  "lesson": "Form is fading: right 50% over the last 60 calls vs 66% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_BSESENSEX_5points_pre_open",
+  "lesson": "Stronger when market condition is 'Crisis / high-vol downtrend': right 76% over 97 days (average 66%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HDFCBANK_NSE_1pct_pre_open",
+  "lesson": "Form is fading: right 45% over the last 60 calls vs 56% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HDFCBANK_NSE_1pct_pre_open",
+  "lesson": "Weaker when market condition is 'High-vol downtrend': right 48% over 108 days (average 56%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HDFCBANK_NSE_1pct_pre_open",
+  "lesson": "Stronger when India VIX is 'fearful (20+)': right 62% over 434 days (average 56%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HINDUNILVR_NSE_1pct_pre_open",
+  "lesson": "Form is fading: right 45% over the last 60 calls vs 52% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HINDUNILVR_NSE_1pct_pre_open",
+  "lesson": "Weaker when market condition is 'Normal-vol downtrend': right 52% over 314 days (average 52%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HINDUNILVR_NSE_1pct_pre_open",
+  "lesson": "Weaker when market condition is 'High-vol downtrend': right 52% over 106 days (average 52%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_HINDUNILVR_NSE_1pct_pre_open",
+  "lesson": "Weaker when India VIX is 'normal (13-16)': right 52% over 803 days (average 52%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_LT_NSE_1pct_pre_open",
+  "lesson": "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYAUTO_0.5pct_pre_open",
+  "lesson": "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYBANK_10points_pre_open",
+  "lesson": "Stronger when market condition is 'Low-vol downtrend': right 74% over 70 days (average 62%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYFMCG_0.5pct_pre_open",
+  "lesson": "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYIT_0.5pct_pre_open",
+  "lesson": "Form is fading: right 50% over the last 60 calls vs 67% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYMETAL_0.5pct_pre_open",
+  "lesson": "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYPHARMA_0.5pct_pre_open",
+  "lesson": "In good form: right 73% over the last 60 calls vs 63% on average."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYPSUBANK_0.5pct_pre_open",
+  "lesson": "Form is fading: right 52% over the last 60 calls vs 61% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYPSUBANK_0.5pct_pre_open",
+  "lesson": "Stronger when market condition is 'Normal-vol downtrend': right 69% over 166 days (average 61%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_NIFTYPSUBANK_0.5pct_pre_open",
+  "lesson": "Stronger when India VIX is 'fearful (20+)': right 67% over 251 days (average 61%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_RELIANCE_NSE_2points_pre_open",
+  "lesson": "Form is fading: right 50% over the last 60 calls vs 57% on average. Trust today's call less."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_RELIANCE_NSE_2points_pre_open",
+  "lesson": "Weaker when market condition is 'Low-vol uptrend': right 51% over 245 days (average 57%)."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_SBIN_NSE_1pct_pre_open",
+  "lesson": "No condition stands out: accuracy is about the same across market moods, VIX and geopolitical risk."
+ },
+ {
+  "when": "2026-12-22T09:24:10+00:00",
+  "stem": "lab_TCS_NSE_1pct_pre_open",
+  "lesson": "Weaker when market condition is 'High-vol downtrend': right 52% over 112 days (average 53%)."
  }
 ]
