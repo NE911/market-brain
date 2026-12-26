@@ -1,0 +1,204 @@
+{
+ "week": "2026-12-19 to 2026-12-25",
+ "made": "2026-12-26",
+ "calls": 17,
+ "checked": 15,
+ "right": 5,
+ "accuracy": 0.3333333333333333,
+ "strong_checked": 0,
+ "strong_right": 0,
+ "alltime_checked": 37,
+ "alltime_accuracy": 0.2702702702702703,
+ "by_name": [
+  {
+   "name": "Nifty Auto",
+   "n": 1,
+   "right": 1
+  },
+  {
+   "name": "Nifty Pharma",
+   "n": 1,
+   "right": 1
+  },
+  {
+   "name": "Nifty PSU Bank",
+   "n": 1,
+   "right": 1
+  },
+  {
+   "name": "BSE Sensex",
+   "n": 4,
+   "right": 1
+  },
+  {
+   "name": "Nifty 50",
+   "n": 4,
+   "right": 1
+  },
+  {
+   "name": "Nifty Bank",
+   "n": 1,
+   "right": 0
+  },
+  {
+   "name": "Nifty FMCG",
+   "n": 1,
+   "right": 0
+  },
+  {
+   "name": "Nifty IT",
+   "n": 1,
+   "right": 0
+  },
+  {
+   "name": "Nifty Metal",
+   "n": 1,
+   "right": 0
+  }
+ ],
+ "my_checked": 0,
+ "my_right": 0,
+ "events": [],
+ "next_calls": [
+  {
+   "name": "Nifty 50",
+   "mood": "bullish",
+   "p_up": 0.5657,
+   "p_down": 0.4108,
+   "strong": false
+  },
+  {
+   "name": "BSE Sensex",
+   "mood": "bullish",
+   "p_up": 0.5439,
+   "p_down": 0.4481,
+   "strong": false
+  },
+  {
+   "name": "Nifty Bank",
+   "mood": "uncertain",
+   "p_up": 0.4855,
+   "p_down": 0.4703,
+   "strong": false
+  },
+  {
+   "name": "Nifty IT",
+   "mood": "uncertain",
+   "p_up": 0.3458,
+   "p_down": 0.3196,
+   "strong": false
+  },
+  {
+   "name": "Nifty Pharma",
+   "mood": "sideways",
+   "p_up": 0.2537,
+   "p_down": 0.1405,
+   "strong": false
+  },
+  {
+   "name": "Nifty Auto",
+   "mood": "uncertain",
+   "p_up": 0.2939,
+   "p_down": 0.234,
+   "strong": false
+  },
+  {
+   "name": "Nifty FMCG",
+   "mood": "uncertain",
+   "p_up": 0.2726,
+   "p_down": 0.2674,
+   "strong": false
+  },
+  {
+   "name": "Nifty Metal",
+   "mood": "uncertain",
+   "p_up": 0.3435,
+   "p_down": 0.3005,
+   "strong": false
+  },
+  {
+   "name": "Nifty PSU Bank",
+   "mood": "uncertain",
+   "p_up": 0.3138,
+   "p_down": 0.3893,
+   "strong": false
+  },
+  {
+   "name": "Reliance Industries",
+   "mood": "uncertain",
+   "p_up": 0.4874,
+   "p_down": 0.4302,
+   "strong": false
+  },
+  {
+   "name": "HDFC Bank",
+   "mood": "uncertain",
+   "p_up": 0.1954,
+   "p_down": 0.1691,
+   "strong": false
+  },
+  {
+   "name": "ICICI Bank",
+   "mood": "uncertain",
+   "p_up": 0.2171,
+   "p_down": 0.1837,
+   "strong": false
+  },
+  {
+   "name": "Infosys",
+   "mood": "uncertain",
+   "p_up": 0.3106,
+   "p_down": 0.2529,
+   "strong": false
+  },
+  {
+   "name": "TCS",
+   "mood": "uncertain",
+   "p_up": 0.2584,
+   "p_down": 0.2336,
+   "strong": false
+  },
+  {
+   "name": "Bharti Airtel",
+   "mood": "uncertain",
+   "p_up": 0.1793,
+   "p_down": 0.1622,
+   "strong": false
+  },
+  {
+   "name": "State Bank of India",
+   "mood": "uncertain",
+   "p_up": 0.1783,
+   "p_down": 0.1674,
+   "strong": false
+  },
+  {
+   "name": "Larsen & Toubro",
+   "mood": "uncertain",
+   "p_up": 0.1378,
+   "p_down": 0.1081,
+   "strong": false
+  },
+  {
+   "name": "ITC",
+   "mood": "uncertain",
+   "p_up": 0.2298,
+   "p_down": 0.1918,
+   "strong": false
+  },
+  {
+   "name": "Hindustan Unilever",
+   "mood": "uncertain",
+   "p_up": 0.1909,
+   "p_down": 0.1371,
+   "strong": false
+  },
+  {
+   "name": "Tata Motors PV (TMPV)",
+   "mood": "uncertain",
+   "p_up": 0.2867,
+   "p_down": 0.2425,
+   "strong": false
+  }
+ ]
+}
