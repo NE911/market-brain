@@ -1,0 +1,259 @@
+{
+ "week": "2026-12-26 to 2027-01-01",
+ "made": "2027-01-02",
+ "calls": 63,
+ "checked": 41,
+ "right": 22,
+ "accuracy": 0.5365853658536586,
+ "strong_checked": 0,
+ "strong_right": 0,
+ "alltime_checked": 80,
+ "alltime_accuracy": 0.425,
+ "by_name": [
+  {
+   "name": "Bharti Airtel",
+   "n": 2,
+   "right": 2
+  },
+  {
+   "name": "Nifty Metal",
+   "n": 2,
+   "right": 2
+  },
+  {
+   "name": "Nifty PSU Bank",
+   "n": 2,
+   "right": 2
+  },
+  {
+   "name": "State Bank of India",
+   "n": 2,
+   "right": 2
+  },
+  {
+   "name": "TCS",
+   "n": 2,
+   "right": 2
+  },
+  {
+   "name": "Nifty Bank",
+   "n": 1,
+   "right": 1
+  },
+  {
+   "name": "Nifty Pharma",
+   "n": 1,
+   "right": 1
+  },
+  {
+   "name": "Hindustan Unilever",
+   "n": 4,
+   "right": 3
+  },
+  {
+   "name": "ITC",
+   "n": 3,
+   "right": 2
+  },
+  {
+   "name": "Tata Motors PV (TMPV)",
+   "n": 4,
+   "right": 2
+  },
+  {
+   "name": "ICICI Bank",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "name": "Nifty 50",
+   "n": 2,
+   "right": 1
+  },
+  {
+   "name": "BSE Sensex",
+   "n": 3,
+   "right": 1
+  },
+  {
+   "name": "HDFC Bank",
+   "n": 2,
+   "right": 0
+  },
+  {
+   "name": "Infosys",
+   "n": 2,
+   "right": 0
+  },
+  {
+   "name": "Larsen & Toubro",
+   "n": 2,
+   "right": 0
+  },
+  {
+   "name": "Reliance Industries",
+   "n": 2,
+   "right": 0
+  },
+  {
+   "name": "Nifty Auto",
+   "n": 1,
+   "right": 0
+  },
+  {
+   "name": "Nifty FMCG",
+   "n": 1,
+   "right": 0
+  },
+  {
+   "name": "Nifty IT",
+   "n": 1,
+   "right": 0
+  }
+ ],
+ "my_checked": 0,
+ "my_right": 0,
+ "events": [],
+ "next_calls": [
+  {
+   "name": "Nifty 50",
+   "mood": "uncertain",
+   "p_up": 0.4677,
+   "p_down": 0.5137,
+   "strong": false
+  },
+  {
+   "name": "BSE Sensex",
+   "mood": "uncertain",
+   "p_up": 0.4605,
+   "p_down": 0.5313,
+   "strong": false
+  },
+  {
+   "name": "Nifty Bank",
+   "mood": "uncertain",
+   "p_up": 0.4705,
+   "p_down": 0.4963,
+   "strong": false
+  },
+  {
+   "name": "Nifty IT",
+   "mood": "uncertain",
+   "p_up": 0.3216,
+   "p_down": 0.3368,
+   "strong": false
+  },
+  {
+   "name": "Nifty Pharma",
+   "mood": "uncertain",
+   "p_up": 0.2435,
+   "p_down": 0.2028,
+   "strong": false
+  },
+  {
+   "name": "Nifty Auto",
+   "mood": "uncertain",
+   "p_up": 0.2691,
+   "p_down": 0.2259,
+   "strong": false
+  },
+  {
+   "name": "Nifty FMCG",
+   "mood": "uncertain",
+   "p_up": 0.276,
+   "p_down": 0.2929,
+   "strong": false
+  },
+  {
+   "name": "Nifty Metal",
+   "mood": "bearish",
+   "p_up": 0.2848,
+   "p_down": 0.4312,
+   "strong": false
+  },
+  {
+   "name": "Nifty PSU Bank",
+   "mood": "bearish",
+   "p_up": 0.3266,
+   "p_down": 0.4378,
+   "strong": false
+  },
+  {
+   "name": "Reliance Industries",
+   "mood": "uncertain",
+   "p_up": 0.4592,
+   "p_down": 0.4532,
+   "strong": false
+  },
+  {
+   "name": "HDFC Bank",
+   "mood": "uncertain",
+   "p_up": 0.1963,
+   "p_down": 0.1825,
+   "strong": false
+  },
+  {
+   "name": "ICICI Bank",
+   "mood": "uncertain",
+   "p_up": 0.2109,
+   "p_down": 0.1779,
+   "strong": false
+  },
+  {
+   "name": "Infosys",
+   "mood": "uncertain",
+   "p_up": 0.2921,
+   "p_down": 0.298,
+   "strong": false
+  },
+  {
+   "name": "TCS",
+   "mood": "uncertain",
+   "p_up": 0.2286,
+   "p_down": 0.2522,
+   "strong": false
+  },
+  {
+   "name": "Bharti Airtel",
+   "mood": "uncertain",
+   "p_up": 0.1598,
+   "p_down": 0.1598,
+   "strong": false
+  },
+  {
+   "name": "State Bank of India",
+   "mood": "uncertain",
+   "p_up": 0.1881,
+   "p_down": 0.2095,
+   "strong": false
+  },
+  {
+   "name": "Larsen & Toubro",
+   "mood": "uncertain",
+   "p_up": 0.1363,
+   "p_down": 0.1638,
+   "strong": false
+  },
+  {
+   "name": "ITC",
+   "mood": "uncertain",
+   "p_up": 0.1933,
+   "p_down": 0.2187,
+   "strong": false
+  },
+  {
+   "name": "Hindustan Unilever",
+   "mood": "uncertain",
+   "p_up": 0.1574,
+   "p_down": 0.1699,
+   "strong": false
+  },
+  {
+   "name": "Tata Motors PV (TMPV)",
+   "mood": "uncertain",
+   "p_up": 0.2587,
+   "p_down": 0.2504,
+   "strong": false
+  }
+ ]
+}
